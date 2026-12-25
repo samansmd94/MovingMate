@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 510">
+<defs>
+<clipPath id="sky"><rect x="12" y="12" width="616" height="480" rx="45"/></clipPath>
+<g id="tree"><path d="M0 0-32 78h14l-25 55h86L18 78h14Z" fill="#16785D"/><path d="M0 0v145h-6v-36H-34L-18 78h-14Z" fill="#115f51"/></g>
+<g id="wheel"><circle r="39" fill="#112B46"/><circle r="23" fill="#8496a7"/><circle r="17" fill="#ffffff"/><circle r="8" fill="#112B46"/></g>
+</defs>
+<g clip-path="url(#sky)">
+<rect width="640" height="510" fill="#c6f3eb"/><circle cx="460" cy="111" r="63" fill="#fff5c9"/>
+<path fill="#fff" d="M42 96q9-22 29-19 28-68 75-8 36-9 49 27ZM500 170q6-19 24-19 26-44 59 0 33-3 39 19Z"/>
+<path fill="#84c8ce" d="M0 230 142 122l71 73L315 67l121 150 64-78 140 107v128H0Z"/>
+<path fill="#f7f9fc" d="m88 164 54-42 44 45-36-16-16 13-7-12Zm167-22 60-75 62 77-37-22-12 14-18-32-14 28-8-10Z"/>
+<path fill="#53b49e" d="M0 290Q180 204 344 275T640 215v205H0Z"/>
+<use href="#tree" x="48" y="168"/><use href="#tree" x="314" y="149"/><use href="#tree" x="595" y="185"/>
+<path fill="#eaf9f3" d="M0 325h640v185H0z"/><path fill="#a6c0c6" d="M0 378h640v132H0z"/><path stroke="#fff" stroke-width="6" stroke-dasharray="48 32" d="M0 469h640"/>
+<path fill="#fff" d="M34 238 151 139l112 99v125H34Z"/><path fill="#112B46" d="M12 245 149 125l137 120h-27L149 150 39 245Z"/>
+<path fill="#a6d9d6" d="M73 234h56v57H73zm101 0h56v57h-56z"/><path stroke="white" stroke-width="5" d="M101 234v57m101-57v57M73 263h56m45 0h56"/>
+<ellipse cx="327" cy="422" rx="286" ry="17" fill="#7999a8"/>
+<path fill="#112B46" d="M96 354h425v49H96z"/><rect x="92" y="203" width="326" height="165" rx="9" fill="#fff"/>
+<path fill="#52D6AD" d="M92 333h326v35H92z"/><path fill="#16785D" d="M92 357h326v11H92z"/>
+<path fill="#112B46" d="M433 250h84q13 0 20 16l29 62 18 14v61H433Z"/>
+<path fill="#52D6AD" d="M443 261h72q8 0 13 12l28 61 18 11v43H443Z"/>
+<path fill="#112B46" d="M459 273h55l26 55h-81z"/><path fill="#9bd1db" d="M466 280h43l19 40h-62z"/><path fill="#fff" d="m466 311 31-31h10l-39 40h-2Z"/>
+<rect fill="#112B46" x="459" y="340" width="22" height="6" rx="3"/><rect x="562" y="354" width="22" height="15" rx="4" fill="#fff5c9"/>
+<path fill="#52D6AD" d="M123 286l12-43h12l8 20 15-20h14l-12 43h-12l6-23-15 18-8-18-6 23Z"/>
+<text font-family="Arial,sans-serif" font-weight="bold" font-size="38" letter-spacing="-2" fill="#112B46" x="191" y="279">Move<tspan fill="#16785D">Mate</tspan></text>
+<use href="#wheel" x="177" y="400"/><use href="#wheel" x="496" y="400"/>
+<path fill="#dfa563" d="M36 362h77v71H36zM51 309h57v53H51z"/><path fill="#f7d8a5" d="M63 362h18v71H63zm9-53h14v53H72z"/><path stroke="#ad7441" stroke-width="3" d="M36 362h77"/>
+</g></svg>

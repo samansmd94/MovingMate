@@ -1,0 +1,90 @@
+# Deployment plan
+
+Target CAD 50–100 per month excluding development and advertising. At Phase 14 compare actual costs for hosting, domain, PostgreSQL, Redis, business and transactional email, AI, Google APIs, private media, backups and monitoring. Present any expected overrun before purchase.
+
+Run Gunicorn behind Nginx or an approved equivalent with HTTPS, controlled forwarded headers and upload limits. Run PostgreSQL, Redis and Celery on private networks. Use separate production and staging secrets and data, nonroot containers where practical, health checks, static delivery, encrypted backups and monitoring for downtime, outbox lag and retention errors.
+
+Deployment order is staging configuration, migration rehearsal against representative data, backup/restore check, launch review, authorized release, then smoke tests. Roll back application images where schema compatibility permits. Require an explicit recovery plan for irreversible migrations. Verify localized public pages, quote storage, staff MFA and approved email behavior before directing live traffic. Optional integrations stay in their approved disabled states until activated individually.
+
+## Phase 1 local boundaries
+
+Compose uses only a local development web process and PostgreSQL 17. Production settings do not trust forwarded headers. In Phase 14, configure a controlled proxy that strips inbound forwarding headers and derives scheme information from the verified TLS connection. Configure Django proxy trust only after validating the exact topology. Admin remains unmounted until MFA enforcement is tested in Phase 7.
+
+Keep HSTS subdomain coverage and preload disabled until Phase 14 confirms ownership and HTTPS on every relevant subdomain. Django deployment checks report W005 and W021 in the meantime.
+
+## Phase 1.1 isolated PostgreSQL verification
+
+Owner-local logs show the original host-mounted hook was invoked directly and failed with `/bin/sh: bad interpreter: Permission denied`. PostgreSQL had already initialized the cluster. Restarts skipped the hook because the cluster existed, leaving the server accepting connections but the authenticated health probe failing because the application role was absent. The exact reason the mount was treated as executable at first boot is undetermined. A later inspection showed mode 0644. Diagnostics must target the explicit PostgreSQL role rather than infer credentials from the host or container OS login.
+
+The database image packages the hook with LF line endings, root ownership and mode 0644. The official entrypoint sources it on first initialization. Bootstrap uses `postgres` as both role and database. The application role owns its dedicated database and has no cluster-wide creation privileges. The test role can create databases and has neither superuser nor role creation privileges. The application database revokes PUBLIC access. The authenticated application health check remains in place.
+
+Run from the repository root in a local terminal with Docker running. Use a new Compose project for each clean attempt. Docker assigns free loopback ports for both services. The verification project gets its own named volume, containers and network. Keep the existing MoveMate project and its volume in place.
+
+```bash
+verify_project="movemate-phase11-$(date +%Y%m%d%H%M%S)-$$"
+verify_compose() {
+  POSTGRES_PORT=0 WEB_PORT=0 docker compose -p "$verify_project" "$@"
+}
+verify_compose config --quiet
+verify_compose build db web
+verify_compose up -d --wait db
+verify_compose ps db
+verify_compose logs --no-color db
+verify_compose exec -T db sh -ec '
+  export PGPASSWORD="$POSTGRES_PASSWORD"
+  psql -X -v ON_ERROR_STOP=1 -h 127.0.0.1 -U postgres -d postgres \
+    -v app_user="$APP_DB_USER" -v app_db="$APP_DB_NAME" <<'"'"'SQL'"'"'
+SELECT rolname, rolcanlogin, rolsuper, rolcreatedb, rolcreaterole
+FROM pg_roles WHERE rolname IN ('"'"'postgres'"'"', :'"'"'app_user'"'"', '"'"'movemate_test'"'"') ORDER BY rolname;
+SELECT datname, pg_get_userbyid(datdba) AS owner,
+       has_database_privilege('"'"'movemate_test'"'"', datname, '"'"'CONNECT'"'"') AS test_can_connect
+FROM pg_database WHERE datname = :'"'"'app_db'"'"';
+SQL
+  PGPASSWORD="$APP_DB_PASSWORD" psql -X -h 127.0.0.1 \
+    -U "$APP_DB_USER" -d "$APP_DB_NAME" -Atqc "SELECT current_user, current_database(), 1"
+  PGPASSWORD="$TEST_DB_PASSWORD" psql -X -h 127.0.0.1 \
+    -U movemate_test -d postgres -Atqc "SELECT current_user, current_database(), 1"
+'
+verify_compose run --rm web python manage.py check
+verify_compose run --rm web python manage.py migrate --noinput
+verify_compose run --rm web python manage.py makemigrations --check --dry-run
+verify_compose run --rm -e DJANGO_SETTINGS_MODULE=config.settings.testing web pytest
+verify_compose run --rm web ruff check .
+verify_compose run --rm web ruff format --check .
+verify_compose up -d --wait web
+curl --fail "http://$(verify_compose port web 8000)/health/"
+verify_compose down
+```
+
+Check the first-start log for the sourced hook and successful initialization. Confirm db is healthy, both TCP queries succeed, the application role owns its database, the test role has CREATEDB, and the test role's application database CONNECT check is false. The full pytest run verifies that the test role can create and use an isolated test database. Shutdown retains the verification volume.
+
+The original partially initialized volume still requires an owner decision. After fresh-volume verification, an authorized recovery can back up and inspect the original cluster, verify its actual administrator, and repair the missing database objects in place. Phase 1.2 authorized switching development to a fresh named volume while retaining the original. Any in-place repair or data transfer still requires separate approval. An image rebuild or a password change does not replay the initialization lifecycle.
+
+## Phase 1.2 permanent development volume and tooling
+
+The default `movingmate` Compose project now attaches `movingmate_postgres_data_v2` (logical name `postgres_data_v2`). The first startup applies the packaged PostgreSQL 17 bootstrap hook to that fresh development volume. The original `movingmate_postgres_data` and the Phase 1.1 verification volume `movemate-phase11-20261212150232-19692_postgres_data` remain separate. No data is transferred. Use the existing local `.env` if present and preserve all volumes when stopping Compose.
+
+The web image leaves `/app` root-owned and runs as `movemate` (UID 10001). It creates an owner-only directory under `/tmp` and sets `RUFF_CACHE_DIR` and pytest's `cache_dir` for container use. Local tooling retains its ordinary cache settings.
+
+Run in the repository root with Docker Desktop running. Stop at the first failing check.
+
+```bash
+docker compose config --quiet
+docker compose build db web
+docker compose up -d --wait db
+docker compose logs --no-color db
+docker compose ps db
+docker compose run --rm web sh -ec 'id; ls -ld /app /tmp/movemate-tool-cache; test "$(id -u)" -eq 10001; test ! -w /app; test -w /tmp/movemate-tool-cache'
+docker compose run --rm web python manage.py check
+docker compose run --rm web python manage.py migrate --noinput
+docker compose run --rm web python manage.py makemigrations --check --dry-run
+docker compose run --rm -e DJANGO_SETTINGS_MODULE=config.settings.testing web pytest -v
+docker compose run --rm web ruff check .
+docker compose run --rm web ruff format --check .
+docker compose up -d --wait web
+docker compose ps
+curl --fail "http://$(docker compose port web 8000)/health/"
+docker compose down
+```
+
+On first initialization, expect the packaged hook to be sourced and the database to become healthy. Expect all 18 tests to pass, pytest and Ruff to report no cache permission diagnostics, and HTTP health to return `{"status":"ok"}`. The final command retains the new volume for regular development.

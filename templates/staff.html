@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Lead management | MoveMate{% endblock %}
+{% block body %}
+<section class="wrap">
+<div class="bar"><a href="{% url 'dashboard' %}">MoveMate · Staff demo</a>
+<form method="post" action="{% url 'staff_logout' %}">{% csrf_token %}<button>Sign out ↗</button></form></div>
+{% if lead %}
+<a href="{% url 'dashboard' %}">← All requests</a>
+<h2 class="mt-4 break-words">{{ lead.full_name }}</h2>
+<div class="grid gap-6 md:grid-cols-2">
+<div class="panel break-words">
+<h3>Contact</h3><p>{{ lead.email }}<br>{{ lead.phone }}</p>
+<h3>Move details</h3>
+<p>Moving {{ lead.moving_date|date:"F j, Y" }}</p>
+<p>Pickup · {{ lead.pickup_address|default:"To be arranged" }}</p>
+<p>Destination · {{ lead.dropoff_address|default:"To be arranged" }}</p>
+<p>{{ lead.moving_details|linebreaksbr }}</p>
+</div>
+<div class="panel"><h3>Request status</h3><p class="break-all">{{ lead.customer_reference }}</p>
+<p>Received {{ lead.created_at|date:"M j, Y, g:i A" }} Pacific</p>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn">Save status</button></form></div>
+</div>
+{% else %}
+<h2>Quote requests</h2>
+<div class="grid gap-4 sm:grid-cols-3">
+<a class="panel" href="{% url 'dashboard' %}">All requests<h2>{{ counts.total }}</h2></a>
+<a class="panel" href="?status=NEW">New<h2>{{ counts.new }}</h2></a>
+<a class="panel" href="?status=CONTACTED">Contacted<h2>{{ counts.contacted }}</h2></a>
+</div>
+<h3 class="mt-8">Recent requests</h3>
+<div class="grid gap-4">
+{% for item in leads %}
+<a class="panel grid gap-2 md:grid-cols-3 break-words" href="{% url 'lead_detail' item.reference %}">
+<div><strong>{{ item.full_name }}</strong><br>{{ item.email }}<br>{{ item.phone }}</div>
+<div>Moving {{ item.moving_date|date:"M j, Y" }}<br>Received {{ item.created_at|date:"M j, Y" }}</div>
+<div><b>{{ item.get_status_display }} ↗</b><br><small class="break-all">{{ item.customer_reference }}</small></div>
+</a>
+{% empty %}<p>No matching requests yet.</p>{% endfor %}
+</div>
+{% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,3 @@
+# MoveMate development rules
+
+Read README and docs/PROJECT_STATUS.md before changing the project. Treat docs/PROJECT_REQUIREMENTS.md as the approved baseline and record changes in docs/DECISION_LOG.md. Inspect the worktree and Git status, preserve owner changes, and implement only the expressly authorized phase. Update documentation and run applicable checks. Report exact results, including failed, skipped and blocked checks. Stop at the phase boundary. Never commit, push, tag, deploy, purchase, or activate live providers without authorization. Keep credentials and customer records out of Git and logs. Default integrations to offline fixtures or disabled states. If workspace access fails, report it before creating an alternative repository.

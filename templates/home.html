@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% load static %}
+{% block body %}
+<section class="hero"><div class="wrap split">
+<div><p class="eyebrow">Metro Vancouver & beyond</p>
+<h1>Big moves.<br><em>Small worries.</em></h1>
+<p class="intro">Moving made simple. Life made easier.</p>
+<p>From a condo across town to a new home across provinces, tell us where you’re headed and what you need moved.</p>
+<div class="actions"><a class="btn" href="{% url 'quote' %}">Get a free quote ↗</a><a href="#services">Explore services ↓</a></div></div>
+<img src="{% static 'move.svg' %}" width="640" height="510" alt="Illustration of a moving truck beside a Vancouver home and mountains">
+</div></section>
+<section class="wrap" id="services"><p class="eyebrow">Moving services</p><h2>What can we help with?</h2>
+<div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+{% for service in services %}<article><h3>{{ service.title }}</h3><p>{{ service.summary }}</p></article>{% endfor %}
+</div></section>
+<section class="soft" id="process"><div class="wrap"><p class="eyebrow">How it works</p><h2>Your move in three steps</h2>
+<div class="grid gap-6 md:grid-cols-3">
+<div><b>01</b><h3>Tell us your plans</h3><p>Share your preferred date and the details you know so far.</p></div>
+<div><b>02</b><h3>Review the scope</h3><p>Discuss access, packing and special items before agreeing on a quote.</p></div>
+<div><b>03</b><h3>Prepare for moving day</h3><p>Confirm arrangements, label boxes and keep essentials close.</p></div>
+</div></div></section>
+<section class="wrap split" id="areas"><div><p class="eyebrow">Service areas</p><h2>Local roots.<br>Long-distance moves.</h2><p>Serving Metro Vancouver, British Columbia, Alberta and interprovincial routes across Canada.</p>
+<div class="chips">{% for city in cities %}<span>{{ city }}</span>{% endfor %}</div></div>
+<div class="panel"><h3>Why MoveMate?</h3><p>Start with just four details. Add packing, storage or specialty handling to your request so the conversation starts with your priorities.</p><p>Moving dates and costs are discussed before you commit.</p></div></section>
+<section id="faq" class="wrap narrow"><h2>Frequently asked questions</h2>{% include "questions.html" %}</section>
+<section class="wrap"><div class="banner"><h2>Ready for your next move?</h2><a class="btn" href="{% url 'quote' %}">Get a free quote ↗</a></div></section>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Quote request received | MoveMate{% endblock %}
+{% block body %}
+<section class="wrap narrow"><p class="eyebrow">Request received</p>
+<h1>Thank you.</h1>
+<div class="panel"><h3>Quote reference</h3><p class="break-all">{{ reference }}</p>
+<p>Your request has been saved. Your preferred moving date and price still need confirmation. This is a quote request only.</p>
+<a class="btn" href="{% url 'home' %}">Back to home</a></div></section>
+{% endblock %}

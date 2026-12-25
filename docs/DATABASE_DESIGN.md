@@ -1,0 +1,23 @@
+# Database design
+
+Use bigint internal primary keys, timezone-aware timestamps, UUID public identifiers where exposure is necessary, and explicit deletion policies. Names below are proposed.
+
+| Entity | Relationships, constraints and access paths |
+|---|---|
+| User | Phase 1 uses an AbstractUser subclass before the first migration. The canonical staff identifier is a case-normalized username with database-enforced uniqueness. Staff email is available for future verified recovery. Deactivate former employees, preserve audit history. |
+| SiteSettings, HomepageSection | Singleton settings row, unique section key, ordered enabled sections. |
+| Service, ServiceArea, FAQ, PricingEstimate, EditorialPage | Stable unique slug per routable type. Draft and published revision pointers. Publication and display order indexes. Estimate min ≥ 0, max ≥ min, decimal CAD and approved unit. |
+| Domain translation tables | FK to owning record, unique parent/locale/revision, reviewed source revision and draft/approved/stale state. Cascade with content. |
+| BlogCategory, BlogArticle | Unique slugs, category relationships, publication timestamp and status index. Block deletion of media referenced by live content. |
+| MediaAsset | Generated storage key unique, attribution and localized alt text. Public editorial media in a separate store from private attachments. |
+| QuoteRequest | Unique opaque public reference and idempotency key scoped to session, request fingerprint, four required fields, optional addresses/details, locale, source and acknowledgment version/time. Status NEW or CONTACTED. Contacted timestamp required only for CONTACTED. Index creation date, status plus date, and lead source plus date. |
+| QuoteAttachment | FK quote, unique private object key, media type, byte count and creation date. Index retention cutoff. |
+| QuoteNote | FK quote and nullable staff author. Index quote/date. |
+| NotificationDelivery, NotificationAttempt | FK quote, unique quote/delivery type, due-state index, lease and stable message ID. Attempts unique per delivery/attempt number. Sanitize failures. |
+| KnowledgeEntry and translations | Reuse editorial revision model. Query approved enabled entries by locale. |
+| ChatConversation, ChatMessage | Session-bound opaque conversation ID, notice version and expiry timestamp. Messages ordered by per-conversation sequence. Cascade on conversation expiry. |
+| AIUsageRecord | Provider, feature, outcome, time and units without prompt or personal contact fields. Index date/feature for budget checks. |
+| ReviewIntegrationState | Singleton activation metadata and provider configuration reference. Persist provider payload only when approved by applicable terms. |
+| AuditEvent | Immutable action, nullable actor, timestamp, minimal target reference and outcome. Index action/time. Avoid quote details and redact target references where required by retention. |
+
+Use atomic transactions for quote creation, content approval, status changes with audit, and retry scheduling. Enforce idempotency at the database boundary. Use row locks or short leases for worker claims and retention tasks. Expire quote notes and delivery attempts with the quote. Keep attachment deletion recoverable with an idempotent purge job until the private object deletion succeeds.

@@ -1,0 +1,12 @@
+{
+  "name": "movemate-foundation",
+  "private": true,
+  "engines": { "node": "24.x" },
+  "scripts": {
+    "build": "tailwindcss -i ./frontend/foundation.css -o ./static/css/foundation.css --minify"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4",
+    "tailwindcss": "^4"
+  }
+}

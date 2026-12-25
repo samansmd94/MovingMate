@@ -1,0 +1,50 @@
+services:
+  web:
+    build: .
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.development
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-django-insecure-movemate-local-development-only}
+      DJANGO_DEBUG: ${DJANGO_DEBUG:-1}
+      POSTGRES_DB: ${POSTGRES_DB:-movemate}
+      POSTGRES_USER: ${POSTGRES_USER:-movemate}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-movemate-local-only}
+      POSTGRES_HOST: db
+      POSTGRES_PORT: "5432"
+      TEST_POSTGRES_HOST: db
+      TEST_POSTGRES_PORT: "5432"
+      TEST_POSTGRES_PASSWORD: ${TEST_POSTGRES_PASSWORD:-movemate-test-local-only}
+    ports:
+      - "127.0.0.1:${WEB_PORT:-8000}:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/', timeout=3).close()"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  db:
+    build:
+      context: ./docker
+      dockerfile: postgres/Dockerfile
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_BOOTSTRAP_PASSWORD:-movemate-bootstrap-local-only}
+      APP_DB_NAME: ${POSTGRES_DB:-movemate}
+      APP_DB_USER: ${POSTGRES_USER:-movemate}
+      APP_DB_PASSWORD: ${POSTGRES_PASSWORD:-movemate-local-only}
+      TEST_DB_PASSWORD: ${TEST_POSTGRES_PASSWORD:-movemate-test-local-only}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-55432}:5432"
+    volumes:
+      - postgres_data_v2:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "PGPASSWORD=\"$$APP_DB_PASSWORD\" psql -h 127.0.0.1 -U \"$$APP_DB_USER\" -d \"$$APP_DB_NAME\" -Atqc 'SELECT 1'"]
+      interval: 5s
+      timeout: 4s
+      retries: 10
+
+volumes:
+  postgres_data_v2:
