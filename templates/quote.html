@@ -2,7 +2,7 @@
 {% block title %}Request a free moving quote | MoveMate{% endblock %}
 {% block body %}
 <section class="wrap narrow">
-<p class="eyebrow">MoveMate local demo</p>
+<p class="eyebrow">MoveMate {% if request.META.MOVEMATE_EXTERNAL_DEMO %}client{% else %}local{% endif %} demo</p>
 <h1>Get a free quote</h1>
 <p>Use fictional details for this demo. Fields marked optional can wait until later.</p>
 <form method="post" class="panel grid gap-5 md:grid-cols-2">
@@ -11,7 +11,7 @@
 {% for field in form %}
 {% if field.name == 'acknowledge' %}
 <div class="wide">
-<p id="privacy"><strong>Demo privacy notice</strong> · Your details are stored in the local database for authorized staff to review this request. No marketing signup or automatic emails. Use sample information only.</p>
+<p id="privacy"><strong>Demo privacy notice</strong> · Your details are stored in the demo database for review. No marketing signup or automatic emails. Use sample information only.</p>
 <label class="consent">{{ field }} {{ field.label }}</label>{{ field.errors }}
 </div>
 {% else %}

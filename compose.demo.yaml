@@ -1,0 +1,32 @@
+services:
+  db:
+    build:
+      context: ./docker
+      dockerfile: postgres/Dockerfile
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: postgres
+      POSTGRES_PASSWORD: ${DEMO_BOOTSTRAP_PASSWORD:?Required}
+      APP_DB_NAME: movemate_external_demo
+      APP_DB_USER: movemate_demo
+      APP_DB_PASSWORD: ${DEMO_DB_PASSWORD:?Required}
+      TEST_DB_PASSWORD: ${DEMO_TEST_PASSWORD:?Required}
+    ports:
+      - "127.0.0.1:55433:5432"
+    volumes:
+      - external_demo_data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          PGPASSWORD="$$APP_DB_PASSWORD"
+          psql -h 127.0.0.1
+          -U "$$APP_DB_USER"
+          -d "$$APP_DB_NAME"
+          -Atqc 'SELECT 1'
+      interval: 5s
+      timeout: 4s
+      retries: 10
+
+volumes:
+  external_demo_data:

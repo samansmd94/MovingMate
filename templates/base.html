@@ -9,6 +9,9 @@
 <link rel="icon" type="image/svg+xml" href="{% static 'favicon.svg' %}?v=movemate-1">
 </head>
 <body>
+{% if request.META.MOVEMATE_EXTERNAL_DEMO %}
+<div class="bg-[#112B46] text-white text-center px-4 py-2 font-semibold">Client demo · Use fictional details only. Do not enter real personal information.</div>
+{% endif %}
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar">
 <a class="brand" href="{% url 'home' %}"><svg viewBox="0 0 42 40" width="42" aria-hidden="true"><path fill="#52D6AD" d="M1 34 9 6h8l5 13L32 6h9l-8 28h-8l4-15-10 12-5-12-5 15z"/></svg>Move<span>Mate</span></a>

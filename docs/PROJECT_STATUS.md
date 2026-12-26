@@ -66,3 +66,31 @@ Open http://127.0.0.1:8000/quote/ and submit fictional details with a future dat
 ### Final local demo corrections
 
 Django served the versioned MoveMate SVG favicon with HTTP 200. PostgreSQL migration quotes.0002_customer_reference preserved all three existing quotes and backfilled unique references. Confirmation, dashboard and detail display the short code. Session binding and UUID routing remain in effect. The existing phone validator passed Canadian and US normalization and invalid-input checks. All 31 tests passed, with 13 focused demo tests rerun after import cleanup. Django checks, migration consistency, Ruff lint and formatting passed. Rebuild the web image and migrate before using Compose. External sharing remains deferred.
+
+### Temporary external client demo
+
+External settings require the exact Quick Tunnel hostname and independent demo credentials. Use the isolated database on loopback port 55433. All 18 migrations applied with zero initial users and quotes. The local Gunicorn check added one fictional verification quote. The public routes, WhiteNoise assets, session confirmation, secure cookies, CSRF, host and proxy checks, staff and admin exclusion, and rolling 30-attempt hourly limit passed. All 41 tests passed. Django checks, migration consistency, Tailwind, Ruff lint and formatting passed. The limit resets on worker restart. The public tunnel awaits owner launch.
+
+Start the database from the project root and run the tunnel in the foreground.
+
+```bash
+docker compose --env-file .env.demo -p movingmate-external -f compose.demo.yaml up -d --wait db
+cloudflared tunnel --url http://127.0.0.1:8001
+```
+
+In a second terminal at the project root, enter the generated hostname without the scheme or slash. Use one worker and keep the application on loopback. The local dashboard continues to use port 8000 and its separate database.
+
+```bash
+(
+  set -e
+  set -a
+  source .env.demo
+  set +a
+  printf 'Quick Tunnel hostname: '
+  read -r DEMO_HOSTNAME
+  export DEMO_HOSTNAME
+  exec .venv/bin/gunicorn config.wsgi:application --bind 127.0.0.1:8001 --workers 1 --forwarded-allow-ips='' --preload
+)
+```
+
+Verify the HTTPS homepage and restricted paths before sharing. Use fictional information only. Stop the tunnel with Ctrl+C, then stop Gunicorn with Ctrl+C. Stop the isolated database with the same Compose options and the stop db command.
