@@ -88,3 +88,16 @@ Compose builds a PostgreSQL 17 image that sources a packaged bootstrap hook on a
 The regular Compose project now uses `postgres_data_v2` (`movingmate_postgres_data_v2` by default). Its first startup initializes a fresh development database. The original `movingmate_postgres_data` and the Phase 1.1 verification volume are retained. The change does not transfer data. See the [Phase 1.2 acceptance commands](docs/DEPLOYMENT.md#phase-12-permanent-development-volume-and-tooling).
 
 The web image runs as `movemate`. Ruff and pytest use separate cache directories under the private, writable `/tmp/movemate-tool-cache` directory. These image-only defaults leave native tool settings and application source ownership unchanged.
+
+## Cinematic homepage
+
+With the existing local PostgreSQL service running, install locked dependencies and build the local CSS and motion modules. The development server serves them directly.
+
+```bash
+npm ci
+npm run build
+node --test tests/motion.test.mjs
+uv run --locked --env-file .env python manage.py runserver 127.0.0.1:8000
+```
+
+Open http://127.0.0.1:8000/. The hero plays automatically for 5.4 seconds. Pause or replay it, then scroll through the six chapters in either direction. The skip link goes directly to services. Reduced motion and unavailable WebGL use the illustrated layout. Local verification captures belong in the Git-ignored .motion-evidence directory. For the existing external-demo setup, run the frontend build before collecting static files with its isolated settings. The Docker web image also builds the motion assets.

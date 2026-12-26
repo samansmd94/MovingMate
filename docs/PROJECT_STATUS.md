@@ -94,3 +94,25 @@ In a second terminal at the project root, enter the generated hostname without t
 ```
 
 Verify the HTTPS homepage and restricted paths before sharing. Use fictional information only. Stop the tunnel with Ctrl+C, then stop Gunicorn with Ctrl+C. Stop the isolated database with the same Compose options and the stop db command.
+
+## Cinematic redesign
+
+The feature branch builds on the external-demo checkpoint c854eef. The authorized redesign covers the hero, six scroll chapters, carousel, service areas, supporting sections and quote presentation. The existing production roadmap remains open.
+
+The local build, 41 Django tests, two deterministic scene tests, Django checks, migration consistency, Ruff lint and formatting passed. The browser review covered 1440 × 900, 1280 × 720, 768 × 1024, 390 × 844 and 320 × 680. Checked scroll reversal, fast scrolling, resizing, skip navigation, carousel buttons, keyboard and mouse dragging. Simulated reduced motion, unavailable WebGL and context loss produced the illustrated fallback. The 390 px test frame showed no horizontal overflow, zero observed layout shift and zero offscreen draws during the sampled interval. These are local observations. Physical touch, Lighthouse, field Core Web Vitals and sustained GPU performance remain unmeasured.
+
+The motion modules total about 192 KB gzip and the existing hero poster is 2.7 KB. External-demo static collection and WhiteNoise requests passed with staff and admin returning 404. The public tunnel remains inactive. See the design system and README for implementation and launch details.
+
+## Cinematic verification checkpoint
+
+The local Django homepage rendered the automatic hero, six reversible chapters and service carousel. The browser review included a 1280 × 720 desktop and a 390 × 844 phone viewport. The normal page logged no errors or warnings. Simulated reduced motion, unavailable WebGL and deliberate context loss produced the illustrated layout with all six chapters. Services navigation and quote access worked. The missing-context test produced the expected Three.js diagnostic.
+
+The first fast-scroll probe detected a late draw. After the viewport guard, both sizes recorded zero offscreen draws and zero horizontal overflow. The desktop sample recorded 143 opening intervals with median 33.3 ms and p95 34.2 ms. The phone viewport recorded 157 intervals with median 33.3 ms and p95 34.5 ms. Observed layout shift was 0.00018 and 0.00089 respectively. These are local browser observations of WebGL draw timing and layout shifts. Physical devices, GPU memory, Lighthouse and field metrics remain unmeasured.
+
+The motion modules total 756,843 bytes, or 193,485 bytes with per-file gzip. The CSS is 25,283 bytes, the fonts total 73,028 bytes and the hero poster is 2,687 bytes. Twelve screenshots and a 16.25-second, 12 fps browser-frame recording are stored locally in .motion-evidence. The temporary verification pages were removed.
+
+The frontend build, 41 Django tests, three motion tests, Django checks, migration consistency, Ruff lint and formatting and Git whitespace checks passed. The sandbox blocked writes to the default uv cache. The existing virtual environment ran the Python checks directly.
+
+## Cinematic client demo accepted
+
+On December 27, 2026, the owner confirmed **12 of 12 checks passed** on `feature/3d-motion-experience` against baseline `c854eef`. Milestones A–D are complete and accepted for the client demo. The [acceptance record](ACCEPTANCE_CRITERIA.md#cinematic-client-demo) lists each result. Production performance measurements remain open for physical devices, GPU memory, Lighthouse and field Core Web Vitals.

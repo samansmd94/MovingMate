@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 140">
+<defs>
+<g id="box">
+<path fill="#f3c187" d="M0 16 32 0 69 14 36 32Z"/>
+<path fill="#da9e63" d="M0 16 36 32v36L0 52Z"/>
+<path fill="#c17e49" d="M36 32 69 14v36L36 68Z"/>
+<path fill="#fff3cd" d="M13 10 49 25v15l8-5V21L21 6Z"/>
+<path fill="#fff" d="m6 29 18 8v9L6 38Z"/>
+</g>
+<g id="home">
+<path fill="#fff" d="M0 30 45 0 91 30v60H0Z"/>
+<path fill="#d2e8e4" d="m91 30 40-12v57L91 90Z"/>
+<path fill="#112b46" d="m-4 30 48-37 47 37 41-13-48-36-40 12-48 37Z"/>
+<path fill="#16785d" d="M14 50h20v40H14Z"/>
+<path fill="#83d7ca" d="M49 48h29v26H49Z"/>
+<path stroke="#fff" stroke-width="3" d="M64 48v26M49 61h29"/>
+</g>
+<g id="truck">
+<path fill="#112b46" d="M0 50h155v15H0Z"/>
+<rect fill="#fff" height="52" width="104" rx="4"/>
+<path fill="#52d6ad" d="M107 13h27l21 32v14h-48Z"/>
+<path fill="#112b46" d="M113 20h17l12 20h-29Z"/>
+<path fill="#52d6ad" d="M0 42h104v10H0Z"/>
+<path fill="#16785d" d="m33 34 6-20h6l4 9 7-9h7l-6 20h-6l3-10-7 8-4-8-4 10Z"/>
+<circle fill="#112b46" cx="30" cy="63" r="13"/><circle fill="#112b46" cx="126" cy="63" r="13"/>
+<circle fill="#eaf9f3" cx="30" cy="63" r="6"/><circle fill="#eaf9f3" cx="126" cy="63" r="6"/>
+</g>
+</defs>
+<symbol id="service-1" viewBox="0 0 220 140"><use href="#home" x="48" y="35"/><use href="#box" x="115" y="61"/></symbol>
+<symbol id="service-2" viewBox="0 0 220 140">
+<path fill="#112b46" d="M55 89h10v39H55zm110 0h10v39h-10z"/>
+<path fill="#c58e60" d="M35 83h155v12H35Z"/>
+<rect x="61" y="18" width="83" height="52" fill="#112b46" rx="4"/>
+<rect x="66" y="23" width="73" height="42" fill="#52d6ad" rx="3"/>
+<path fill="#112b46" d="M98 68h9v12h14v4H84v-4h14Z"/>
+<path fill="#fff" d="M155 58h22v24h-22Z"/><path fill="#16785d" d="M166 58q-20-5-17-25 16 2 17 20 2-23 23-25-3 23-23 30"/>
+</symbol>
+<symbol id="service-3" viewBox="0 0 220 140"><use href="#box" x="75" y="13"/><use href="#box" x="38" y="60"/><use href="#box" x="110" y="60"/></symbol>
+<symbol id="service-4" viewBox="0 0 220 140">
+<rect x="42" y="18" width="136" height="110" rx="8" fill="#112b46"/>
+<rect x="54" y="30" width="112" height="98" fill="#70b6a3"/>
+<path stroke="#eaf9f3" stroke-width="4" d="M54 37h112M54 47h112M54 57h112M54 67h112M54 77h112"/>
+<use href="#box" x="76" y="61"/>
+</symbol>
+<symbol id="service-5" viewBox="0 0 220 140">
+<path fill="#16785d" d="M63 40h95l-10 77H73Z"/><rect x="55" y="29" width="111" height="16" rx="7" fill="#112b46"/>
+<path fill="#112b46" d="M91 20h38v10H91Z"/>
+<path stroke="#52d6ad" stroke-width="6" d="m88 55 5 48m17-48v48m22-48-5 48"/><circle cx="80" cy="119" r="9" fill="#112b46"/><circle cx="141" cy="119" r="9" fill="#112b46"/>
+</symbol>
+<symbol id="service-6" viewBox="0 0 220 140">
+<path fill="#112b46" d="M44 23h133v78H44Z"/><path fill="#fff" d="M51 30h119v64H51Z"/>
+<path fill="#52d6ad" d="m51 94 43-45 24 22 17-11 35 34Z"/><circle cx="139" cy="46" r="10" fill="#da9e63"/>
+<path fill="#c17e49" d="M33 87h20v24h23v18H33Zm133 0h20v42h-42v-18h22Z"/>
+</symbol>
+<symbol id="service-7" viewBox="0 0 220 140"><path fill="#8bbeba" d="m12 79 53-68 44 44 33-38 67 62Z"/><path fill="#fff" d="m39 44 26-33 32 32-27-12-10 9Z"/><use href="#truck" x="30" y="53"/></symbol>
+</svg>

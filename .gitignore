@@ -10,6 +10,8 @@ __pycache__/
 htmlcov/
 node_modules/
 static/css/foundation.css
+static/motion/
+.motion-evidence/
 staticfiles/
 private-media/
 *.sqlite3

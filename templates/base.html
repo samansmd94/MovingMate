@@ -5,20 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% block title %}MoveMate | Moving in Metro Vancouver & beyond{% endblock %}</title>
 <meta name="description" content="{% block description %}Plan a home, office or long-distance move with MoveMate. Serving Metro Vancouver, BC, Alberta and interprovincial routes.{% endblock %}">
-<link rel="stylesheet" href="{% static 'css/foundation.css' %}">
+<link rel="stylesheet" href="{% static 'css/foundation.css' %}?v=journey2">
 <link rel="icon" type="image/svg+xml" href="{% static 'favicon.svg' %}?v=movemate-1">
 </head>
-<body>
+<body class="{% block page_class %}{% endblock %}">
 {% if request.META.MOVEMATE_EXTERNAL_DEMO %}
 <div class="bg-[#112B46] text-white text-center px-4 py-2 font-semibold">Client demo · Use fictional details only. Do not enter real personal information.</div>
 {% endif %}
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar">
 <a class="brand" href="{% url 'home' %}"><svg viewBox="0 0 42 40" width="42" aria-hidden="true"><path fill="#52D6AD" d="M1 34 9 6h8l5 13L32 6h9l-8 28h-8l4-15-10 12-5-12-5 15z"/></svg>Move<span>Mate</span></a>
-<nav aria-label="Main"><a href="/#services">Services</a><a href="/#areas">Service areas</a><a href="/#process">How it works</a><a href="/#faq">FAQ</a></nav>
-<a class="btn" href="{% url 'quote' %}">Get a free quote <span aria-hidden="true">↗</span></a>
-<details class="mobile"><summary>Menu</summary><nav aria-label="Mobile"><a href="/#services">Services</a><a href="/#areas">Service areas</a><a href="/#process">How it works</a><a href="/#faq">FAQ</a></nav></details>
+<nav aria-label="Main"><a href="/#services">Services</a><a href="/#areas">Service areas</a><a href="/#process">Our journey</a><a href="/#faq">FAQ</a></nav>
+<a class="btn" href="{% url 'quote' %}">Get My Free Quote <span aria-hidden="true">↗</span></a>
+<details class="mobile"><summary>Menu</summary><nav aria-label="Mobile"><a href="/#services">Services</a><a href="/#areas">Service areas</a><a href="/#process">Our journey</a><a href="/#faq">FAQ</a></nav></details>
 </div></header>
 <main id="main">{% block body %}{% endblock %}</main>
-<footer><div class="wrap bar"><div><strong>MoveMate</strong><br>Your partner in every move.</div><div>Daily, 7 AM – 7 PM Pacific<br>Metro Vancouver · BC · Alberta</div><a href="{% url 'quote' %}">Request a quote ↗</a></div></footer>
+<footer><div class="wrap bar">
+<div><a class="brand" href="/">Move<span>Mate</span></a>Your partner in every move.</div>
+<div>Daily, 7 AM – 7 PM Pacific<br>Metro Vancouver · BC · Alberta</div>
+<nav aria-label="Footer"><a href="/#services">Services</a><a href="/#faq">FAQ</a><a href="{% url 'quote' %}">Request a quote ↗</a></nav>
+</div></footer>
+<script type="module" src="{% static 'motion/navigation.js' %}"></script>
+{% block scripts %}{% endblock %}
 </body></html>

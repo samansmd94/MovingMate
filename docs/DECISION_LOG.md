@@ -30,3 +30,9 @@ Open decisions include MFA package selection, final provider contracts, competit
 
 - Keep application files root-owned and run tooling as the existing non-root user. Place pytest and Ruff caches in separate subdirectories of an owner-only directory under /tmp, configured in the image.
 - Attach the regular development project to postgres_data_v2 and preserve the original and Phase 1.1 verification volumes.
+
+## Cinematic verification correction
+
+The automatic introduction and scroll timeline share the renderer but use separate clocks. The neighbouring house exits laterally during the daylight transition. The headline remains visible longer and the stage checks live viewport bounds before drawing. Local evidence is excluded from Git and Docker build contexts.
+
+On December 27, 2026, the owner accepted milestones A–D for the client demo after all 12 checks passed. Production performance verification remains open.

@@ -15,6 +15,7 @@ COPY pyproject.toml uv.lock .python-version ./
 RUN uv sync --locked
 COPY . .
 COPY --from=assets /build/static/css/foundation.css ./static/css/foundation.css
+COPY --from=assets /build/static/motion/ ./static/motion/
 RUN useradd --system --uid 10001 --create-home movemate \
     && install -d -m 0700 -o movemate /tmp/movemate-tool-cache
 ENV RUFF_CACHE_DIR=/tmp/movemate-tool-cache/ruff \
