@@ -39,6 +39,8 @@ canvas{display:none;position:absolute;inset:0;width:100%;height:100%}
 .cinematic .poster,.cinematic .chapter-icon{display:none}
 .cinematic canvas{display:block}
 .cinematic .journey-nav{display:flex;align-items:center;justify-content:space-between;grid-column:1/-1;font-size:.84rem;font-weight:600;gap:12px}
+/* Keep the controls in view while the external notice scrolls away. */
+.demo-notice ~ main .cinematic .journey-nav{position:sticky;bottom:12px}
 .journey-nav a{border-bottom:1px solid #87aaa4}
 .steps{display:flex;align-items:center;gap:1em;font-variant-numeric:tabular-nums;color:var(--muted)}
 .steps span{color:var(--green)}

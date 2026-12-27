@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% block title %}MoveMate | Moving in Metro Vancouver & beyond{% endblock %}</title>
 <meta name="description" content="{% block description %}Plan a home, office or long-distance move with MoveMate. Serving Metro Vancouver, BC, Alberta and interprovincial routes.{% endblock %}">
-<link rel="stylesheet" href="{% static 'css/foundation.css' %}?v=journey2">
+<link rel="stylesheet" href="{% static 'css/foundation.css' %}?v=journey4">
 <link rel="icon" type="image/svg+xml" href="{% static 'favicon.svg' %}?v=movemate-1">
+{% block preload %}{% endblock %}
 </head>
 <body class="{% block page_class %}{% endblock %}">
 {% if request.META.MOVEMATE_EXTERNAL_DEMO %}
-<div class="bg-[#112B46] text-white text-center px-4 py-2 font-semibold">Client demo · Use fictional details only. Do not enter real personal information.</div>
+<div class="demo-notice bg-[#112B46] text-white text-center px-4 py-2 font-semibold">Client demo · Use fictional details only. Do not enter real personal information.</div>
 {% endif %}
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar">

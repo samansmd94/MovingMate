@@ -1,4 +1,10 @@
 {% extends "base.html" %}{% load static %}
+{% block preload %}
+{% if request.META.MOVEMATE_EXTERNAL_DEMO %}
+<link rel="modulepreload" href="{% static 'motion/three.core.min.js' %}" media="(prefers-reduced-motion: no-preference)">
+<link rel="modulepreload" href="{% static 'motion/three.module.min.js' %}" media="(prefers-reduced-motion: no-preference)">
+{% endif %}
+{% endblock %}
 {% block page_class %}homepage{% endblock %}
 {% block body %}
 <section class="journey" aria-label="The Moving Journey">
