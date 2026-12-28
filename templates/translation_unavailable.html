@@ -1,0 +1,15 @@
+{% load i18n %}
+<!doctype html>
+<html lang="en" dir="ltr">
+<head><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>{% translate "Translation unavailable" %} | MoveMate</title></head>
+<body>
+<main>
+<h1>{% translate "Translation unavailable" %}</h1>
+<a href="{% url page %}">{% translate "Continue in English" %}</a>
+<a href="{% url 'home' %}">{% translate "Home" %}</a>
+<a href="{% url 'quote' %}">{% translate "Get My Free Quote" %}</a>
+</main>
+</body>
+</html>

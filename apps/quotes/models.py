@@ -19,6 +19,7 @@ class QuoteRequest(models.Model):
     customer_reference = models.CharField(
         max_length=11, editable=False, default=generate_customer_reference
     )
+    submission_language = models.CharField(max_length=7, default="en", editable=False)
     full_name = models.CharField(max_length=150)
     phone = models.CharField(max_length=32)
     email = models.EmailField()

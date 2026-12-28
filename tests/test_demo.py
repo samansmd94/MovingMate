@@ -12,15 +12,15 @@ from apps.quotes.models import QuoteRequest
 
 
 def test_public_routes(client):
-    page = client.get("/")
+    page = client.get("/en/")
     assert page.status_code == 200
     for anchor in ("services", "areas", "process", "faq"):
-        assert f'href="/#{anchor}"'.encode() in page.content
+        assert f'href="/en/#{anchor}"'.encode() in page.content
         assert f'id="{anchor}"'.encode() in page.content
-    assert b'href="/quote/"' in page.content
-    assert client.get("/quote/").status_code == 200
+    assert b'href="/en/quote/"' in page.content
+    assert client.get("/en/quote/").status_code == 200
     assert client.post("/quote/", {}).context["form"].errors
-    assert client.get("/quote/received/").url == "/quote/"
+    assert client.get("/en/quote/received/").url == "/en/quote/"
     assert Client(enforce_csrf_checks=True).post("/quote/").status_code == 403
 
 
@@ -41,7 +41,7 @@ def test_quote_confirmation(client):
     assert response.status_code == 200
     assert lead.customer_reference.encode() in response.content
     assert lead.status == "NEW"
-    assert Client().get("/quote/received/").url == "/quote/"
+    assert Client().get("/en/quote/received/").url == "/en/quote/"
 
 
 @pytest.mark.django_db

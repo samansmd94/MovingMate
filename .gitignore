@@ -12,6 +12,8 @@ node_modules/
 static/css/foundation.css
 static/motion/
 .motion-evidence/
+.phase3-evidence/
+*.mo
 staticfiles/
 private-media/
 *.sqlite3

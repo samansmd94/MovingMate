@@ -21,3 +21,7 @@ Use bigint internal primary keys, timezone-aware timestamps, UUID public identif
 | AuditEvent | Immutable action, nullable actor, timestamp, minimal target reference and outcome. Index action/time. Avoid quote details and redact target references where required by retention. |
 
 Use atomic transactions for quote creation, content approval, status changes with audit, and retry scheduling. Enforce idempotency at the database boundary. Use row locks or short leases for worker claims and retention tasks. Expire quote notes and delivery attempts with the quote. Keep attachment deletion recoverable with an idempotent purge job until the private object deletion succeeds.
+
+## Phase 3 quote locale
+
+Migration quotes.0003_submission_language adds a seven-character submission_language with an English default. Existing quotes retain their internal UUIDs, customer references, details, statuses and timestamps. Successful submissions store the active locale for future notifications. Switching languages creates no quote. The confirmation lookup stays session-bound and the staff interface remains English.

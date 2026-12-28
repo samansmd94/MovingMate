@@ -36,6 +36,7 @@ DATABASES = {
 ALLOWED_HOSTS = [hostname]
 CSRF_TRUSTED_ORIGINS = [f"https://{hostname}"]
 ROOT_URLCONF = "config.external_demo_urls"
+ALLOW_TRANSLATION_DRAFTS = True
 SESSION_COOKIE_SECURE = True
 CSRF_COOKIE_SECURE = True
 SESSION_COOKIE_HTTPONLY = True
@@ -49,6 +50,7 @@ MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
+    "apps.core.localization.PublicLocaleMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "config.demo_middleware.QuoteLimit",

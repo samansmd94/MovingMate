@@ -39,7 +39,10 @@ class QuoteLimit(MiddlewareMixin):
     lock = Lock()
 
     def process_view(self, request, view_func, view_args, view_kwargs):
-        if request.method != "POST" or request.resolver_match.url_name != "quote":
+        if request.method != "POST" or request.resolver_match.url_name not in {
+            "quote",
+            "legacy_quote",
+        }:
             return None
         with self.lock:
             now = monotonic()

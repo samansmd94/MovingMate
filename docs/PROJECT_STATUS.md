@@ -1,6 +1,6 @@
 # Project status
 
-Phase 0 and its handover were accepted. Phase 1 was authorized in the current MoveMate workspace. Foundation files are present. Phase 1 stays open until the remaining local acceptance checks pass. Phase 2 needs separate explicit approval.
+Phase 0 and its handover were accepted. See the [production roadmap review](#production-roadmap-review) for the current checkpoint. The earlier sections record historical verification results.
 
 ## Foundation
 
@@ -116,3 +116,39 @@ The frontend build, 41 Django tests, three motion tests, Django checks, migratio
 ## Cinematic client demo accepted
 
 On December 27, 2026, the owner confirmed **12 of 12 checks passed** on `feature/3d-motion-experience` against baseline `c854eef`. Milestones A–D are complete and accepted for the client demo. The [acceptance record](ACCEPTANCE_CRITERIA.md#cinematic-client-demo) lists each result. Production performance measurements remain open for physical devices, GPU memory, Lighthouse and field Core Web Vitals.
+
+## Production roadmap review
+
+On December 28, 2026, the clean starting tree on `main` matched local `origin/main` at `97e9dfa`. The Phase 1 technical checks and initial commit are complete. Formal foundation closure remains an owner decision. The English client demo is accepted. Production settings currently expose only the health endpoint. Local password-only staff access remains a demo exception pending MFA.
+
+Previous verification recorded 41 passing Django tests and three motion tests. The external demo served the fictional quote confirmation over HTTPS. After a reload, both compressed Three.js modules matched the local build and the browser rendered all six chapters. First-visit tunnel reliability remains unresolved. Production Lighthouse, physical-device performance, GPU memory reclamation and field Core Web Vitals remain outstanding.
+
+The [reconciled roadmap and Phase 3 plan](IMPLEMENTATION_PLAN.md#production-roadmap-reconciliation) identify reusable features and remaining gates. At that checkpoint, Phase 3 awaited explicit authorization. This review used existing test evidence and targeted inspection.
+
+## Phase 3 recovery checkpoint
+
+December 28, 2026. Milestones 3.1–3.7 are implemented for local review. Owner acceptance and qualified human translation review remain open. The working tree includes the original reconciliation and Phase 3 changes on main at 97e9dfa. Git metadata was read-only. The documentation checkpoint and feature branch require owner-local Git access.
+
+The earlier development migration preserved all four existing quote records. The recovered public route test passed. The browser review exposed an untranslated phone label and a Persian headline overlapping the moon. Both were corrected and rechecked. Legacy and localized quote submissions now share the same external-demo rate limit.
+
+Django reported 52 passing tests and zero failures. All three motion tests passed. Django checks, migration consistency, Ruff lint and formatting, frontend build, gettext validation, static collection and Git whitespace checks passed. GNU msgfmt flagged absent translator, revision date and team metadata on the drafts. npm warned about its environment proxy setting. The external-demo test client served localized pages, motion and fonts with noindex. Staff and admin paths returned 404. No tunnel was activated.
+
+Production remains health-only. Intermittent Cloudflare first visits, physical-device performance, Lighthouse, GPU memory reclamation and field Core Web Vitals remain outstanding.
+
+## Phase 3.8 owner acceptance corrections
+
+Initial owner acceptance was 21/24 with three failures and no pending checks. The first-visit dialog relied on a short-lived root redirect marker consumed at render time. Direct visits bypassed it and refresh could lose the prompt. Any homepage without a supported preference now prompts until a choice or dismissal is recorded.
+
+The original desktop Escape path and explicit URL routing worked in the test browser. The precise owner-specific failures remain unconfirmed. The previous dismissal handler forced English and relied on native focus behavior. The revised dialog explicitly wraps keyboard focus, closes on Escape or Dismiss, restores the visible trigger, unlocks scrolling and saves the displayed locale. The 365-day cookie never overrides a supported URL. Browser tests used a fresh preference cookie namespace on the local Django server.
+
+Reviewed 132 entries per catalog. Revised 83 Persian, 89 Punjabi and 77 Simplified Chinese entries. All remain drafts. The approval registry is empty. The owner-approved Persian estimate term is recorded in the glossary.
+
+Final verification passed 56 Django tests in 1.37 seconds and 3 motion tests. System checks, migration consistency, Ruff lint and format, frontend build, gettext compilation and Git whitespace checks passed. The focused catalog test initially excluded the plural entry from its count. The corrected test passed. GNU msgfmt reported 132 translated entries per locale and missing draft metadata for translator, team and revision date. npm reported an environment proxy warning. No production release or Phase 4 work occurred. The owner subsequently completed reacceptance.
+
+## Phase 3 closure
+
+On December 28, 2026, the owner accepted Phase 3 including milestone 3.8 for local development. The final acceptance score was 24/24 and the corrective retest passed 5/5 with no observations. The [acceptance record](ACCEPTANCE_CRITERIA.md#phase-38-owner-retest) lists the five checks. The technical baseline is 56 passing Django tests, three passing motion tests and three compiled gettext catalogs. Review covered 396 entries and revised 249.
+
+The [contextual glossary](TRANSLATION_GLOSSARY.md) preserves the approved Persian estimate terminology. All three non-English catalogs remain drafts pending qualified linguistic review. The publication registry remains empty. Production remains health-only. Staff MFA, security and privacy review, deployment, hosting, provider activation, physical-device performance, Lighthouse, GPU memory reclamation, field Core Web Vitals and intermittent Cloudflare first-visit reliability remain open.
+
+Phase 4 public pages are next, pending separate owner authorization.

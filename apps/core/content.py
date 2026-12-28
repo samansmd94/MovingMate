@@ -1,23 +1,34 @@
+from django.utils.translation import gettext_lazy as _
+
 SERVICES = [
-    ("Residential moving", "Plan a move from a studio, condo or family home."),
+    (_("Residential moving"), _("Plan a move from a studio, condo or family home.")),
     (
-        "Commercial & office",
-        "Coordinate desks, equipment and supplies around business hours.",
+        _("Commercial & office"),
+        _("Coordinate desks, equipment and supplies around business hours."),
     ),
-    ("Packing services", "Get help wrapping fragile pieces and organizing boxes."),
-    ("Storage services", "Plan a temporary stop between move-out and move-in."),
-    ("Junk removal", "Clear unwanted furniture and clutter before moving day."),
-    ("Specialty moving", "Discuss extra protection for delicate or oversized items."),
-    ("Long-distance moving", "Plan the route and timing for a move across provinces."),
+    (
+        _("Packing services"),
+        _("Get help wrapping fragile pieces and organizing boxes."),
+    ),
+    (_("Storage services"), _("Plan a temporary stop between move-out and move-in.")),
+    (_("Junk removal"), _("Clear unwanted furniture and clutter before moving day.")),
+    (
+        _("Specialty moving"),
+        _("Discuss extra protection for delicate or oversized items."),
+    ),
+    (
+        _("Long-distance moving"),
+        _("Plan the route and timing for a move across provinces."),
+    ),
 ]
 CITIES = [
-    "Vancouver",
-    "Burnaby",
-    "Surrey",
-    "Richmond",
-    "Coquitlam",
-    "North Vancouver",
-    "West Vancouver",
+    _("Vancouver"),
+    _("Burnaby"),
+    _("Surrey"),
+    _("Richmond"),
+    _("Coquitlam"),
+    _("North Vancouver"),
+    _("West Vancouver"),
 ]
 
 

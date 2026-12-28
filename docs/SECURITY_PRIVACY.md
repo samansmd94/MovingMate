@@ -13,3 +13,9 @@ Schedule dry-run reports with aggregate counts. Require business and privacy app
 Provide an owner-operated process to verify identity, find relevant records, securely deliver permitted data, record corrections and resolve exceptions. Confirm BC PIPA and PIPEDA applicability and vendor disclosures before launch. No marketing subscription or unrelated AI training from lead collection.
 
 - [BC OIPC privacy policy guidance](https://www.oipc.bc.ca/documents/guidance-documents/2164)
+
+## Phase 3 language switching
+
+The language cookie holds only a supported code for 365 days with HttpOnly, SameSite=Lax and Secure under HTTPS. Language changes use CSRF-protected POSTs to known routes. Quote switching renders the submitted fields from the same request, preserving validation feedback when previously validated. The response is no-store. There is no separate draft record, browser storage, URL payload or expiry job. Leaving the form discards its temporary values. Successful submissions retain only the internal confirmation identifier in the session.
+
+The external demo retains its isolated database, host checks, secure cookies, noindex headers and a shared 30-per-hour quote POST limit across every locale and the legacy endpoint. Staff and admin remain excluded. Future file uploads require separate private handling.

@@ -23,3 +23,13 @@ Store each locale independently. Bind approval to a published source revision. U
 ## Phase boundaries and audit dependency
 
 Phase 5 saves the quote, attachment metadata and notification intents atomically. Phase 6 adds dispatch, delivery, retries and recovery. Website and chatbot handlers share the future quote service. Business domain services must not import dashboard presentation modules. Route audit writes through an application-level interface or the workflow coordinator.
+
+## Phase 3 localization and publication
+
+Django i18n_patterns and PublicLocaleMiddleware resolve explicit prefixes before saved preferences. The root defaults to English. Unsupported prefixes return 404. Staff, health and static routes are unprefixed. The selector accepts a supported locale and a named page only. Legacy GET redirects preserve ref and selected campaign keys. An unconfigured visitor sees the dialog on any public homepage, including direct links. The active URL supplies the initial selection. Dismissal saves the current locale even when a different radio is highlighted. The single preference cookie lasts 365 days.
+
+English source strings use gettext, lazy labels, plural forms and shared template tags. Playback controls read escaped localized data attributes. The canonical public homepage and reciprocal hreflang links use eligible locales only. English is x-default. Quote, confirmation, drafts and external-demo pages use noindex.
+
+The review registry in locale/reviews.json stores metadata only. For each locale and page, record the real reviewer, approved_at, source and catalog digests after qualified human review. Compute the source with apps.core.publication.revision over the ordered SHARED and SOURCES[page] paths rooted at BASE_DIR. Compute catalog with revision over the compiled django.mo path. A changed page or shared source invalidates the corresponding approvals. A changed catalog conservatively invalidates all its page approvals. A missing catalog, absent review or stale digest withholds the page in publication mode and offers an English equivalent. Development and the fictional demo permit drafts. Production currently exposes health only.
+
+Future CMS translations will use language-specific records with published source revisions, independent draft editing and review. Only publication of a changed source revision should trigger CMS staleness.

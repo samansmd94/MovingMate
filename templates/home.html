@@ -1,4 +1,4 @@
-{% extends "base.html" %}{% load static %}
+{% extends "base.html" %}{% load static i18n %}
 {% block preload %}
 {% if request.META.MOVEMATE_EXTERNAL_DEMO %}
 <link rel="modulepreload" href="{% static 'motion/three.core.min.js' %}" media="(prefers-reduced-motion: no-preference)">
@@ -7,17 +7,17 @@
 {% endblock %}
 {% block page_class %}homepage{% endblock %}
 {% block body %}
-<section class="journey" aria-label="The Moving Journey">
+<section class="journey" aria-label="{% translate 'The Moving Journey' %}">
   <div id="process"></div>
   <div class="stage">
-    <div class="story">
+    <div class="story" aria-live="polite">
       <div class="hero-copy">
-        <p class="eyebrow">Metro Vancouver & beyond</p>
-        <h1><span>Big moves.</span><span><em>Small worries.</em></span></h1>
-        <p class="intro">From your first box to your new beginning.</p>
+        <p class="eyebrow">{% translate "Metro Vancouver & beyond" %}</p>
+        <h1><span>{% translate "Big moves." %}</span><span><em>{% translate "Small worries." %}</em></span></h1>
+        <p class="intro">{% translate "From your first box to your new beginning." %}</p>
         <div class="actions">
-          <a class="btn" href="{% url 'quote' %}">Get My Free Quote <span aria-hidden="true">↗</span></a>
-          <a href="#services">Explore Our Services <span aria-hidden="true">↓</span></a>
+          <a class="btn" href="{% url 'quote' %}">{% translate "Get My Free Quote" %}<span aria-hidden="true">↗</span></a>
+          <a href="#services">{% translate "Explore Our Services" %}<span aria-hidden="true">↓</span></a>
         </div>
       </div>
       {% include "journey.html" %}
@@ -27,49 +27,49 @@
       <canvas></canvas>
     </div>
     <div class="journey-nav">
-      <a class="scroll-hint" href="#process">Explore the moving journey ↓</a>
-      <button class="playback" type="button">Pause</button>
-      <span class="steps" aria-hidden="true"><span>01</span><i></i>06</span>
-      <a href="#services">Skip moving journey ↗</a>
+      <a class="scroll-hint" data-short="{% translate 'Scroll' %} ↓" href="#process">{% translate "Explore the moving journey" %} ↓</a>
+      <button class="playback" data-pause="{% translate 'Pause' %}" data-play="{% translate 'Play' %}" data-replay="{% translate 'Replay' %}" type="button">{% translate "Pause" %}</button>
+      <span class="steps" role="status" aria-label="{% translate 'Journey progress' %}"><span>01</span><i></i>06</span>
+      <a href="#services">{% translate "Skip moving journey" %} ↗</a>
     </div>
   </div>
 </section>
-<section id="services" aria-label="Moving services">
+<section id="services" aria-label="{% translate 'Moving services' %}">
   <div class="wrap service-heading">
-    <div><p class="eyebrow">Our services</p><h2>What are you moving?</h2></div>
+    <div><p class="eyebrow">{% translate "Our services" %}</p><h2>{% translate "What are you moving?" %}</h2></div>
     <div class="controls">
-      <button aria-label="Previous service" type="button">←</button>
-      <button aria-label="Next service" type="button">→</button>
+      <button aria-label="{% translate 'Previous service' %}" type="button">←</button>
+      <button aria-label="{% translate 'Next service' %}" type="button">→</button>
     </div>
   </div>
-  <div class="carousel" tabindex="0" role="region" aria-label="Services carousel">
+  <div class="carousel" tabindex="0" role="region" aria-label="{% translate 'Services carousel' %}">
     {% for service in services %}
     <article>
       <svg viewBox="0 0 220 140" aria-hidden="true"><use href="{% static 'services.svg' %}#service-{{ forloop.counter }}"/></svg>
       <h3>{{ service.title }}</h3><p>{{ service.summary }}</p>
-      <a href="{% url 'quote' %}" aria-label="Get a free quote for {{ service.title }}">Get a free quote ↗</a>
+      <a href="{% url 'quote' %}" aria-label="{% blocktranslate with title=service.title %}Get a free quote for {{ title }}{% endblocktranslate %}">{% translate "Get a free quote" %} ↗</a>
     </article>
     {% endfor %}
   </div>
 </section>
 <section id="areas" class="soft">
   <div class="wrap split">
-    <div><p class="eyebrow">Service areas</p><h2>Across town.<br>Across provinces.</h2>
-      <p>Moving within Metro Vancouver, across British Columbia and Alberta, or between provinces? Tell us where you’re headed.</p>
+    <div><p class="eyebrow">{% translate "Service areas" %}</p><h2>{% translate "Across town." %}<br>{% translate "Across provinces." %}</h2>
+      <p>{% translate "Moving within Metro Vancouver, across British Columbia and Alberta, or between provinces? Tell us where you’re headed." %}</p>
       <div class="chips">{% for city in cities %}<a href="{% url 'quote' %}">{{ city }}</a>{% endfor %}</div>
     </div>
     {% include "landscape.html" %}
   </div>
 </section>
 <section class="wrap split about">
-  <div><p class="eyebrow">About MoveMate</p><h2>Your partner in every move.</h2></div>
-  <div><p class="intro">A good move starts with a clear conversation.</p>
-    <p>Tell us what’s coming with you, what needs extra care and when you’d like to move. We’ll discuss access, packing and timing with you before you decide.</p>
-    <p>Available every day from 7 AM to 7 PM Pacific.</p>
+  <div><p class="eyebrow">{% translate "About MoveMate" %}</p><h2>{% translate "Your partner in every move." %}</h2></div>
+  <div><p class="intro">{% translate "A good move starts with a clear conversation." %}</p>
+    <p>{% translate "Tell us what’s coming with you, what needs extra care and when you’d like to move. We’ll discuss access, packing and timing with you before you decide." %}</p>
+    <p>{% translate "Available every day from 7 AM to 7 PM Pacific." %}</p>
   </div>
 </section>
-<section id="faq" class="wrap split"><div><p class="eyebrow">Before moving day</p><h2>Frequently asked questions</h2></div>
+<section id="faq" class="wrap split"><div><p class="eyebrow">{% translate "Before moving day" %}</p><h2>{% translate "Frequently asked questions" %}</h2></div>
 <div>{% include "questions.html" %}</div></section>
-<section class="wrap closing"><div class="banner"><h2>Where’s next?</h2><a class="btn" href="{% url 'quote' %}">Get My Free Quote ↗</a></div></section>
+<section class="wrap closing"><div class="banner"><h2>{% translate "Where’s next?" %}</h2><a class="btn" href="{% url 'quote' %}">{% translate "Get My Free Quote" %} ↗</a></div></section>
 {% endblock %}
-{% block scripts %}<script type="module" src="{% static 'motion/start.js' %}?v=journey2"></script>{% endblock %}
+{% block scripts %}<script type="module" src="{% static 'motion/start.js' %}?v=phase3"></script>{% endblock %}

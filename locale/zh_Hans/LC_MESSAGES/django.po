@@ -1,0 +1,410 @@
+# MoveMate interface translations. Draft pending human review.
+msgid ""
+msgstr ""
+"Project-Id-Version: MoveMate Phase 3\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-28 09:24-0700\n"
+"Language: zh_Hans\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Residential moving"
+msgstr "家庭搬家"
+
+msgid "Plan a move from a studio, condo or family home."
+msgstr "从单间公寓、产权公寓或自家住宅搬出，提前规划好搬家事宜。"
+
+msgid "Commercial & office"
+msgstr "办公室及商业搬迁"
+
+msgid "Coordinate desks, equipment and supplies around business hours."
+msgstr "根据办公时间安排桌椅、设备和办公用品的搬运。"
+
+msgid "Packing services"
+msgstr "打包服务"
+
+msgid "Get help wrapping fragile pieces and organizing boxes."
+msgstr "帮您包好易碎物品，分门别类装箱。"
+
+msgid "Storage services"
+msgstr "仓储服务"
+
+msgid "Plan a temporary stop between move-out and move-in."
+msgstr "搬出旧居后还不能入住新家？提前安排临时存放物品。"
+
+msgid "Junk removal"
+msgstr "废旧物品清运"
+
+msgid "Clear unwanted furniture and clutter before moving day."
+msgstr "搬家前，先清理闲置家具和杂物。"
+
+msgid "Specialty moving"
+msgstr "特殊物品搬运"
+
+msgid "Discuss extra protection for delicate or oversized items."
+msgstr "物品易损或尺寸较大？和我们商量如何做好额外防护。"
+
+msgid "Long-distance moving"
+msgstr "长途搬家"
+
+msgid "Plan the route and timing for a move across provinces."
+msgstr "提前规划跨省搬家的路线和时间。"
+
+msgid "Vancouver"
+msgstr "温哥华"
+
+msgid "Burnaby"
+msgstr "本拿比"
+
+msgid "Surrey"
+msgstr "素里"
+
+msgid "Richmond"
+msgstr "列治文"
+
+msgid "Coquitlam"
+msgstr "高贵林"
+
+msgid "North Vancouver"
+msgstr "北温哥华"
+
+msgid "West Vancouver"
+msgstr "西温哥华"
+
+msgid "English"
+msgstr "English"
+
+msgid "Persian"
+msgstr "波斯语"
+
+msgid "Punjabi"
+msgstr "旁遮普语"
+
+msgid "Simplified Chinese"
+msgstr "简体中文"
+
+msgid "Enter a valid phone number."
+msgstr "请填写有效的电话号码。"
+
+msgid "I agree to be contacted about this request and have read the demo privacy notice."
+msgstr "我已阅读演示版隐私声明，同意您就本次申请与我联系。"
+
+msgid "Full name"
+msgstr "姓名"
+
+msgid "Phone"
+msgstr "电话号码"
+
+msgid "Email"
+msgstr "电子邮箱"
+
+msgid "Pickup address"
+msgstr "搬出地址"
+
+msgid "Moving details"
+msgstr "搬家需求"
+
+msgid "Destination address"
+msgstr "搬入地址"
+
+msgid "Preferred moving date"
+msgstr "希望搬家的日期"
+
+msgid "This field is required."
+msgstr "请填写此项。"
+
+#, python-format
+msgid "Use at most %(limit_value)d character."
+msgid_plural "Use at most %(limit_value)d characters."
+msgstr[0] "最多可输入 %(limit_value)d 个字符。"
+
+msgid "Enter a valid email address."
+msgstr "请填写有效的电子邮箱地址。"
+
+msgid "Enter a valid date."
+msgstr "请输入有效日期。"
+
+msgid "Enter a valid phone number, including your area code."
+msgstr "请填写有效的电话号码，包括区号。"
+
+msgid "Enter a valid Canadian or US phone number."
+msgstr "请填写有效的加拿大或美国电话号码。"
+
+msgid "Choose today or a future date in Vancouver."
+msgstr "请按温哥华当地时间选择今天或之后的日期。"
+
+msgid "We couldn’t save your request. Please try again."
+msgstr "未能保存您的申请，请重试。"
+
+msgid "MoveMate | Moving in Metro Vancouver & beyond"
+msgstr "MoveMate | 大温哥华及周边地区搬家服务"
+
+msgid "Plan a home, office or long-distance move with MoveMate. Serving Metro Vancouver, BC, Alberta and interprovincial routes."
+msgstr "家庭搬家、办公室搬迁或长途搬家，都可以和 MoveMate 一起规划。服务范围包括大温哥华、不列颠哥伦比亚省、阿尔伯塔省及跨省搬家。"
+
+msgid "Client demo · Use fictional details only. Do not enter real personal information."
+msgstr "客户演示 · 请仅使用虚构信息，切勿填写真实个人资料。"
+
+msgid "Skip to content"
+msgstr "跳至正文"
+
+msgid "Main"
+msgstr "主导航"
+
+msgid "Services"
+msgstr "服务"
+
+msgid "Service areas"
+msgstr "服务范围"
+
+msgid "Our journey"
+msgstr "搬家全过程"
+
+msgid "FAQ"
+msgstr "常见问题"
+
+msgid "Get My Free Quote"
+msgstr "获取免费报价"
+
+msgid "Menu"
+msgstr "菜单"
+
+msgid "Mobile"
+msgstr "手机导航"
+
+msgid "Choose language"
+msgstr "选择语言"
+
+msgid "Continue"
+msgstr "继续"
+
+msgid "Dismiss"
+msgstr "关闭"
+
+msgid "Your partner in every move."
+msgstr "每次搬家，我们都在您身边。"
+
+msgid "Daily, 7 AM – 7 PM Pacific"
+msgstr "每天早上 7 点至晚上 7 点（太平洋时间）"
+
+msgid "Metro Vancouver · BC · Alberta"
+msgstr "大温哥华 · 不列颠哥伦比亚省 · 阿尔伯塔省"
+
+msgid "Footer"
+msgstr "页脚"
+
+msgid "Request a quote"
+msgstr "申请报价"
+
+msgid "Quote request received | MoveMate"
+msgstr "已收到报价申请 | MoveMate"
+
+msgid "Your MoveMate quote request has been received."
+msgstr "MoveMate 已收到您的报价申请。"
+
+msgid "Request received"
+msgstr "已收到申请"
+
+msgid "Thank you."
+msgstr "谢谢您。"
+
+msgid "Quote reference"
+msgstr "申请编号"
+
+msgid "Your request has been saved. Your preferred moving date and price still need confirmation. This is a quote request only."
+msgstr "您的报价申请已保存。搬家日期和费用仍需确认，提交申请并不代表已预订。"
+
+msgid "Back to home"
+msgstr "返回首页"
+
+msgid "The Moving Journey"
+msgstr "搬家全过程"
+
+msgid "Metro Vancouver & beyond"
+msgstr "大温哥华及周边地区"
+
+msgid "Big moves."
+msgstr "搬家是大事，"
+
+msgid "Small worries."
+msgstr "少点烦心事。"
+
+msgid "From your first box to your new beginning."
+msgstr "从打包第一箱到开启新生活。"
+
+msgid "Explore Our Services"
+msgstr "了解我们的服务"
+
+msgid "Scroll"
+msgstr "向下滚动"
+
+msgid "Explore the moving journey"
+msgstr "看看搬家全过程"
+
+msgid "Pause"
+msgstr "暂停"
+
+msgid "Play"
+msgstr "播放"
+
+msgid "Replay"
+msgstr "重播"
+
+msgid "Journey progress"
+msgstr "搬家进度"
+
+msgid "Skip moving journey"
+msgstr "跳至服务介绍"
+
+msgid "Moving services"
+msgstr "搬家服务"
+
+msgid "Our services"
+msgstr "我们的服务"
+
+msgid "What are you moving?"
+msgstr "您要搬哪些物品？"
+
+msgid "Previous service"
+msgstr "上一项服务"
+
+msgid "Next service"
+msgstr "下一项服务"
+
+msgid "Services carousel"
+msgstr "服务轮播列表"
+
+#, python-format
+msgid "Get a free quote for %(title)s"
+msgstr "获取%(title)s免费报价"
+
+msgid "Get a free quote"
+msgstr "获取免费报价"
+
+msgid "Across town."
+msgstr "从同城搬家"
+
+msgid "Across provinces."
+msgstr "到跨省搬家。"
+
+msgid "Moving within Metro Vancouver, across British Columbia and Alberta, or between provinces? Tell us where you’re headed."
+msgstr "在大温哥华、不列颠哥伦比亚省或阿尔伯塔省内搬家，还是要跨省搬家？告诉我们您要搬到哪里。"
+
+msgid "About MoveMate"
+msgstr "关于 MoveMate"
+
+msgid "A good move starts with a clear conversation."
+msgstr "搬家更顺利，先把需求说清楚。"
+
+msgid "Tell us what’s coming with you, what needs extra care and when you’d like to move. We’ll discuss access, packing and timing with you before you decide."
+msgstr "请告诉我们要搬哪些东西、哪些物品需要特别保护，以及您希望哪天搬家。您决定之前，我们会和您沟通楼宇进出条件、打包和时间安排。"
+
+msgid "Available every day from 7 AM to 7 PM Pacific."
+msgstr "每天早上 7 点至晚上 7 点（太平洋时间）均可联系我们。"
+
+msgid "Before moving day"
+msgstr "搬家前"
+
+msgid "Frequently asked questions"
+msgstr "常见问题"
+
+msgid "Where’s next?"
+msgstr "您要搬到哪里？"
+
+msgid "Every move begins somewhere."
+msgstr "每次搬家都有起点。"
+
+msgid "A familiar room. A new address. Let’s start with what matters."
+msgstr "熟悉的房间，新的地址。先收拾您最在意的东西。"
+
+msgid "Pack with care."
+msgstr "细心打包。"
+
+msgid "Wrap the fragile pieces and keep the essentials together."
+msgstr "包好易碎物品，把日常必需品放在一起。"
+
+msgid "Leave the heavy lifting to us."
+msgstr "重物就交给我们吧。"
+
+msgid "From the front door to the truck, each box has its place."
+msgstr "从家门口到搬家车上，每个纸箱都有自己的位置。"
+
+msgid "Going places."
+msgstr "出发了。"
+
+msgid "Across Vancouver or over the provincial line, plan the route together."
+msgstr "无论在温哥华市内搬家还是跨省搬家，我们一起规划路线。"
+
+msgid "Welcome home."
+msgstr "欢迎入住新家。"
+
+msgid "Open the boxes, settle in and make the space yours."
+msgstr "打开纸箱，安顿下来，按自己的喜好布置新家。"
+
+msgid "Your next chapter starts here."
+msgstr "新生活从这里开始。"
+
+msgid "Share your plans and request a free quote."
+msgstr "告诉我们您的搬家计划，申请免费报价。"
+
+msgid "Can I request a quote without both addresses?"
+msgstr "搬出和搬入地址还没确定，可以申请报价吗？"
+
+msgid "Yes. Start with your name, phone, email and preferred date. You can share addresses later."
+msgstr "可以。先填写姓名、电话号码、电子邮箱和希望搬家的日期，地址可以稍后再提供。"
+
+msgid "Can you help me pack?"
+msgstr "你们能帮忙打包吗？"
+
+msgid "Yes. Tell us which rooms, fragile pieces or bulky items need extra care."
+msgstr "可以。请告诉我们哪些房间的物品、易碎品或大件物品需要特别保护。"
+
+msgid "Does a request reserve my date?"
+msgstr "提交报价申请就能预订搬家日期吗？"
+
+msgid "A quote request starts the conversation. Availability and arrangements need separate confirmation."
+msgstr "提交报价申请后，我们会与您沟通。能否安排在您希望的日期搬家，以及具体安排，都需要另行确认。"
+
+msgid "Request a free moving quote | MoveMate"
+msgstr "申请搬家免费报价 | MoveMate"
+
+msgid "Request a free moving quote from MoveMate."
+msgstr "向 MoveMate 申请搬家免费报价。"
+
+msgid "MoveMate client demo"
+msgstr "MoveMate 客户演示"
+
+msgid "MoveMate local demo"
+msgstr "MoveMate 本地演示"
+
+msgid "Use fictional details for this demo. Fields marked optional can wait until later."
+msgstr "演示时请使用虚构信息。选填项可以稍后填写。"
+
+msgid "Please review the highlighted fields."
+msgstr "请检查标出的项目。"
+
+msgid "Demo privacy notice"
+msgstr "演示版隐私声明"
+
+msgid "Your details are stored in the demo database for review. No marketing signup or automatic emails. Use sample information only."
+msgstr "您填写的信息会存入演示数据库供核对。我们不会为您订阅营销邮件，也不会自动发送邮件。请只填写示例信息。"
+
+msgid "Required"
+msgstr "必填"
+
+msgid "Optional"
+msgstr "选填"
+
+msgid "Submit quote request"
+msgstr "提交报价申请"
+
+msgid "Translation unavailable"
+msgstr "暂无译文"
+
+msgid "Continue in English"
+msgstr "继续使用英语"
+
+msgid "Home"
+msgstr "首页"

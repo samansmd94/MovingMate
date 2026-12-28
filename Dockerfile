@@ -11,9 +11,12 @@ COPY --from=ghcr.io/astral-sh/uv:0.13.9 /uv /usr/local/bin/uv
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 \
     PATH="/app/.venv/bin:$PATH" UV_PYTHON_DOWNLOADS=never
 WORKDIR /app
+RUN apt-get update && apt-get install -y --no-install-recommends gettext \
+    && rm -rf /var/lib/apt/lists/*
 COPY pyproject.toml uv.lock .python-version ./
 RUN uv sync --locked
 COPY . .
+RUN python manage.py compilemessages -l fa -l pa -l zh_Hans
 COPY --from=assets /build/static/css/foundation.css ./static/css/foundation.css
 COPY --from=assets /build/static/motion/ ./static/motion/
 RUN useradd --system --uid 10001 --create-home movemate \

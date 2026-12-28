@@ -1,9 +1,8 @@
 from django.contrib.auth.views import LoginView, LogoutView
 from django.urls import path, reverse_lazy
 
-from apps.core.content import home
 from apps.dashboard.views import StaffLoginForm, dashboard, detail
-from apps.quotes.views import confirmation, quote
+from config.public_urls import public_patterns
 from config.urls import urlpatterns as foundation
 
 urlpatterns = [
@@ -24,7 +23,5 @@ urlpatterns = [
     ),
     path("staff/", dashboard, name="dashboard"),
     path("staff/<uuid:reference>/", detail, name="lead_detail"),
-    path("", home, name="home"),
-    path("quote/received/", confirmation, name="confirmation"),
-    path("quote/", quote, name="quote"),
+    *public_patterns,
 ]

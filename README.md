@@ -1,6 +1,6 @@
 # MoveMate
 
-MoveMate is a multilingual moving company website for Metro Vancouver, BC, Alberta and interprovincial moves. Phase 0 documents the project before the Django foundation is built.
+MoveMate is a Django website for moving services in Metro Vancouver, BC, Alberta and across Canadian provinces. The local demo includes a cinematic homepage, a quote workflow and an English staff dashboard. The owner accepted Phase 3 and milestone 3.8 for local development on December 28, 2026. Phase 4 awaits authorization. The Persian, Punjabi and Simplified Chinese catalogs remain drafts.
 
 ## Project documents
 
@@ -101,3 +101,30 @@ uv run --locked --env-file .env python manage.py runserver 127.0.0.1:8000
 ```
 
 Open http://127.0.0.1:8000/. The hero plays automatically for 5.4 seconds. Pause or replay it, then scroll through the six chapters in either direction. The skip link goes directly to services. Reduced motion and unavailable WebGL use the illustrated layout. Local verification captures belong in the Git-ignored .motion-evidence directory. For the existing external-demo setup, run the frontend build before collecting static files with its isolated settings. The Docker web image also builds the motion assets.
+
+## Phase 3 local startup and translation workflow
+
+Use the existing local .env, PostgreSQL service, Python 3.13, Node 24, uv and GNU gettext. On macOS, install gettext with Homebrew if missing and add its bin directory to PATH. From the repository root run
+
+```sh
+export PATH="$(brew --prefix gettext)/bin:$PATH"
+docker compose up -d db
+uv sync --locked
+npm ci
+npm run build
+uv run --locked python manage.py compilemessages -l fa -l pa -l zh_Hans --ignore=.venv --ignore=node_modules --ignore=staticfiles
+uv run --locked --env-file .env python manage.py migrate --noinput
+uv run --locked --env-file .env python manage.py runserver 127.0.0.1:8000
+```
+
+Open http://127.0.0.1:8000/ or any localized homepage without a saved preference to see the language dialog. Direct links use /en/, /fa/, /pa/ and /zh-hans/. Append quote/ or quote/received/ for the corresponding workflow. Use fictional information only. Staff remains at /staff/ in local development.
+
+Extract changed English messages using the command below. Review the diff, update the three UTF-8 PO files and check plural forms and named placeholders. Recompile using the startup command and restart Django. Generated MO files are ignored. Docker and CI install GNU gettext and compile from tracked catalogs.
+
+```sh
+uv run --locked python manage.py makemessages -l fa -l pa -l zh_Hans --ignore=.venv --ignore=node_modules --ignore=staticfiles --ignore=static --ignore=tests --ignore=frontend
+uv run --locked --env-file .env pytest -q
+node --test tests/motion.test.mjs
+```
+
+Each catalog contains 132 translated entries including one plural entry. All three await qualified linguistic review. See the [terminology glossary](docs/TRANSLATION_GLOSSARY.md) and [owner acceptance record](docs/ACCEPTANCE_CRITERIA.md#phase-38-owner-retest) for the 24/24 final result and 5/5 corrective retest.

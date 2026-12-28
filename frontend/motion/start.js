@@ -14,7 +14,7 @@ let dx=0,dy=0
 playback.onclick=()=>{
   if(elapsed>=5400) elapsed=0
   else paused=!paused
-  playback.textContent=paused?'Play':'Pause'
+  playback.textContent=paused?playback.dataset.play:playback.dataset.pause
   last=0
   schedule()
 }
@@ -80,7 +80,7 @@ function render(now){
     slides[1].inert=true
     slides[1].classList.remove('current')
   }
-  const label=elapsed>=5400?'Replay':paused?'Play':'Pause'
+  const label=elapsed>=5400?playback.dataset.replay:paused?playback.dataset.play:playback.dataset.pause
   if(playback.textContent!==label) playback.textContent=label
   scene.draw(Math.max(0,progress),dx,dy,opening,blend)
   last=now

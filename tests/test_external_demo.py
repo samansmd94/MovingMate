@@ -78,7 +78,7 @@ def test_restricted_routes(demo, settings):
         {"HTTP_X_FORWARDED_PROTO": "http"},
     ):
         assert demo.get("/", **headers).status_code == 400
-    page = demo.get("/")
+    page = demo.get("/en/")
     assert page.status_code == 200 and page.wsgi_request.is_secure()
     assert b"fictional details only" in page.content
     assert "noindex" in page["X-Robots-Tag"]
@@ -98,7 +98,7 @@ def test_restricted_routes(demo, settings):
 
 @pytest.mark.django_db
 def test_demo_quote_and_limit(demo):
-    token = demo.get("/quote/").cookies["csrftoken"]
+    token = demo.get("/en/quote/").cookies["csrftoken"]
     assert token["secure"]
     data = {
         "full_name": "Demo Customer",
@@ -109,9 +109,9 @@ def test_demo_quote_and_limit(demo):
         "csrfmiddlewaretoken": token.value,
     }
 
-    def submit(origin):
+    def submit(origin, path="/quote/"):
         return demo.post(
-            "/quote/",
+            path,
             urlencode(data),
             content_type="application/x-www-form-urlencoded",
             HTTP_ORIGIN=origin,
@@ -126,3 +126,4 @@ def test_demo_quote_and_limit(demo):
     for _ in range(29):
         assert submit(f"https://{HOST}").status_code == 200
     assert submit(f"https://{HOST}").status_code == 429
+    assert submit(f"https://{HOST}", "/fa/quote/").status_code == 429

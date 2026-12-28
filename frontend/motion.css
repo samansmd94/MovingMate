@@ -237,7 +237,7 @@ footer .bar>nav{display:flex;flex-wrap:wrap}
  .cinematic .stage:not(.started) .hero-copy .actions{margin-top:.65rem}
  .cinematic .stage:not(.started) .journey-nav{gap:.4rem}
  .cinematic .stage:not(.started) .journey-nav .scroll-hint{font-size:0}
- .cinematic .stage:not(.started) .journey-nav .scroll-hint::after{content:"Scroll ↓";font-size:.73rem}
+ .cinematic .stage:not(.started) .journey-nav .scroll-hint::after{content:attr(data-short);font-size:.73rem}
 }
 @media(max-height:600px) and (max-width:940px){
  .cinematic .stage.started{grid-template-rows:1fr 40px}
@@ -271,4 +271,109 @@ footer .bar>nav{display:flex;flex-wrap:wrap}
  .cinematic .stage:not(.started) .journey-nav a{white-space:nowrap}
  .cinematic .stage:not(.started) .journey-nav{padding-inline:4vw}
  .cinematic .stage:not(.started) .journey-nav button{padding:.4rem .8rem}
+}
+
+/* Only the active script requests a font. The branded artwork keeps its direction. */
+@font-face {
+  font-family: Vazirmatn;
+  src: url(../fonts/vazirmatn.woff2) format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans Gurmukhi";
+  src: url(../fonts/gurmukhi.woff2) format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+html[lang=fa] { --script-font: Vazirmatn }
+html[lang=pa] { --script-font: "Noto Sans Gurmukhi" }
+html[lang=zh-hans] { --script-font: "Noto Sans SC" }
+html:not([lang=en]) :is(body,h1,h2,h3,.eyebrow,.intro) {
+  font-family: var(--script-font), Inter, system-ui, sans-serif;
+  letter-spacing: normal;
+}
+html:not([lang=en]) :is(h1,h2,h3) { line-height: 1.28 }
+html:not([lang=en]) .cinematic .chapter h2 { font-size: clamp(1.7rem,3.3vw,3.7rem); max-width: 12em }
+html[dir=rtl] .stage { direction: ltr }
+html[dir=rtl] .story { direction: rtl }
+html[dir=rtl] .controls button { transform: scaleX(-1) }
+html[dir=rtl] .steps { direction: ltr }
+html[dir=rtl] .hero-copy { justify-self: start; text-align: start }
+html[dir=rtl] .cinematic .stage:not(.started) .hero-copy { max-width: min(44vw,560px) }
+@media(min-width:941px) {
+  html[dir=rtl] .cinematic .stage:not(.started) .story { direction: ltr }
+  html[dir=rtl] .cinematic .stage:not(.started) .hero-copy { direction: rtl; justify-self: left; text-align: start }
+}
+html[dir=rtl] .brand { direction: ltr }
+html[dir=rtl] .break-all { text-align: start; unicode-bidi: isolate }
+.language-menu { position: relative; font-weight: 650 }
+.language-menu summary { list-style: none; padding: .5rem; border-radius: .6rem }
+.language-menu summary::after { content: "⌄"; margin-inline-start: .3rem }
+.language-menu form {
+  position: absolute;
+  inset-inline-end: 0;
+  top: 100%;
+  width: 12rem;
+  padding: .5rem;
+  background: white;
+  border-radius: 1rem;
+  box-shadow: 0 8px 32px #112b4624;
+}
+.language-menu button {
+  display: block;
+  width: 100%;
+  text-align: start;
+  padding: .7rem;
+  border-radius: .6rem;
+}
+.language-menu button:is(:hover,[aria-current]) { background: var(--soft); color: var(--green) }
+.language-dialog {
+  margin: auto;
+  width: min(90vw, 26rem);
+  max-height: 90svh;
+  background: white;
+  color: var(--navy);
+  padding: clamp(1rem, 5vw, 2rem);
+  border-radius: 1.5rem;
+  box-shadow: 0 20px 70px #112b4633;
+}
+html:has(.language-dialog[open]) { overflow: hidden }
+.language-dialog :focus-visible { outline: 3px solid var(--green); outline-offset: 3px }
+.language-dialog::backdrop { background: #112b467a }
+.language-dialog h2 { font-size: 1.8rem; margin-block: 0 1rem }
+.language-dialog label {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .75rem 1rem;
+  border: 1px solid #dfe8eb;
+  border-radius: .8rem;
+  cursor: pointer;
+}
+.language-dialog label:has(:checked) { background: var(--soft); border-color: var(--green) }
+.language-dialog input[type=radio] { width: 1.2rem; accent-color: var(--green) }
+.language-dialog .actions { margin-block-start: 1rem; justify-content: space-between }
+.language-dialog .actions button { min-height: 44px }
+#quote-form label small { margin-inline-start: .45rem }
+#quote-form > div { min-width: 0 }
+#quote-form .errorlist { overflow-wrap: anywhere }
+@media (max-width: 1100px) {
+  header .bar { gap: .6rem }
+  header .bar > nav { gap: .8rem }
+  header .btn { padding-inline: .85rem }
+}
+@media (max-width: 940px) {
+  header .bar > .language-menu { display: none }
+  .mobile nav { padding-block: .8rem; gap: .3rem }
+  .mobile .language-menu { position: absolute; inset-inline-end: 5%; top: calc(100% + .8rem) }
+  .mobile .language-menu form { max-height: 60svh; overflow-y: auto }
+  html[dir=rtl] .hero-copy { justify-self: center; text-align: center }
+  html[dir=rtl] .cinematic .stage:not(.started) .hero-copy { max-width: 100% }
+}
+@media (max-width: 560px) {
+  html:not([lang=en]) .cinematic .hero-copy h1 { font-size: 9vw }
+  html:not([lang=en]) .cinematic .chapter h2 { font-size: clamp(1.45rem,6.6vw,2rem) }
+  html:not([lang=en]) .hero-copy .actions { font-size: .75rem }
+  .language-dialog .actions { gap: .7rem }
 }

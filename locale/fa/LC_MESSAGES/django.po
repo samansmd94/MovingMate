@@ -1,0 +1,411 @@
+# MoveMate interface translations. Draft pending human review.
+msgid ""
+msgstr ""
+"Project-Id-Version: MoveMate Phase 3\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-28 09:24-0700\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Residential moving"
+msgstr "اسباب‌کشی منزل"
+
+msgid "Plan a move from a studio, condo or family home."
+msgstr "برای اسباب‌کشی از سوئیت، آپارتمان یا خانه‌تان برنامه‌ریزی کنید."
+
+msgid "Commercial & office"
+msgstr "اسباب‌کشی دفتر و محل کار"
+
+msgid "Coordinate desks, equipment and supplies around business hours."
+msgstr "زمان جابه‌جایی میزها، تجهیزات و لوازم اداری را با ساعات کاری‌تان هماهنگ کنید."
+
+msgid "Packing services"
+msgstr "خدمات بسته‌بندی"
+
+msgid "Get help wrapping fragile pieces and organizing boxes."
+msgstr "برای بسته‌بندی وسایل شکستنی و چیدن وسایل در کارتن‌ها از ما کمک بگیرید."
+
+msgid "Storage services"
+msgstr "خدمات انبارداری"
+
+msgid "Plan a temporary stop between move-out and move-in."
+msgstr "اگر بین تخلیه خانه قبلی و تحویل خانه جدید فاصله‌ای هست، برای نگهداری موقت وسایلتان برنامه‌ریزی کنید."
+
+msgid "Junk removal"
+msgstr "جمع‌آوری وسایل اضافی"
+
+msgid "Clear unwanted furniture and clutter before moving day."
+msgstr "قبل از اسباب‌کشی، مبلمان و وسایل اضافی را کنار بگذارید."
+
+msgid "Specialty moving"
+msgstr "حمل وسایل خاص"
+
+msgid "Discuss extra protection for delicate or oversized items."
+msgstr "درباره روش‌های محافظت بیشتر از وسایل حساس یا بزرگ با ما صحبت کنید."
+
+msgid "Long-distance moving"
+msgstr "اسباب‌کشی راه دور"
+
+msgid "Plan the route and timing for a move across provinces."
+msgstr "مسیر و زمان اسباب‌کشی بین استان‌ها را مشخص کنید."
+
+msgid "Vancouver"
+msgstr "ونکوور"
+
+msgid "Burnaby"
+msgstr "برنابی"
+
+msgid "Surrey"
+msgstr "ساری"
+
+msgid "Richmond"
+msgstr "ریچموند"
+
+msgid "Coquitlam"
+msgstr "کوکیتلام"
+
+msgid "North Vancouver"
+msgstr "نورث ونکوور"
+
+msgid "West Vancouver"
+msgstr "وست ونکوور"
+
+msgid "English"
+msgstr "English"
+
+msgid "Persian"
+msgstr "فارسی"
+
+msgid "Punjabi"
+msgstr "پنجابی"
+
+msgid "Simplified Chinese"
+msgstr "چینی ساده‌شده"
+
+msgid "Enter a valid phone number."
+msgstr "شماره تلفن معتبر وارد کنید."
+
+msgid "I agree to be contacted about this request and have read the demo privacy notice."
+msgstr "اطلاعیه حریم خصوصی نسخه نمایشی را خوانده‌ام و موافقم برای پیگیری این درخواست با من تماس بگیرید."
+
+msgid "Full name"
+msgstr "نام و نام خانوادگی"
+
+msgid "Phone"
+msgstr "تلفن"
+
+msgid "Email"
+msgstr "ایمیل"
+
+msgid "Pickup address"
+msgstr "آدرس مبدأ"
+
+msgid "Moving details"
+msgstr "جزئیات اسباب‌کشی"
+
+msgid "Destination address"
+msgstr "آدرس مقصد"
+
+msgid "Preferred moving date"
+msgstr "تاریخ موردنظر برای اسباب‌کشی"
+
+msgid "This field is required."
+msgstr "این قسمت را پر کنید."
+
+#, python-format
+msgid "Use at most %(limit_value)d character."
+msgid_plural "Use at most %(limit_value)d characters."
+msgstr[0] "حداکثر %(limit_value)d نویسه وارد کنید."
+msgstr[1] "حداکثر %(limit_value)d نویسه وارد کنید."
+
+msgid "Enter a valid email address."
+msgstr "آدرس ایمیل معتبر وارد کنید."
+
+msgid "Enter a valid date."
+msgstr "تاریخ معتبر وارد کنید."
+
+msgid "Enter a valid phone number, including your area code."
+msgstr "شماره تلفن معتبر را با کد منطقه وارد کنید."
+
+msgid "Enter a valid Canadian or US phone number."
+msgstr "شماره تلفن معتبر کانادا یا آمریکا وارد کنید."
+
+msgid "Choose today or a future date in Vancouver."
+msgstr "به وقت ونکوور، امروز یا یکی از روزهای آینده را انتخاب کنید."
+
+msgid "We couldn’t save your request. Please try again."
+msgstr "درخواست شما ذخیره نشد. دوباره تلاش کنید."
+
+msgid "MoveMate | Moving in Metro Vancouver & beyond"
+msgstr "MoveMate | اسباب‌کشی در ونکوور بزرگ و مناطق اطراف"
+
+msgid "Plan a home, office or long-distance move with MoveMate. Serving Metro Vancouver, BC, Alberta and interprovincial routes."
+msgstr "با MoveMate برای اسباب‌کشی منزل، دفتر کار یا مسیرهای دور برنامه‌ریزی کنید. در ونکوور بزرگ، بریتیش کلمبیا، آلبرتا و مسیرهای بین‌استانی خدمات ارائه می‌دهیم."
+
+msgid "Client demo · Use fictional details only. Do not enter real personal information."
+msgstr "نسخه نمایشی مشتری · فقط از اطلاعات ساختگی استفاده کنید. اطلاعات شخصی واقعی وارد نکنید."
+
+msgid "Skip to content"
+msgstr "رفتن به محتوای اصلی"
+
+msgid "Main"
+msgstr "منوی اصلی"
+
+msgid "Services"
+msgstr "خدمات"
+
+msgid "Service areas"
+msgstr "مناطق تحت پوشش"
+
+msgid "Our journey"
+msgstr "مراحل اسباب‌کشی"
+
+msgid "FAQ"
+msgstr "پرسش‌های متداول"
+
+msgid "Get My Free Quote"
+msgstr "دریافت استیمیت رایگان"
+
+msgid "Menu"
+msgstr "منو"
+
+msgid "Mobile"
+msgstr "منوی موبایل"
+
+msgid "Choose language"
+msgstr "انتخاب زبان"
+
+msgid "Continue"
+msgstr "ادامه"
+
+msgid "Dismiss"
+msgstr "بستن"
+
+msgid "Your partner in every move."
+msgstr "در هر اسباب‌کشی همراه شما هستیم."
+
+msgid "Daily, 7 AM – 7 PM Pacific"
+msgstr "هر روز از ۷ صبح تا ۷ شب به وقت ونکوور"
+
+msgid "Metro Vancouver · BC · Alberta"
+msgstr "ونکوور بزرگ · بریتیش کلمبیا · آلبرتا"
+
+msgid "Footer"
+msgstr "پایین صفحه"
+
+msgid "Request a quote"
+msgstr "درخواست استیمیت"
+
+msgid "Quote request received | MoveMate"
+msgstr "درخواست استیمیت دریافت شد | MoveMate"
+
+msgid "Your MoveMate quote request has been received."
+msgstr "درخواست استیمیت شما به MoveMate رسید."
+
+msgid "Request received"
+msgstr "درخواست دریافت شد"
+
+msgid "Thank you."
+msgstr "سپاسگزاریم."
+
+msgid "Quote reference"
+msgstr "کد پیگیری استیمیت"
+
+msgid "Your request has been saved. Your preferred moving date and price still need confirmation. This is a quote request only."
+msgstr "درخواست استیمیت شما ثبت شد. هنوز تاریخ اسباب‌کشی و هزینه نهایی تأیید نشده‌اند. این درخواست به معنی رزرو نیست."
+
+msgid "Back to home"
+msgstr "بازگشت به صفحه اصلی"
+
+msgid "The Moving Journey"
+msgstr "مراحل اسباب‌کشی"
+
+msgid "Metro Vancouver & beyond"
+msgstr "ونکوور بزرگ و فراتر"
+
+msgid "Big moves."
+msgstr "اسباب‌کشی بزرگ،"
+
+msgid "Small worries."
+msgstr "با دغدغه کمتر."
+
+msgid "From your first box to your new beginning."
+msgstr "از اولین کارتن تا شروعی تازه در خانه جدیدتان."
+
+msgid "Explore Our Services"
+msgstr "مشاهده خدمات"
+
+msgid "Scroll"
+msgstr "پایین بروید"
+
+msgid "Explore the moving journey"
+msgstr "مراحل اسباب‌کشی را ببینید"
+
+msgid "Pause"
+msgstr "مکث"
+
+msgid "Play"
+msgstr "پخش"
+
+msgid "Replay"
+msgstr "پخش دوباره"
+
+msgid "Journey progress"
+msgstr "پیشرفت اسباب‌کشی"
+
+msgid "Skip moving journey"
+msgstr "رفتن به خدمات"
+
+msgid "Moving services"
+msgstr "خدمات اسباب‌کشی"
+
+msgid "Our services"
+msgstr "خدمات ما"
+
+msgid "What are you moving?"
+msgstr "چه وسایلی را می‌خواهید جابه‌جا کنید؟"
+
+msgid "Previous service"
+msgstr "سرویس قبلی"
+
+msgid "Next service"
+msgstr "سرویس بعدی"
+
+msgid "Services carousel"
+msgstr "اسلایدهای خدمات"
+
+#, python-format
+msgid "Get a free quote for %(title)s"
+msgstr "دریافت استیمیت رایگان برای %(title)s"
+
+msgid "Get a free quote"
+msgstr "دریافت استیمیت رایگان"
+
+msgid "Across town."
+msgstr "از این سر شهر"
+
+msgid "Across provinces."
+msgstr "تا استانی دیگر."
+
+msgid "Moving within Metro Vancouver, across British Columbia and Alberta, or between provinces? Tell us where you’re headed."
+msgstr "در ونکوور بزرگ، بریتیش کلمبیا یا آلبرتا اسباب‌کشی می‌کنید یا به استان دیگری می‌روید؟ مقصدتان را به ما بگویید."
+
+msgid "About MoveMate"
+msgstr "درباره MoveMate"
+
+msgid "A good move starts with a clear conversation."
+msgstr "یک اسباب‌کشی خوب با گفت‌وگویی روشن شروع می‌شود."
+
+msgid "Tell us what’s coming with you, what needs extra care and when you’d like to move. We’ll discuss access, packing and timing with you before you decide."
+msgstr "بگویید چه وسایلی دارید، کدام‌ها به مراقبت بیشتری نیاز دارند و چه روزی می‌خواهید اسباب‌کشی کنید. قبل از تصمیم‌گیری، درباره دسترسی به ساختمان، بسته‌بندی و زمان‌بندی با شما صحبت می‌کنیم."
+
+msgid "Available every day from 7 AM to 7 PM Pacific."
+msgstr "هر روز از ۷ صبح تا ۷ شب به وقت ونکوور در دسترس هستیم."
+
+msgid "Before moving day"
+msgstr "پیش از اسباب‌کشی"
+
+msgid "Frequently asked questions"
+msgstr "پرسش‌های متداول"
+
+msgid "Where’s next?"
+msgstr "مقصد بعدی‌تان کجاست؟"
+
+msgid "Every move begins somewhere."
+msgstr "هر اسباب‌کشی از یک جا شروع می‌شود."
+
+msgid "A familiar room. A new address. Let’s start with what matters."
+msgstr "اتاقی آشنا، آدرسی تازه. از وسایلی شروع کنیم که برایتان مهم‌اند."
+
+msgid "Pack with care."
+msgstr "با دقت بسته‌بندی کنید."
+
+msgid "Wrap the fragile pieces and keep the essentials together."
+msgstr "وسایل شکستنی را خوب بپیچید و وسایل ضروری را کنار هم بگذارید."
+
+msgid "Leave the heavy lifting to us."
+msgstr "حمل وسایل سنگین را به ما بسپارید."
+
+msgid "From the front door to the truck, each box has its place."
+msgstr "از در خانه تا داخل کامیون، هر کارتن جای خودش را دارد."
+
+msgid "Going places."
+msgstr "در مسیر خانه جدید."
+
+msgid "Across Vancouver or over the provincial line, plan the route together."
+msgstr "چه در ونکوور بمانید و چه به استان دیگری بروید، مسیر را با هم مشخص می‌کنیم."
+
+msgid "Welcome home."
+msgstr "به خانه جدیدتان خوش آمدید."
+
+msgid "Open the boxes, settle in and make the space yours."
+msgstr "کارتن‌ها را باز کنید، جا بیفتید و خانه را به سلیقه خودتان بچینید."
+
+msgid "Your next chapter starts here."
+msgstr "فصل تازه زندگی‌تان از اینجا شروع می‌شود."
+
+msgid "Share your plans and request a free quote."
+msgstr "برنامه اسباب‌کشی‌تان را با ما در میان بگذارید و استیمیت رایگان بگیرید."
+
+msgid "Can I request a quote without both addresses?"
+msgstr "اگر هنوز هر دو آدرس را ندارم، می‌توانم درخواست استیمیت بدهم؟"
+
+msgid "Yes. Start with your name, phone, email and preferred date. You can share addresses later."
+msgstr "بله. نام، شماره تلفن، ایمیل و تاریخ موردنظرتان را وارد کنید. آدرس‌ها را بعداً هم می‌توانید بدهید."
+
+msgid "Can you help me pack?"
+msgstr "برای بسته‌بندی هم کمک می‌کنید؟"
+
+msgid "Yes. Tell us which rooms, fragile pieces or bulky items need extra care."
+msgstr "بله. به ما بگویید وسایل کدام اتاق‌ها و کدام وسایل شکستنی یا بزرگ به مراقبت بیشتری نیاز دارند."
+
+msgid "Does a request reserve my date?"
+msgstr "با ثبت درخواست، تاریخ اسباب‌کشی‌ام رزرو می‌شود؟"
+
+msgid "A quote request starts the conversation. Availability and arrangements need separate confirmation."
+msgstr "با درخواست استیمیت، گفت‌وگو را شروع می‌کنیم. امکان اسباب‌کشی در تاریخ موردنظرتان و جزئیات کار باید جداگانه تأیید شود."
+
+msgid "Request a free moving quote | MoveMate"
+msgstr "درخواست استیمیت رایگان اسباب‌کشی | MoveMate"
+
+msgid "Request a free moving quote from MoveMate."
+msgstr "برای اسباب‌کشی از MoveMate استیمیت رایگان بگیرید."
+
+msgid "MoveMate client demo"
+msgstr "نسخه نمایشی MoveMate برای مشتری"
+
+msgid "MoveMate local demo"
+msgstr "نسخه نمایشی محلی MoveMate"
+
+msgid "Use fictional details for this demo. Fields marked optional can wait until later."
+msgstr "در این نسخه نمایشی اطلاعات ساختگی وارد کنید. موارد اختیاری را می‌توانید بعداً تکمیل کنید."
+
+msgid "Please review the highlighted fields."
+msgstr "قسمت‌های مشخص‌شده را بررسی کنید."
+
+msgid "Demo privacy notice"
+msgstr "اطلاعیه حریم خصوصی نسخه نمایشی"
+
+msgid "Your details are stored in the demo database for review. No marketing signup or automatic emails. Use sample information only."
+msgstr "اطلاعاتتان برای بررسی در پایگاه داده نسخه نمایشی ذخیره می‌شود. در فهرست تبلیغاتی ثبت‌نام نمی‌شوید و ایمیل خودکار دریافت نمی‌کنید. فقط اطلاعات نمونه وارد کنید."
+
+msgid "Required"
+msgstr "ضروری"
+
+msgid "Optional"
+msgstr "اختیاری"
+
+msgid "Submit quote request"
+msgstr "ارسال درخواست استیمیت"
+
+msgid "Translation unavailable"
+msgstr "ترجمه در دسترس نیست"
+
+msgid "Continue in English"
+msgstr "ادامه به زبان انگلیسی"
+
+msgid "Home"
+msgstr "صفحه اصلی"

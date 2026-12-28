@@ -1,6 +1,7 @@
 export function carousel(reduced){
   const track=document.querySelector('.carousel')
   track.classList.add('interactive')
+  const rtl = getComputedStyle(track).direction === 'rtl'
   const cards=[...track.children]
   const [prev,next]=document.querySelectorAll('.controls button')
   const center=card=>card.offsetLeft+(card.offsetWidth-track.clientWidth)/2
@@ -21,7 +22,7 @@ export function carousel(reduced){
   track.addEventListener('keydown',event=>{
     if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return
     event.preventDefault()
-    const offset=event.key==='ArrowRight'?1:-1
+    const offset=(event.key==='ArrowRight') !== rtl ? 1 : -1
     move(event.key==='Home'?0:event.key==='End'?cards.length-1:closest()+offset)
   })
   let drag, moved=false
@@ -45,7 +46,7 @@ export function carousel(reduced){
     if(moved){
       track.classList.remove('dragging')
       const speed=event.timeStamp-drag.time<90&&!reduced.matches?drag.speed:0
-      move(closest()+Math.sign(speed)*Math.min(1,Math.round(Math.abs(speed)*1.5)))
+      move(closest()+(rtl?-1:1)*Math.sign(speed)*Math.min(1,Math.round(Math.abs(speed)*1.5)))
     }
     drag=null
   }

@@ -2,20 +2,32 @@ import phonenumbers
 from django import forms
 from django.core.validators import RegexValidator
 from django.utils import timezone
+from django.utils.translation import gettext_lazy as _
+from django.utils.translation import ngettext_lazy
 
 from .models import QuoteRequest
 
 
 class QuoteForm(forms.ModelForm):
     phone = forms.CharField(
+        label=_("Phone"),
         max_length=32,
-        widget=forms.TextInput(attrs={"type": "tel", "autocomplete": "tel"}),
+        widget=forms.TextInput(
+            attrs={
+                "type": "tel",
+                "autocomplete": "tel",
+                "dir": "ltr",
+                "placeholder": "+1 604 555 0142",
+            }
+        ),
         validators=[
-            RegexValidator(r"^\+?[0-9 .()\-]+$", "Enter a valid phone number.")
+            RegexValidator(r"^\+?[0-9 .()\-]+$", _("Enter a valid phone number."))
         ],
     )
     acknowledge = forms.BooleanField(
-        label="I agree to be contacted about this request and have read the demo privacy notice."
+        label=_(
+            "I agree to be contacted about this request and have read the demo privacy notice."
+        )
     )
 
     class Meta:
@@ -30,15 +42,48 @@ class QuoteForm(forms.ModelForm):
             "moving_details",
         ]
         labels = {
-            "dropoff_address": "Destination address",
-            "moving_date": "Preferred moving date",
+            "full_name": _("Full name"),
+            "email": _("Email"),
+            "pickup_address": _("Pickup address"),
+            "moving_details": _("Moving details"),
+            "dropoff_address": _("Destination address"),
+            "moving_date": _("Preferred moving date"),
         }
         widgets = {
             "full_name": forms.TextInput(attrs={"autocomplete": "name"}),
-            "email": forms.EmailInput(attrs={"autocomplete": "email"}),
-            "moving_date": forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d"),
+            "email": forms.EmailInput(
+                attrs={
+                    "autocomplete": "email",
+                    "dir": "ltr",
+                    "placeholder": "name@example.test",
+                }
+            ),
+            "moving_date": forms.DateInput(
+                attrs={"type": "date", "dir": "ltr"}, format="%Y-%m-%d"
+            ),
             "moving_details": forms.Textarea(attrs={"rows": 4}),
         }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        for field in self.fields.values():
+            if field.required:
+                field.error_messages["required"] = _("This field is required.")
+        for name in (
+            "full_name",
+            "pickup_address",
+            "dropoff_address",
+            "moving_details",
+        ):
+            self.fields[name].error_messages["max_length"] = ngettext_lazy(
+                "Use at most %(limit_value)d character.",
+                "Use at most %(limit_value)d characters.",
+                "limit_value",
+            )
+        self.fields["email"].error_messages["invalid"] = _(
+            "Enter a valid email address."
+        )
+        self.fields["moving_date"].error_messages["invalid"] = _("Enter a valid date.")
 
     def clean_phone(self):
         phone = self.cleaned_data["phone"]
@@ -47,13 +92,13 @@ class QuoteForm(forms.ModelForm):
             number = phonenumbers.parse(phone, "CA")
         except phonenumbers.NumberParseException:
             raise forms.ValidationError(
-                "Enter a valid phone number, including your area code."
+                _("Enter a valid phone number, including your area code.")
             ) from None
 
         if not phonenumbers.is_valid_number(
             number
         ) or phonenumbers.region_code_for_number(number) not in {"CA", "US"}:
-            raise forms.ValidationError("Enter a valid Canadian or US phone number.")
+            raise forms.ValidationError(_("Enter a valid Canadian or US phone number."))
 
         return phonenumbers.format_number(
             number,
@@ -63,7 +108,9 @@ class QuoteForm(forms.ModelForm):
     def clean_moving_date(self):
         date = self.cleaned_data["moving_date"]
         if date < timezone.localdate():
-            raise forms.ValidationError("Choose today or a future date in Vancouver.")
+            raise forms.ValidationError(
+                _("Choose today or a future date in Vancouver.")
+            )
         return date
 
 

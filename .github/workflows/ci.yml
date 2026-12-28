@@ -37,6 +37,8 @@ jobs:
       - run: uv python install 3.13
       - run: uv lock --check && uv sync --locked
       - run: npm ci && npm run build
+      - run: sudo apt-get update && sudo apt-get install -y gettext
+      - run: uv run --locked python manage.py compilemessages -l fa -l pa -l zh_Hans
       - run: uv run --locked ruff check . && uv run --locked ruff format --check .
       - name: Provision isolated CI roles
         run: |

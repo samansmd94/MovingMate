@@ -36,3 +36,37 @@ Open decisions include MFA package selection, final provider contracts, competit
 The automatic introduction and scroll timeline share the renderer but use separate clocks. The neighbouring house exits laterally during the daylight transition. The headline remains visible longer and the stage checks live viewport bounds before drawing. Local evidence is excluded from Git and Docker build contexts.
 
 On December 27, 2026, the owner accepted milestones A–D for the client demo after all 12 checks passed. Production performance verification remains open.
+
+## Production roadmap review
+
+The December 28, 2026 review preserves the accepted cinematic design and the original production gates. English is the default. Persian uses RTL, Punjabi uses Gurmukhi and Simplified Chinese uses LTR. The four public language codes are `en`, `fa`, `pa` and `zh-hans`. Local development uses disabled or mock providers. The approved monthly operating target remains CAD 50–100.
+
+Historical Phase 3 proposals before owner approval
+
+- Confirm English-prefixed URLs, English as the default alternate, legacy link handling and the first-visit dialog on the bare entry only. Decide preference and dismissal lifetime and whether switching languages with an unfinished quote should prompt before navigation.
+- Confirm English as the editorial source, identify human reviewers for each locale and approve the terminology, privacy copy and language-specific typography. Approve any necessary deviation from the frozen design separately.
+- Confirm whether stale translations should be withheld until reapproval or remain visible with a warning. Approve explicit English fallback links and the corresponding indexing rules. Unpublished source edits leave approved translations intact.
+
+The owner subsequently authorized Phase 3. Provider activation, production retention and hosting decisions remain later gates.
+
+## Phase 3 owner decisions and implementation
+
+1. Prefix all four public languages, including English.
+2. Redirect legacy public GET requests to the equivalent locale. Process legacy quote POST bodies once under the same validation, CSRF and rate limits.
+3. Persist the selected or dismissed page language for 365 days. Show the dialog on an unconfigured homepage visit. Explicit URLs win.
+4. Preserve unfinished quote fields through a same-origin form POST. The switch renders the form directly without saving a lead.
+5. Require qualified human review before publishing AI-assisted drafts.
+6. Withhold stale, missing and unapproved pages in publication mode. Offer a clearly labelled English equivalent.
+7. Host fonts locally with their licenses.
+
+Engineering choices include English x-default, page-level source revision checks, a shared compiled catalog digest and an English default for historical quote records. Approval metadata remains empty pending review.
+
+## Phase 3.8 contextual localization
+
+The owner selected استیمیت for a moving-cost estimate in Persian. Use دریافت استیمیت رایگان for the customer action and درخواست استیمیت رایگان for a request. The [glossary](TRANSLATION_GLOSSARY.md) guides future CMS and AI drafts. Apply local moving terminology and preserve meaning, consent, placeholders and the distinction between an estimate and a booking. The terminology decision grants no catalog-wide approval.
+
+Use the current page language for dismissal. The English root remains the default without a saved choice. A direct locale controls its own page and only an explicit selection or dismissal updates the preference.
+
+## Phase 3 acceptance decision
+
+On December 28, 2026, the owner accepted Phase 3 and corrective milestone 3.8 for local development after 24/24 acceptance checks and 5/5 corrective retests passed with no observations. Technical verification recorded 56 Django and three motion test passes. The [glossary](TRANSLATION_GLOSSARY.md) remains the contextual terminology reference. Persian terminology approval leaves all three catalogs in draft status until qualified review. Production security, performance, deployment and provider gates remain open. Phase 4 awaits separate authorization.

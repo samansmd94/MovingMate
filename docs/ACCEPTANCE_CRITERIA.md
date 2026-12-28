@@ -42,3 +42,45 @@ The owner accepted the redesign on December 27, 2026. **12 of 12 checks passed.*
 | Customer reference matches the staff dashboard | Pass |
 
 The [verification checkpoint](PROJECT_STATUS.md#cinematic-verification-checkpoint) records the previous 41 Django and three motion test passes. Physical-device performance, GPU memory, Lighthouse and field Core Web Vitals remain open for production.
+
+## Phase 3 planned acceptance
+
+This checklist defines the original scope. The results below distinguish local acceptance from production publication requirements.
+
+| Area | Evidence required |
+|---|---|
+| Routing | Django tests cover all four home, quote and confirmation URLs, direct links overriding preferences, invalid codes, legacy links, locale-aware anchors and safe redirects. Health and staff routes stay separate. External staff and admin paths return 404 with and without prefixes. |
+| Preferences | Browser tests cover first visit, dismissal, repeat visits, switching from the header, keyboard focus, mobile navigation, disabled JavaScript and crawler access. Reject tampered preferences, unsafe return URLs and missing CSRF tokens. |
+| Content | Check compiled catalogs for missing or fuzzy public strings. Review translated copy, metadata, accessibility labels and playback states in all four languages. Ensure no drafts appear publicly. |
+| Quotes | Submit fictional forms in each locale. Verify translated errors, preserved invalid input, phone normalization, Vancouver dates, consent, session-bound confirmation and identical references after switching languages. Check anonymous confirmation access and signed-out staff restrictions. |
+| Publication | Test unpublished edits, new published revisions, stale and missing translations, human reapproval and AI draft exclusion. Check reciprocal alternates and self-canonicals for approved pages only. Verify private and demo noindex behavior. |
+| Layout and motion | Check desktop, tablet and phone down to 320 px with realistic text. Verify Persian RTL, mixed-direction fields, glyph coverage, keyboard and touch carousel navigation, all six chapters in both directions, reduced motion and unavailable WebGL. Compare English against accepted screenshots. Check contrast, focus, clipping, horizontal overflow and layout shifts. |
+| Regression | Run focused locale tests, existing Django and motion suites, build, migration consistency, lint and whitespace checks. Record actual results and owner signoff. |
+
+## Phase 3 acceptance checkpoint
+
+Technical verification on December 28, 2026 covered 52 Django cases and three motion tests. Browser checks used the actual development server with 1440 × 900, 390 × 844 and 320 × 844 viewports. All four homepages fit their viewport. The Persian journey reached chapters 1–6 then reversed to 3. The next carousel control moved the RTL track. The mobile selector changed language. A fictional unfinished Chinese quote retained its name and invalid phone on switching to Persian, where the validation message appeared in Persian. Simulated reduced motion and unavailable WebGL showed six illustrated chapters. Only the intentional WebGL failure produced renderer diagnostics. Confirmation and dashboard reference matching were tested with Django's isolated database.
+
+Evidence is in the ignored .phase3-evidence directory. Use fa-final.jpg, mobile-fa.jpg, pa.jpg, zh-final.jpg and quote-final.jpg. Earlier pictures there show intermediate states.
+
+The original review procedure follows. Visit the root in a fresh browser, choose each language and return to check persistence. Check keyboard dismissal and focus return, selector layout, glyphs, captions and the journey at mobile widths. Submit a fictional quote in each locale, compare the confirmation with local staff and verify that a separate session cannot read the reference. Review translations with qualified speakers before adding approval records.
+
+## Phase 3.8 owner retest
+
+On December 28, 2026, the owner accepted Phase 3 and milestone 3.8 for local development. The initial 21/24 result reached **24/24 PASS** after correction. The final retest was **5/5 PASS** with no owner observations.
+
+- First-visit language dialog passed.
+- Escape, dismissal and focus passed.
+- Explicit localized URL precedence passed.
+- Persian translation refinement passed.
+- Brief visual regression passed.
+
+Technical verification passed 56 Django tests and three motion tests. All three gettext catalogs compiled. The review covered 396 entries and revised 249. The [glossary](TRANSLATION_GLOSSARY.md) records the approved terminology. Qualified linguistic approval remains pending for all three catalogs.
+
+The retest procedure is retained for future regression checks.
+
+1. Clear the site language cookie or use a fresh private window. Visit / and then try a direct homepage in a separate fresh window. Confirm the centered dialog shows all four choices and the active locale is selected. Choose a language and verify the same choice on refresh and return.
+2. On desktop and mobile, use Tab and Shift+Tab to cycle through the modal. Highlight a different language and press Escape. Verify that focus returns to the visible language selector or mobile menu, scrolling resumes and the original page language persists. Repeat with Dismiss.
+3. Save Persian and open /en/, save English and open /fa/, save Chinese and open /pa/, then save Punjabi and open /zh-hans/. Check quote/ and the session-bound quote/received/ routes with a fictional submission. A separate session must redirect to the localized form.
+
+The local browser verified direct and root entry, selection, dismissal by Escape, keyboard wrapping, restored focus, scrolling, the four conflicting homepage examples and responsive text at 1440 × 900, 390 × 844 and 320 × 844. Django tests covered all 12 conflicting combinations for the homepage, quote and confirmation. Qualified speakers still need to review all three catalogs in context.

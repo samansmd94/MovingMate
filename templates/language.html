@@ -1,0 +1,17 @@
+{% load i18n %}
+{% if languages %}
+<details class="language-menu">
+  <summary aria-label="{% translate 'Choose language' %}">{{ LANGUAGE_CODE|upper }}</summary>
+  <form method="post" action="{% url 'language' %}">
+    {% csrf_token %}
+    <input type="hidden" name="page" value="{{ request.public_page }}">
+    {% for item in languages %}
+      <button type="submit" name="language" value="{{ item.code }}" lang="{{ item.code }}" dir="auto"
+              {% if item.code == LANGUAGE_CODE %}aria-current="true"{% endif %}
+              {% if request.public_page == 'quote' %}form="quote-form" formaction="{{ item.url }}" formnovalidate{% endif %}>
+        {{ item.label }}
+      </button>
+    {% endfor %}
+  </form>
+</details>
+{% endif %}
