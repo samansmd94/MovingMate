@@ -7,14 +7,51 @@ from pathlib import Path
 from django.conf import settings
 from django.utils.translation import to_locale
 
-SHARED = ("templates/base.html", "templates/language.html", "apps/core/localization.py")
+from .pages import PAGES
+
+SHARED = (
+    "templates/base.html",
+    "templates/language.html",
+    "templates/public/nav.html",
+    "templates/public/footer.html",
+    "apps/core/editorial.py",
+    "apps/core/localization.py",
+)
 SOURCES = {
     "home": (
         "templates/home.html",
+        "templates/public/overview.html",
+        "templates/public/videos.html",
+        "templates/public/reviews.html",
+        "templates/public/articles.html",
+        "apps/core/trust.py",
         "templates/journey.html",
         "templates/questions.html",
         "apps/core/content.py",
+        "apps/core/pages.py",
     ),
+    **dict.fromkeys(
+        PAGES,
+        (
+            "apps/core/pages.py",
+            "apps/core/public.py",
+            "apps/core/guides.py",
+            "apps/core/landing.py",
+            "templates/public/landing.html",
+            "apps/core/content.py",
+            "templates/public/page.html",
+            "apps/core/company.py",
+            "templates/public/business.html",
+            "templates/public/reviews.html",
+            "templates/public/articles.html",
+            "apps/core/trust.py",
+            "templates/questions.html",
+            "templates/public/checklist.html",
+            "templates/public/illustration.html",
+            "templates/landscape.html",
+        ),
+    ),
+    "errors": ("apps/core/errors.py", "templates/public/error.html"),
     "quote": ("templates/quote.html", "apps/quotes/forms.py", "apps/quotes/views.py"),
     "confirmation": ("templates/confirmation.html", "apps/quotes/views.py"),
 }

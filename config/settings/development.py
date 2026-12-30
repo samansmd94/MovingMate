@@ -22,3 +22,6 @@ DATABASES = {
 ROOT_URLCONF = "config.demo_urls"
 LANGUAGE_COOKIE_SECURE = False
 ALLOW_TRANSLATION_DRAFTS = True
+COMPOSE_PREVIEWS = environ.get("MOVEMATE_COMPOSE_PREVIEWS") == "1"
+
+CSRF_FAILURE_VIEW = "apps.core.errors.forbidden"

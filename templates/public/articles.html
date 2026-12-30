@@ -1,0 +1,18 @@
+{% load i18n %}
+{% if articles %}
+  {% if local_preview %}<p class="draft-label">{% translate "Editorial draft · Local preview only" %}</p>{% endif %}
+  <div class="article-grid">
+    {% for item in articles %}
+      <article>
+        {% include "public/illustration.html" %}
+        <p class="eyebrow">{{ item.category }}</p>
+        <h3><a href="{% url 'article' item.slug %}">{{ item.title }}</a></h3>
+        <p>{{ item.summary }}</p>
+        {% if local_preview %}<a href="{% url 'article' item.slug %}">{% translate "Read the draft" %} ↗</a>{% endif %}
+      </article>
+    {% endfor %}
+  </div>
+{% else %}
+  <p>{% translate "For practical preparation tips, start with the moving checklist." %}</p>
+  <div class="actions"><a href="{% url 'checklist' %}">{% translate "Moving checklist" %} ↗</a><a href="{% url 'faq' %}">{% translate "FAQ" %} ↗</a></div>
+{% endif %}

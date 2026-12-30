@@ -33,3 +33,5 @@ DATABASES = {
 ROOT_URLCONF = "config.demo_urls"
 LANGUAGE_COOKIE_SECURE = False
 ALLOW_TRANSLATION_DRAFTS = True
+
+CSRF_FAILURE_VIEW = "apps.core.errors.forbidden"

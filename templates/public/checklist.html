@@ -1,0 +1,10 @@
+{% load i18n %}
+<div class="checklist">
+  <button type="button" class="btn" data-print hidden>{% translate "Print checklist" %}</button>
+  {% for heading, tasks in checklist %}
+  <section class="page-section">
+    <h2>{{ heading }}</h2>
+    {% for task in tasks %}<label><input type="checkbox"> {{ task }}</label>{% endfor %}
+  </section>
+  {% endfor %}
+</div>

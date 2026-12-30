@@ -13,6 +13,10 @@ static/css/foundation.css
 static/motion/
 .motion-evidence/
 .phase3-evidence/
+.phase4-evidence/
+.phase49-evidence/
+.phase410-evidence/
+.phase411-evidence/
 *.mo
 staticfiles/
 private-media/

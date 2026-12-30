@@ -1,0 +1,6 @@
+{% load i18n %}
+<a href="{% url 'services' %}"{% if request.public_page == 'services' %} aria-current="page"{% endif %}>{% translate "Services" %}</a>
+<a href="{% url 'areas' %}"{% if request.public_page == 'areas' %} aria-current="page"{% endif %}>{% translate "Service areas" %}</a>
+<a href="{% url 'home' %}#process">{% translate "Our journey" %}</a>
+<a href="{% url 'faq' %}">{% translate "FAQ" %}</a>
+<a href="{% url 'contact' %}">{% translate "Contact" %}</a>

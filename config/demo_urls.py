@@ -1,6 +1,8 @@
+from django.conf import settings
 from django.contrib.auth.views import LoginView, LogoutView
 from django.urls import path, reverse_lazy
 
+from apps.core.preview import preview
 from apps.dashboard.views import StaffLoginForm, dashboard, detail
 from config.public_urls import public_patterns
 from config.urls import urlpatterns as foundation
@@ -25,3 +27,11 @@ urlpatterns = [
     path("staff/<uuid:reference>/", detail, name="lead_detail"),
     *public_patterns,
 ]
+
+if settings.DEBUG:
+    urlpatterns.append(path("_preview/trust/", preview, name="trust_preview"))
+
+handler400 = "apps.core.errors.bad_request"
+handler403 = "apps.core.errors.forbidden"
+handler404 = "apps.core.errors.not_found"
+handler500 = "apps.core.errors.server_error"

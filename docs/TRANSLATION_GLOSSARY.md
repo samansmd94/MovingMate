@@ -18,3 +18,19 @@ Use the English source and the actual customer interaction to guide wording for 
 | Request reference | کد پیگیری استیمیت | ਬੇਨਤੀ ਦਾ ਹਵਾਲਾ ਨੰਬਰ | 申请编号 |
 
 Keep the distinction between an estimate request, a confirmed price and a booked date clear. Avoid قیمت رایگان. Use short action labels, familiar Canadian place names and natural sentences. Preserve named placeholders, plural forms, consent scope, time zones, phone numbers and reference codes. Review the rendered result in context, including screen-reader labels and mobile layouts. Record approval separately in the review registry.
+
+## Phase 4 terminology
+
+Use the approved Persian estimate wording across pricing and contact. Keep a request distinct from a reservation. The Phase 4 catalogs add 82 draft messages per language. Check local place names, practical moving guidance, checklist instructions and legal wording in context. The approval registry remains empty.
+
+## Phase 4.9 review
+
+The 64 additions per locale cover practical moving advice, estimates, reviews, video and homepage copy. Maintain the approved Persian estimate term and distinguish an enquiry from a reservation. Keep reviewer quotations in their original language with attribution. Check caption languages and translated UI independently. The 278-entry catalogs still require qualified human approval.
+
+## Phase 4.10 editorial terminology
+
+Keep the approved Persian estimate wording. Use the equivalent of an estimate for preliminary cost guidance and reserve price wording for confirmed amounts. Distinguish an illustrated placeholder from a customer review and a local draft from a published article. The 455 messages per catalog remain drafts, including 177 additions since Phase 4.9. Article bodies use labelled English fallback.
+
+## Phase 4.11 editorial drafts
+
+The localized bodies use the approved Persian estimate terminology, Gurmukhi Punjabi and Simplified Chinese. Keep the 15 translated files and all 445 interface messages per catalog in draft status until qualified reviewers approve them. Check each local body against its English source after edits.

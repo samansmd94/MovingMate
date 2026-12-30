@@ -84,3 +84,76 @@ The retest procedure is retained for future regression checks.
 3. Save Persian and open /en/, save English and open /fa/, save Chinese and open /pa/, then save Punjabi and open /zh-hans/. Check quote/ and the session-bound quote/received/ routes with a fictional submission. A separate session must redirect to the localized form.
 
 The local browser verified direct and root entry, selection, dismissal by Escape, keyboard wrapping, restored focus, scrolling, the four conflicting homepage examples and responsive text at 1440 × 900, 390 × 844 and 320 × 844. Django tests covered all 12 conflicting combinations for the homepage, quote and confirmation. Qualified speakers still need to review all three catalogs in context.
+
+## Phase 4 owner review
+
+- Follow desktop and mobile navigation, breadcrumbs and quote links. Check the original hero, skip, playback, reverse scrolling and carousel. Follow a card title and a city chip.
+- Compare the seven service pages and seven city pages. Check related links, preparation guidance and localized destinations.
+- Check team experience, contact hours and the quote-only contact path. Confirm there are no invented prices, reviews or articles.
+- Use the keyboard to open FAQ answers. Mark checklist tasks and inspect the native print preview in English and Persian. Confirm all five time periods print without navigation.
+- Review privacy and terms as drafts. Check the four languages and mobile RTL. Switch languages on a detail page and with a partially filled quote.
+- Submit a fictional quote and compare the reference in the English local staff dashboard. Verify a separate session cannot read the confirmation.
+
+The December 29 technical run covered 79 Django and three motion tests. Browser evidence includes services, tablet and Persian residential details, a Persian city page, Chinese checklist, Punjabi FAQ, Persian terms and the homepage. Native print preview, Docker startup and human linguistic review remain open.
+
+## Phase 4.9 owner review
+
+The original Phase 4 acceptance passed 30/30 including English and Persian native print previews. Review the additional work before closure.
+
+- Compare residential, office and specialty guidance. Follow the related services, areas, pricing and estimate links.
+- Check city-specific access advice, team experience, the expanded FAQ and the difference between estimates and bookings.
+- Inspect the new homepage sections after the carousel. Verify playback and reverse scrolling on a representative device.
+- Check the empty reviews and blog states. Open /_preview/trust/ in local development and use the keyboard to expand the illustration and transcript. Confirm the fictional labels.
+- Review the [editorial plan](editorial/BRIEFS.md) and five linked drafts. Confirm the articles remain unpublished.
+- Switch languages on a detail page, inspect mobile RTL and check a fictional quote through confirmation and the local staff dashboard.
+
+Browser checks covered 1440 × 900, 768 × 1024, 390 × 844 and 320 × 844. Evidence is in .phase49-evidence/. The keyboard opened the service question and preview illustration. The six scroll positions, reverse navigation, carousel and simulated reduced motion worked. No unexpected console errors or horizontal overflow appeared in sampled views. Native video playback awaits eligible media. No new checklist print verification was necessary.
+
+## Phase 4.10 owner retest
+
+The original 30/30 acceptance stands. Phase 4.9 failed with 6/20 passed, 14 failed and zero pending. The following checks formed the corrective review.
+
+1. Compare residential, commercial and long-distance pages. Check packing, storage, removal and specialty examples, pricing factors and estimate links.
+2. Open all seven cities. Check each local question, access advice, commercial guidance, related services and nearby areas.
+3. Scroll past the carousel. Check the introduction, reasons to choose MoveMate, process, reviews, videos, areas, pricing, articles, FAQ and final CTA.
+4. Check the three clearly labelled Google layouts. Confirm the stars are examples, aggregate values are empty and the profile button is disabled.
+5. Check the three portrait video positions. Confirm they show illustrations and unavailable controls.
+6. Open all five drafts from /en/blog/ and the three homepage cards. Follow the related articles, checklist and quote links. Check that the English body is labelled in the other locales.
+7. Test footer columns at desktop and mobile widths. Check Persian RTL, the estimate wording, keyboard focus and horizontal overflow.
+8. Test the cinematic controls, reverse scroll and carousel. Submit fictional details locally and compare the staff reference. Confirm an unrelated session cannot read the confirmation.
+9. Verify the external demo hides drafts and placeholders. Check that staff and admin remain inaccessible. Run the full PostgreSQL regression and Compose smoke check.
+
+Browser evidence is in .phase410-evidence/. Qualified translation review, genuine provider data and consented media remain outstanding.
+
+## Phase 4.11 owner retest
+
+Phase 4.10 passed 21/24 with zero failures and three pending. The following checklist guided the final retest.
+
+1. Open each localized homepage. Confirm the moving process flows directly into the review section. Check the three article cards and destinations.
+2. Open all five articles from the blog. Switch languages on each article and check that the title, complete text, links and direction match the locale. The English-only notice should be absent.
+3. Inspect the bordered card on desktop and a 320px phone. Check balanced spacing, list indentation, related links, the Persian footer and horizontal overflow.
+4. Run the PostgreSQL suite with explicit testing settings and verify the live roles. Confirm localized previews remain unavailable on the external demo and production routes.
+
+## Phase 4 final owner acceptance
+
+December 30, 2026. The owner accepted the final local implementation with no observations.
+
+| Review | Passed | Failed | Pending |
+| --- | ---: | ---: | ---: |
+| Original Phase 4 | 30/30 | 0 | 0 |
+| Initial Phase 4.9, superseded by corrections | 6/20 | 14 | 0 |
+| Initial Phase 4.10 | 21/24 | 0 | 3 |
+| Phase 4.11 corrective retest | 7/7 | 0 | 0 |
+| Effective Phase 4.10 after retest | 24/24 | 0 | 0 |
+
+All seven final corrective checks passed.
+
+1. Both unwanted educational sections were removed from the homepage.
+2. All three homepage article cards were visible and linked correctly.
+3. All five articles displayed complete Persian, Punjabi and Simplified Chinese bodies.
+4. Article padding and reading layout were satisfactory.
+5. Persian article RTL alignment was correct.
+6. Persian footer alignment and contrast were satisfactory.
+7. Expanded pages had no mobile clipping or horizontal overflow.
+
+The owner-local Docker and PostgreSQL checks passed. The [technical record](PROJECT_STATUS.md#phase-4-closure) covers 111 Django passes, three non-blocking staticfiles warnings, three motion passes and 20 successful localized article routes. Git closure awaits the owner. Phase 5 requires separate authorization.

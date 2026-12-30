@@ -1,0 +1,43 @@
+"""Owner-managed business information. Empty values stay out of public pages."""
+
+import re
+from urllib.parse import urlsplit
+
+from django.core.exceptions import ValidationError
+from django.core.validators import validate_email
+from django.utils.translation import gettext_lazy as _
+
+HOURS = _("Daily, 7 AM – 7 PM Pacific")
+COVERAGE = _("Metro Vancouver · BC · Alberta")
+CONTACT = {"phone": "", "email": "", "instagram": "", "facebook": "", "whatsapp": ""}
+ESTIMATES_CAD = ()
+
+
+def contact_links():
+    phone = CONTACT["phone"]
+    if re.fullmatch(r"\+1[2-9][0-9]{9}", phone):
+        yield phone, f"tel:{phone}"
+    email = CONTACT["email"]
+    if email:
+        try:
+            validate_email(email)
+        except ValidationError:
+            pass
+        else:
+            yield email, f"mailto:{email}"
+    for label, domain in (
+        ("Instagram", "instagram.com"),
+        ("Facebook", "facebook.com"),
+        ("WhatsApp", "wa.me"),
+    ):
+        url = CONTACT[label.lower()]
+        try:
+            parts = urlsplit(url)
+        except ValueError:
+            continue
+        if (
+            parts.scheme == "https"
+            and parts.netloc in {domain, f"www.{domain}"}
+            and parts.path.strip("/")
+        ):
+            yield label, url

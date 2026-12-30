@@ -56,3 +56,5 @@ MIDDLEWARE = [
     "config.demo_middleware.QuoteLimit",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
+
+CSRF_FAILURE_VIEW = "apps.core.errors.forbidden"

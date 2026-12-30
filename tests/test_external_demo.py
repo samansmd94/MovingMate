@@ -127,3 +127,18 @@ def test_demo_quote_and_limit(demo):
         assert submit(f"https://{HOST}").status_code == 200
     assert submit(f"https://{HOST}").status_code == 429
     assert submit(f"https://{HOST}", "/fa/quote/").status_code == 429
+
+
+def test_external_editorial_boundaries(demo):
+    for url in ("/en/", "/fa/reviews/", "/pa/blog/", "/zh-hans/services/"):
+        page = demo.get(url)
+        assert page.status_code == 200 and "noindex" in page["X-Robots-Tag"]
+        assert b"hreflang=" not in page.content
+        assert b"Sample reviewer" not in page.content and b"<video" not in page.content
+    for url in (
+        "/_preview/trust/",
+        "/en/blog/vancouver-moving-checklist/",
+        "/admin/",
+        "/staff/",
+    ):
+        assert demo.get(url).status_code == 404

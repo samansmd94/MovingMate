@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% block title %}{% translate "MoveMate | Moving in Metro Vancouver & beyond" %}{% endblock %}</title>
 <meta name="description" content="{% block description %}{% translate 'Plan a home, office or long-distance move with MoveMate. Serving Metro Vancouver, BC, Alberta and interprovincial routes.' %}{% endblock %}">
-<link rel="stylesheet" href="{% static 'css/foundation.css' %}?v=phase3-8">
+<link rel="stylesheet" href="{% static 'css/foundation.css' %}?v=phase411">
 <link rel="icon" type="image/svg+xml" href="{% static 'favicon.svg' %}?v=movemate-1">
 {% if canonical %}
 <link rel="canonical" href="{{ canonical }}">
@@ -25,10 +25,10 @@
 <a class="skip" href="#main">{% translate "Skip to content" %}</a>
 <header><div class="wrap bar">
 <a class="brand" dir="ltr" href="{% url 'home' %}"><svg viewBox="0 0 42 40" width="42" aria-hidden="true"><path fill="#52D6AD" d="M1 34 9 6h8l5 13L32 6h9l-8 28h-8l4-15-10 12-5-12-5 15z"/></svg>Move<span>Mate</span></a>
-<nav aria-label="{% translate 'Main' %}"><a href="{% url 'home' %}#services">{% translate "Services" %}</a><a href="{% url 'home' %}#areas">{% translate "Service areas" %}</a><a href="{% url 'home' %}#process">{% translate "Our journey" %}</a><a href="{% url 'home' %}#faq">{% translate "FAQ" %}</a></nav>
+<nav aria-label="{% translate 'Main' %}">{% include "public/nav.html" %}</nav>
 {% include "language.html" %}
 <a class="btn" href="{% url 'quote' %}">{% translate "Get My Free Quote" %}<span aria-hidden="true">↗</span></a>
-<details class="mobile"><summary>{% translate "Menu" %}</summary><nav aria-label="{% translate 'Mobile' %}"><a href="{% url 'home' %}#services">{% translate "Services" %}</a><a href="{% url 'home' %}#areas">{% translate "Service areas" %}</a><a href="{% url 'home' %}#process">{% translate "Our journey" %}</a><a href="{% url 'home' %}#faq">{% translate "FAQ" %}</a></nav>{% include "language.html" %}</details>
+<details class="mobile"><summary>{% translate "Menu" %}</summary><nav aria-label="{% translate 'Mobile' %}">{% include "public/nav.html" %}</nav>{% include "language.html" %}</details>
 </div></header>
 {% if request.choose_language %}
 <dialog class="language-dialog" aria-labelledby="language-title">
@@ -51,11 +51,7 @@
 </dialog>
 {% endif %}
 <main id="main">{% block body %}{% endblock %}</main>
-<footer><div class="wrap bar">
-<div><a class="brand" dir="ltr" href="{% url 'home' %}">Move<span>Mate</span></a>{% translate "Your partner in every move." %}</div>
-<div>{% translate "Daily, 7 AM – 7 PM Pacific" %}<br>{% translate "Metro Vancouver · BC · Alberta" %}</div>
-<nav aria-label="{% translate 'Footer' %}"><a href="{% url 'home' %}#services">{% translate "Services" %}</a><a href="{% url 'home' %}#faq">{% translate "FAQ" %}</a><a href="{% url 'quote' %}">{% translate "Request a quote" %} ↗</a></nav>
-</div></footer>
-<script type="module" src="{% static 'motion/navigation.js' %}?v=phase3-8"></script>
+{% include "public/footer.html" %}
+<script type="module" src="{% static 'motion/navigation.js' %}?v=phase410"></script>
 {% block scripts %}{% endblock %}
 </body></html>

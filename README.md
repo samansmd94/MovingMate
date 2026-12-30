@@ -1,6 +1,6 @@
 # MoveMate
 
-MoveMate is a Django website for moving services in Metro Vancouver, BC, Alberta and across Canadian provinces. The local demo includes a cinematic homepage, a quote workflow and an English staff dashboard. The owner accepted Phase 3 and milestone 3.8 for local development on December 28, 2026. Phase 4 awaits authorization. The Persian, Punjabi and Simplified Chinese catalogs remain drafts.
+MoveMate is a Django website for moving services in Metro Vancouver, BC, Alberta and across Canadian provinces. The local demo includes a cinematic homepage, a quote workflow and an English staff dashboard. The owner accepted Phase 3 and milestone 3.8 for local development on December 28, 2026. The owner accepted Phase 4 for local development on December 30, 2026. Git closure awaits owner execution. Phase 5 requires separate authorization. The Persian, Punjabi and Simplified Chinese catalogs remain drafts.
 
 ## Project documents
 
@@ -123,8 +123,26 @@ Extract changed English messages using the command below. Review the diff, updat
 
 ```sh
 uv run --locked python manage.py makemessages -l fa -l pa -l zh_Hans --ignore=.venv --ignore=node_modules --ignore=staticfiles --ignore=static --ignore=tests --ignore=frontend
-uv run --locked --env-file .env pytest -q
+uv run --locked --env-file .env pytest --ds=config.settings.testing -q --tb=short
 node --test tests/motion.test.mjs
 ```
 
-Each catalog contains 132 translated entries including one plural entry. All three await qualified linguistic review. See the [terminology glossary](docs/TRANSLATION_GLOSSARY.md) and [owner acceptance record](docs/ACCEPTANCE_CRITERIA.md#phase-38-owner-retest) for the 24/24 final result and 5/5 corrective retest.
+Each catalog contains 445 translated entries including one plural entry. All three await qualified linguistic review. See the [terminology glossary](docs/TRANSLATION_GLOSSARY.md) and [owner acceptance record](docs/ACCEPTANCE_CRITERIA.md#phase-38-owner-retest) for the 24/24 final result and 5/5 corrective retest.
+
+## Phase 4 public website
+
+Follow the local startup steps above. No new dependencies or migrations are required. Open /en/services/ or /fa/service-areas/ and switch languages to check the equivalent page. The same routes use en, fa, pa and zh-hans prefixes. The site has 27 public destinations including home and quote, plus session-bound confirmation. The [acceptance checklist](docs/ACCEPTANCE_CRITERIA.md#phase-4-owner-review) covers the public pages and print preview.
+
+Run the frontend build and compile gettext after changing the interface. Use the existing PostgreSQL test role for the Django suite. The [architecture notes](docs/ARCHITECTURE.md#phase-4-public-content) describe contact configuration, publishing and future CMS boundaries.
+
+## Phase 4.9 content and trust
+
+The [strategy](docs/CONTENT_SEO_STRATEGY.md) and [editorial plan](docs/editorial/BRIEFS.md) are internal documents. The five drafts remain unpublished. The separate loopback-only trust fixture is available at /_preview/trust/ during local development.
+
+## Phase 4 local acceptance
+
+Use the startup commands above with development settings and DEBUG enabled. Open [the English homepage](http://127.0.0.1:8000/en/) and scroll past the carousel. Three clearly labelled Google review layouts, three illustrated video positions and three draft article cards appear on this page. The profile and player buttons are inactive. Visit [the blog](http://127.0.0.1:8000/en/blog/) for all five articles. Phase 4.11 provides full Persian, Punjabi and Simplified Chinese drafts at the same slugs. Switch language from any article to read the corresponding body. The English fallback notice appears only when a translation is missing.
+
+For a container check, run `docker compose up -d --build --wait web db` and `docker compose exec web pytest --ds=config.settings.testing -q --tb=short`. Compose binds the web port to loopback and explicitly enables development previews through a private bridge. Use the native server or Compose on port 8000, one at a time. See the [owner results](docs/ACCEPTANCE_CRITERIA.md#phase-4-final-owner-acceptance) and [verification record](docs/PROJECT_STATUS.md#phase-4-closure).
+
+The owner verified both healthy containers, 111 passing Django tests and all 20 localized article routes. Three external-demo middleware tests warned about the absent `/app/staticfiles/` directory. Production still requires static collection and WhiteNoise delivery checks. The local drafts and placeholders require publication approval before release.

@@ -1,0 +1,39 @@
+{% load i18n %}
+{% if reviews.entries or local_preview %}
+<section class="wrap page-section reviews">
+  <h2>{% translate "What our customers say" %}</h2>
+  {% if local_preview and not reviews.entries %}
+  <p class="draft-label">{% translate "Development placeholders" %} · {% translate "Google reviews" %}</p>
+  <p>{% translate "No reviews or ratings are connected. These cards show where verified feedback will appear." %}</p>
+  <div class="actions"><span>{% translate "Overall rating" %} —</span><span>{% translate "Review count" %} —</span></div>
+  <div class="trust-grid">
+    {% for position in "123" %}
+    <article>
+      <p class="draft-label">{% translate "Sample layout only" %}</p>
+      <p class="stars" aria-hidden="true">★★★★★</p>
+      <p class="placeholder-text">{% translate "Review text" %}</p>
+      <p>{% translate "Reviewer name" %} · {% translate "Review date" %}</p>
+    </article>
+    {% endfor %}
+  </div>
+  <button class="btn" disabled>{% translate "View all reviews" %} · {% translate "Google profile unavailable" %}</button>
+  {% else %}
+  {% if reviews.selected_five_star %}<p>{% translate "Selected five-star reviews" %}</p>{% endif %}
+  {% if reviews.overall_rating != None %}<p>{% translate "Overall rating" %} {{ reviews.overall_rating }} / 5</p>{% endif %}
+  {% if reviews.count != None %}<p>{% translate "Review count" %} {{ reviews.count }}</p>{% endif %}
+  <div class="trust-grid">
+    {% for review in reviews.entries %}
+    <article>
+      <p class="stars"><span class="sr-only">{% blocktranslate with rating=review.rating %}{{ rating }} out of 5 stars{% endblocktranslate %}</span>
+        <span aria-hidden="true">{% for star in "12345" %}{% if forloop.counter <= review.rating %}★{% else %}☆{% endif %}{% endfor %}</span>
+      </p>
+      <blockquote dir="auto">{{ review.text }}</blockquote>
+      <p>{% if review.profile_url %}<a href="{{ review.profile_url }}">{{ review.reviewer }}</a>{% else %}{{ review.reviewer }}{% endif %} · {{ review.date|date:"DATE_FORMAT" }}</p>
+      <p>{{ review.attribution }}{% if review.source_url %} · <a href="{{ review.source_url }}">{% translate "Read the original review" %}</a>{% endif %}</p>
+    </article>
+    {% endfor %}
+  </div>
+  {% if reviews.profile_url %}<a href="{{ reviews.profile_url }}">{% translate "View all reviews" %} ↗</a>{% endif %}
+  {% endif %}
+</section>
+{% elif preview %}<p>{% translate "Verified reviews are not available yet." %}</p>{% endif %}

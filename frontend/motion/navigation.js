@@ -1,3 +1,9 @@
+const printButton = document.querySelector("[data-print]")
+if (printButton) {
+  printButton.hidden = false
+  printButton.addEventListener("click", () => window.print())
+}
+
 const header = document.querySelector('header')
 const menu = header.querySelector('.mobile')
 window.addEventListener('scroll',()=>header.classList.toggle('scrolled',scrollY>10),{passive:true})

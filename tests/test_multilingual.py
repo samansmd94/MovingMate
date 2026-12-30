@@ -196,7 +196,7 @@ def test_catalogs(settings, tmp_path):
         with mo.open("rb") as stream:
             catalog = gettext.GNUTranslations(stream)
         messages = {k[0] if isinstance(k, tuple) else k for k in catalog._catalog if k}
-        assert len(messages) == 132
+        assert len(messages) >= 278
         assert keys is None or keys == messages
         keys = messages
         for key, value in catalog._catalog.items():

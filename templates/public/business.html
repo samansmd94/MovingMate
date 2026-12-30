@@ -1,0 +1,19 @@
+{% load i18n %}
+{% if request.public_page == 'contact' %}
+<section class="page-section split">
+  <div><h2>{% translate "Business hours" %}</h2><p>{{ hours }} <bdi>({{ timezone }})</bdi></p>
+  {% for label, url in channels %}<p><a dir="ltr" href="{{ url }}">{{ label }}</a></p>{% endfor %}</div>
+  <div><h2><a href="{% url 'areas' %}">{% translate "Service areas" %}</a></h2><p>{{ coverage }}</p></div>
+</section>
+{% elif request.public_page == 'pricing' %}
+<section class="page-section">
+  {% for estimate in estimates %}<p>{{ estimate.label }} · <bdi>CAD {{ estimate.low }}–{{ estimate.high }}</bdi></p>
+  {% empty %}<h2>{% translate "Request a personal estimate" %}</h2>
+  <p>{% translate "We do not have published rates yet. Share your moving details for an estimate tailored to your plans." %}</p>{% endfor %}
+  <p>{% translate "An estimate is not a final price or a confirmed booking." %}</p>
+</section>
+{% elif request.public_page == 'reviews' %}
+{% include "public/reviews.html" %}
+{% elif request.public_page == 'about' %}
+<section class="page-section"><h2><a href="{% url 'contact' %}">{% translate "Contact" %}</a></h2><p>{{ hours }}</p></section>
+{% endif %}

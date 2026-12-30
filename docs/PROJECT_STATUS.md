@@ -1,6 +1,6 @@
 # Project status
 
-Phase 0 and its handover were accepted. See the [production roadmap review](#production-roadmap-review) for the current checkpoint. The earlier sections record historical verification results.
+Phase 0 and its handover were accepted. See [Phase 4 closure](#phase-4-closure) for the current checkpoint and the [production roadmap review](#production-roadmap-review) for the longer plan. The earlier sections record historical verification results.
 
 ## Foundation
 
@@ -151,4 +151,77 @@ On December 28, 2026, the owner accepted Phase 3 including milestone 3.8 for loc
 
 The [contextual glossary](TRANSLATION_GLOSSARY.md) preserves the approved Persian estimate terminology. All three non-English catalogs remain drafts pending qualified linguistic review. The publication registry remains empty. Production remains health-only. Staff MFA, security and privacy review, deployment, hosting, provider activation, physical-device performance, Lighthouse, GPU memory reclamation, field Core Web Vitals and intermittent Cloudflare first-visit reliability remain open.
 
-Phase 4 public pages are next, pending separate owner authorization.
+At that checkpoint, Phase 4 awaited separate authorization.
+
+## Phase 4 local verification
+
+December 29, 2026. Starting baseline d6526e5 on main was clean. Git denied creation of the feature branch lock, so the changes remain in the original working tree. Milestones 4.1–4.7 delivered shared navigation, services, areas, about and contact, pricing and reviews, FAQ and printable checklist, blog, legal drafts and error handling. Milestone 4.8 checked routes, security, responsive rendering and regressions. The owner subsequently accepted all 30 checks.
+
+Native verification passed 79 Django tests in 1.84 seconds and three motion tests. Django checks, migration consistency, Ruff lint and formatting, frontend build, gettext compilation, catalog checks and Git whitespace checks passed. Each catalog has 214 entries, including 82 additions. All translations remain drafts. The npm proxy warning and missing draft translator, revision date and team metadata remain. No new dependency or migration was needed.
+
+The local external-demo test client served localized pages, CSS, JavaScript and fonts with noindex. Unpublished articles, staff and admin routes returned 404. Docker socket access was denied. Container build and startup remain owner-local checks. No tunnel, deployment or provider was activated.
+
+The browser checked 1440 × 900, 768 × 1024, 390 × 844 and 320 × 844. Evidence is in .phase4-evidence/. The simulated Persian print layout showed all 12 tasks. The owner accepted native English and Persian print previews. Production security, MFA, approval of legal content, deployment, provider activation, Lighthouse, physical-device performance, GPU memory, field Core Web Vitals and Cloudflare first-visit reliability remain open.
+
+## Phase 4.9 verification
+
+December 29, 2026. Original Phase 4 owner acceptance was 30/30 with no failures or pending checks. English and Persian native print previews passed. Phase 4.9 was separately authorized. Its owner review failed and prompted Phase 4.10.
+
+Started on main at d6526e5 with all 44 accepted files present. Git denied creation of the branch lock. The current working tree retains the accepted implementation and the Phase 4.9 enhancements. No commit, push or merge occurred.
+
+The nine gates covered benchmark research and search intent, seven service guides, seven city guides and supporting pages, homepage conversion, reviews, moving-day media, editorial planning, SEO and cleanup, then integrated localization and regression. See [research](CONTENT_SEO_STRATEGY.md) and [drafts](editorial/BRIEFS.md).
+
+The final native run passed 101 Django tests in 2.09 seconds and three motion tests. Django checks, migration consistency, Ruff lint and formatting, frontend build, gettext and whitespace checks passed. Each catalog has 278 translated entries, including 64 additions. The catalogs remain drafts. npm warned about proxy configuration. Gettext reported unset translator, team and revision metadata. Generated CSS measured 52,129 bytes, up 1,265 bytes from the recorded Phase 4 size of 50,864. Navigation JavaScript remained 2,631 bytes.
+
+The external-demo client returned 200 with noindex for localized pages and assets, and 404 for previews, draft articles, staff and admin. Docker socket access was denied. The native print layout and checklist were unchanged. The owner-local container smoke test remains open. Production security, deployment, provider activation, Lighthouse, physical-device performance, field Core Web Vitals and GPU memory verification remain separate gates.
+
+## Phase 4.10 corrective verification
+
+December 29, 2026. Phase 4.9 owner review passed 6/20 and failed 14/20 with zero pending. The original 30/30 result stands. The accepted checks covered estimate and internal links, cinematic playback and carousel, Persian terminology, language switching and RTL, mobile overflow, and quote and staff reference matching. The 14 failures concerned the depth and commercial presentation of the service and city pages, homepage, reviews, videos, blog and footer. The owner requested visible improvements on the normal development site. Phase 4 remains open.
+
+The earlier pages relied on short summaries. Empty provider collections suppressed both trust sections, and the five articles existed only as documents. The footer grouped links horizontally. The replacement adds distinct home and office moving scenarios, local access questions, practical estimates and a vertical footer. The homepage shows three review layouts, three illustrated video positions and three reading cards. The five article pages are local drafts. All non-English copy remains subject to human review. See [measurements](CONTENT_SEO_STRATEGY.md#phase-410-rendered-copy) and [owner retest](ACCEPTANCE_CRITERIA.md#phase-410-owner-retest).
+
+Browser evidence in .phase410-evidence/ includes 32 captures. Native Django development rendering was checked at 1440 × 900, 768 × 1024, 390 × 844 and 320 × 740. Samples included Persian RTL, Punjabi packing and Chinese blog pages. No horizontal overflow appeared in the sampled layouts. The browser advanced and reversed the journey, skipped to services and advanced the carousel. No errors or warnings appeared in the sampled cinematic console. The Persian footer contrast was corrected and checked again.
+
+Final pytest reported 94 passes, 12 database setup errors and one warning in 1.99 seconds. PostgreSQL refused connections on 127.0.0.1:55432. The account, quote, staff, collision, external quote limit and four localized submission tests require a rerun. Three motion tests passed. Django checks, Ruff lint and formatting, frontend build, gettext compilation, catalog consistency, Compose configuration and Git whitespace checks passed. Migration detection reported no model changes. Database history remains unverified. Docker denied socket access, blocking build and startup. No new dependencies or migrations were introduced.
+
+Each PO catalog contains 455 translated messages. Gettext warned about missing translator, team and revision metadata. npm warned about the proxy setting. Generated CSS is 54,781 bytes, up 2,652 from Phase 4.9. Navigation JavaScript remains 2,631 bytes. External-demo static collection succeeded. Local external-demo requests returned 200 with noindex for localized pages and CSS and 404 for the draft, trust fixture, staff and admin. No tunnel was activated.
+
+Owner retesting, the database regression and container smoke test remain open. No eligible reviews or videos are connected. Production security, performance, deployment and provider approvals remain separate. Phase 5 requires authorization.
+
+## Phase 4.11 editorial verification
+
+December 29, 2026. Phase 4.10 owner acceptance passed 21/24, with zero failed and three pending. The original Phase 4 result remains 30/30. The owner requested removal of two educational sections, complete article translations and room inside the article border. The homepage retains the cinematic journey, carousel, company introduction, reasons to choose MoveMate, moving process, review and video placeholders, service areas, pricing, latest articles, FAQ, estimate CTA and footer.
+
+The 15 localized Markdown bodies cover the five original drafts in Persian, Gurmukhi Punjabi and Simplified Chinese. All 20 local routes passed. Each catalog has 445 translated entries. Human review remains necessary. The previous article rule set both side paddings to zero. Browser measurements at 1440 × 900 showed 43.2px on each side and 36px vertically in the 784px reading card. At 768 × 1024 the sides measured 32px. At 320 × 740 they measured 18px with 22px vertically. The 390 × 844 Persian footer was right aligned and readable. No sampled page overflowed horizontally. The homepage displayed three article cards and the first opened the checklist. Six captures are in .phase411-evidence/.
+
+The focused suite passed 39 tests. The final explicit testing-settings run reported 99 passes, 12 database setup errors and one warning in 1.90 seconds. PostgreSQL refused connections at 127.0.0.1:55432. Live role and migration history checks remain blocked. Docker denied socket access. Compose configuration, Django checks, Ruff, frontend build, gettext compilation, catalog consistency, three motion tests and whitespace checks passed. There were no model changes. npm warned about proxy configuration. Gettext warned about missing translator, team and revision metadata.
+
+Use the explicit testing settings for the owner-local run. The earlier unqualified container command used the application account and caused 106 setup errors. Keep that role without CREATEDB. At this checkpoint, owner review, the database regression and the container check were still pending.
+
+## Phase 4 closure
+
+December 30, 2026. **Phase 4 is complete and owner-accepted for local development.** Git closure awaits the owner. Phase 5 is next and requires separate authorization.
+
+The original 30/30 acceptance stands. The initial Phase 4.9 review failed with 6/20 passed and 14 failed. Phase 4.10 recorded 21/24 passed, zero failed and three pending. Phase 4.11 passed all seven corrective checks, resolving the three outstanding items for an effective 24/24. Final observations were empty. See the [acceptance record](ACCEPTANCE_CRITERIA.md#phase-4-final-owner-acceptance).
+
+The accepted public site includes seven detailed service pages, seven distinct city pages, the commercial homepage with its cinematic journey and service carousel, and clearly labelled Google review and Moving Days with MoveMate video placeholders. The blog has five complete articles in four languages, including 15 translated bodies, and the editorial plan retains 15 topic briefs. The shared reader resolves allowlisted Markdown by locale and slug, escapes text and limits links to known local routes. Draft previews remain restricted to development. The responsive footer, balanced article padding, Persian RTL, quote submission and session-protected confirmation passed review.
+
+### Owner-local verification
+
+The Docker build completed 36/36 steps in 13.2 seconds. Both images built successfully. PostgreSQL and Django web were healthy. Django found no issues, migration consistency reported no changes and the migration application check passed. All 20 localized article routes returned HTTP 200. The earlier motion suite passed 3/3.
+
+The owner ran `docker compose exec web pytest --ds=config.settings.testing -q --tb=short` with 111 passing tests and three warnings in 3.61 seconds. Explicit testing settings resolved the earlier setup errors by selecting the separate test role. The warnings concerned the missing `/app/staticfiles/` directory in external-demo middleware tests. They are non-blocking locally. Production must collect static files and verify WhiteNoise delivery.
+
+| Role | CREATEDB | SUPERUSER | CREATEROLE |
+| --- | --- | --- | --- |
+| movemate | False | False | False |
+| movemate_test | True | False | False |
+
+The owner verified these privileges on the running database. No privilege changes are required.
+
+### Production gates
+
+Publication requires qualified human translation and editorial review, verified company contact and operating details, approved pricing and legal copy, and explicit release approval. Reviews require genuine provider data and verified Google Business Profile integration. Customer videos require consent, captions and transcripts. No provider activation or paid service is authorized.
+
+Remaining work includes advanced quotes and notifications, staff MFA and operational security, Phase 8 CMS integration, production SEO, indexing and structured data, accessibility and performance verification, deployment and static delivery. Local acceptance covers the development website.

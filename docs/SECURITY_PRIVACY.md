@@ -19,3 +19,23 @@ Provide an owner-operated process to verify identity, find relevant records, sec
 The language cookie holds only a supported code for 365 days with HttpOnly, SameSite=Lax and Secure under HTTPS. Language changes use CSRF-protected POSTs to known routes. Quote switching renders the submitted fields from the same request, preserving validation feedback when previously validated. The response is no-store. There is no separate draft record, browser storage, URL payload or expiry job. Leaving the form discards its temporary values. Successful submissions retain only the internal confirmation identifier in the session.
 
 The external demo retains its isolated database, host checks, secure cookies, noindex headers and a shared 30-per-hour quote POST limit across every locale and the legacy endpoint. Staff and admin remain excluded. Future file uploads require separate private handling.
+
+## Phase 4 public pages
+
+The public information pages are read-only. Checklist selections remain in the page and collect no personal data. Contact uses the existing quote form. The draft privacy notice identifies the 365-day language preference, session-bound confirmation, proposed retention periods and inactive photo and chat features. The terms distinguish estimates from bookings. Both pages require owner and legal review before publication.
+
+The demo error templates avoid database lookups and omit request details. Existing host checks, CSRF, secure cookies, rate limits, isolated database and staff restrictions remain in effect. The external demo remains noindex. No production routes or services were activated.
+
+## Phase 4.9 media and customer trust
+
+Use only approved local media with publication status, documented consent, a poster, captions and a transcript. Validate rights and the actual files before publication. Obtain permission for people, voices, employees and private property. Check each frame for addresses, documents, phone numbers, plates, sensitive belongings and identifiable children. Exclude unapproved material. Keep consent records private and use an opaque reference.
+
+For withdrawal, disable publication, remove the source and poster from public delivery, invalidate cached copies and confirm removal. Record the request and its resolution. No public media uploads or third-party embeds are enabled. Quote collection, CSRF, secure cookies, rate limits, session isolation and external-demo access controls remain in effect.
+
+## Phase 4.10 preview isolation
+
+Development drafts and neutral placeholders require DEBUG and the local URL configuration. Native access requires loopback. The Compose web service binds to loopback and explicitly enables private IPv4 bridge requests with a local host. Never expose this development configuration through a tunnel. The external demo suppresses these previews. Keep real reviews, ratings, videos and customer information out of fixtures. Verify provenance, permission, captions and privacy before publication.
+
+## Phase 4.11 checks
+
+Tests rejected unknown slugs, traversal attempts, unsupported locales and nonlocal requests. The reader escaped HTML and withheld unsafe link destinations. The private bridge opt-in still requires development settings, DEBUG, a local host and an eligible peer. External and production routing exclude drafts. The bootstrap script declares NOCREATEDB for the application role and CREATEDB for movemate_test. Both are non-superusers without CREATEROLE. Verify the running cluster separately.

@@ -35,13 +35,127 @@ CITIES = [
 def home(request):
     from django.shortcuts import render
 
+    from .editorial import DRAFTS, local_preview
+    from .pages import CITY_LIST, PAGES, PUBLISHED_ARTICLES, SERVICES_LIST
+    from .trust import public_trust
+
     return render(
         request,
         "home.html",
         {
-            "services": [
-                {"title": title, "summary": summary} for title, summary in SERVICES
-            ],
-            "cities": CITIES,
+            **public_trust(),
+            "articles": (DRAFTS if local_preview(request) else PUBLISHED_ARTICLES)[:3],
+            "about": PAGES["about"],
+            "pricing": PAGES["pricing"],
+            "services": SERVICES_LIST,
+            "cities": CITY_LIST,
+            "questions": FAQ_GROUPS[0][1],
         },
     )
+
+
+FAQ_GROUPS = (
+    (
+        _("Planning your move"),
+        (
+            (
+                _("Can I request a quote without both addresses?"),
+                _(
+                    "Yes. Start with your name, phone, email and preferred date. You can share addresses later."
+                ),
+            ),
+            (
+                _("What if my moving date changes?"),
+                _(
+                    "Send the new date and any revised building access windows. Ask for availability and the estimate to be confirmed again."
+                ),
+            ),
+            (
+                _("Can you help me pack?"),
+                _(
+                    "Yes. Tell us which rooms, fragile pieces or bulky items need extra care."
+                ),
+            ),
+            (
+                _("Does a request reserve my date?"),
+                _(
+                    "A quote request starts the conversation. Availability and arrangements need separate confirmation."
+                ),
+            ),
+        ),
+    ),
+    (
+        _("Packing and moving day"),
+        (
+            (
+                _("What should I keep with me?"),
+                _(
+                    "Carry keys, medication, important documents and a change of clothes separately from the boxes."
+                ),
+            ),
+            (
+                _("How can I prepare an office move?"),
+                _(
+                    "Label equipment by room, back up important files and agree on a sequence that works around business hours."
+                ),
+            ),
+        ),
+    ),
+    (
+        _("Distance and special items"),
+        (
+            (
+                _("Can I move to another province?"),
+                _(
+                    "We welcome inquiries across BC, Alberta and between provinces. Include both locations and your preferred dates."
+                ),
+            ),
+            (
+                _("What if an item is unusually large?"),
+                _(
+                    "Measure it and tell us about narrow doors, stairs and turns so we can discuss handling before the move."
+                ),
+            ),
+        ),
+    ),
+)
+
+CHECKLIST = (
+    (
+        _("Several weeks before"),
+        (
+            _("Sort items to keep, donate or remove."),
+            _("List large furniture and measure entrances."),
+            _("Check building access and ask about elevator reservations."),
+        ),
+    ),
+    (
+        _("One to two weeks before"),
+        (
+            _("Label boxes by room and mark fragile contents."),
+            _("Arrange utility changes and update your mailing address."),
+            _("Confirm the date, access details and moving plan."),
+        ),
+    ),
+    (
+        _("The day before"),
+        (
+            _("Pack a separate bag with medication, chargers and essentials."),
+            _("Keep keys and important documents with you."),
+        ),
+    ),
+    (
+        _("Moving day"),
+        (
+            _("Clear walking paths and point out fragile items."),
+            _("Check closets, drawers and storage areas before leaving."),
+        ),
+    ),
+    (
+        _("After arrival"),
+        (
+            _("Check your belongings against the inventory."),
+            _("Unpack essentials and check that utilities work."),
+        ),
+    ),
+)

@@ -1,0 +1,44 @@
+{% load static i18n %}
+{% if videos or local_preview %}
+<section class="wrap page-section videos">
+  <h2>{% translate "Moving Days with MoveMate" %}</h2>
+  <p>{% translate "See the people, preparation and care behind a moving day." %}</p>
+  {% if local_preview and not videos %}<p>{% translate "No customer footage is available. These are illustrated placeholders." %}</p>{% endif %}
+  <div class="trust-grid">
+    {% for video in videos %}
+    <article>
+      <h3>{{ video.title }}</h3>
+      <p>{{ video.description }} {{ video.duration }}</p>
+      {% if preview %}
+        <details><summary>View illustration</summary><img src="{% static video.poster %}" width="640" height="510" loading="lazy" alt="{{ video.transcript }}"></details>
+      {% else %}
+        <video controls playsinline preload="none" poster="{% static video.poster %}" aria-label="{{ video.title }}">
+          <source src="{% static video.source %}">
+          <track kind="captions" src="{% static video.captions %}" srclang="{{ video.caption_language }}" label="{% translate 'Captions' %}" default>
+        </video>
+      {% endif %}
+      <details><summary>{% translate "Transcript" %}</summary><p>{{ video.transcript }}</p></details>
+    </article>
+    {% empty %}
+    {% if local_preview %}
+      {% for position in "123" %}
+      <article class="video-slot">
+        <div class="portrait">
+          <span class="draft-label">{% translate "Development placeholders" %}</span>
+          <svg viewBox="0 0 220 140" aria-hidden="true"><use href="{% static 'services.svg' %}#service-{% if forloop.first %}3{% elif forloop.last %}2{% else %}1{% endif %}"/></svg>
+          <button type="button" disabled><span aria-hidden="true">▷</span> {% translate "Video unavailable" %}</button>
+        </div>
+        {% if forloop.first %}
+          <h3>{% translate "Packing and loading" %}</h3><p>{% translate "Preparing for the first load" %}</p>
+        {% elif forloop.last %}
+          <h3>{% translate "Behind the scenes" %}</h3><p>{% translate "A look at the work before arrival" %}</p>
+        {% else %}
+          <h3>{% translate "Customer feedback" %}</h3><p>{% translate "Customer perspectives on moving day" %}</p>
+        {% endif %}
+      </article>
+      {% endfor %}
+    {% endif %}
+    {% endfor %}
+  </div>
+</section>
+{% endif %}

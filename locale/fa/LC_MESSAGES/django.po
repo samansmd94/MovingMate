@@ -409,3 +409,954 @@ msgstr "ادامه به زبان انگلیسی"
 
 msgid "Home"
 msgstr "صفحه اصلی"
+
+msgid "For a condo or house, list the rooms, large furniture and fragile items. Check elevator access and measure the tightest doorway before discussing a moving plan."
+msgstr "برای آپارتمان یا خانه، اتاق‌ها، مبلمان بزرگ و وسایل شکستنی را فهرست کنید. پیش از برنامه‌ریزی، دسترسی به آسانسور را بررسی کنید و عرض باریک‌ترین در را اندازه بگیرید."
+
+msgid "For an office relocation, map each desk to its new room. Label equipment and agree on a packing and loading sequence around your working hours."
+msgstr "برای جابه‌جایی دفتر، اتاق جدید هر میز را مشخص کنید. تجهیزات را برچسب بزنید و ترتیب بسته‌بندی و بارگیری را با ساعات کاری هماهنگ کنید."
+
+msgid "Choose the rooms you want help with. Set aside daily essentials, flag fragile pieces and discuss how to label each box for unpacking."
+msgstr "مشخص کنید برای کدام اتاق‌ها کمک می‌خواهید. وسایل روزمره را کنار بگذارید، شکستنی‌ها را مشخص کنید و درباره برچسب‌گذاری کارتن‌ها برای باز کردنشان صحبت کنید."
+
+msgid "If your move dates do not line up, list what needs temporary storage and when you need it back. Ask about access, handling and delivery options."
+msgstr "اگر تاریخ تخلیه و تحویل خانه یکی نیست، وسایلی را که باید موقتاً نگهداری شوند و زمان تحویلشان را مشخص کنید. درباره دسترسی، جابه‌جایی و تحویل بپرسید."
+
+msgid "Separate items to keep, donate or remove. Describe the size and quantity of unwanted furniture so we can discuss what can be collected."
+msgstr "وسایلی را که می‌خواهید نگه دارید، ببخشید یا دور بریزید جدا کنید. اندازه و تعداد مبلمان اضافی را بگویید تا درباره جمع‌آوری آن‌ها صحبت کنیم."
+
+msgid "For delicate or oversized items, share dimensions, weight if known and access details. Discuss handling needs before planning the route through your home."
+msgstr "برای وسایل حساس یا بزرگ، ابعاد، وزن تقریبی در صورت اطلاع و شرایط دسترسی را بگویید. پیش از انتخاب مسیر داخل خانه، درباره نحوه حمل صحبت کنید."
+
+msgid "For a move across provinces, share both locations, flexible dates and an inventory. Discuss packing, the route and how to coordinate arrival at your destination."
+msgstr "برای اسباب‌کشی بین استان‌ها، مبدأ، مقصد، تاریخ‌های ممکن و فهرست وسایل را بفرستید. درباره بسته‌بندی، مسیر و هماهنگی تحویل در مقصد صحبت کنید."
+
+msgid "Moving between a downtown condo and a house in Vancouver? Ask about elevator booking and compare the distance from each entrance to a possible loading spot."
+msgstr "بین آپارتمان مرکز شهر و خانه‌ای در ونکوور جابه‌جا می‌شوید؟ درباره رزرو آسانسور بپرسید و فاصله هر ورودی تا محل احتمالی بارگیری را بررسی کنید."
+
+msgid "For a Burnaby apartment move, check whether the loading area connects directly to the elevator. Note any turns or stairs between the lobby and your unit."
+msgstr "برای اسباب‌کشی آپارتمان در برنابی، بررسی کنید که محل بارگیری به آسانسور راه مستقیم دارد یا نه. پیچ‌ها و پله‌های بین لابی و واحدتان را مشخص کنید."
+
+msgid "Planning a move across Surrey? Include both neighbourhoods and the number of stops. For a townhouse, flag narrow stairs and furniture that may need disassembly."
+msgstr "برای جابه‌جایی در ساری، نام هر دو محله و تعداد توقف‌ها را بگویید. در خانه‌های ردیفی، پله‌های باریک و مبلمانی را که شاید نیاز به باز کردن داشته باشند مشخص کنید."
+
+msgid "For a Richmond move, identify the entrance closest to your unit. If access is through a parking garage, check the clearance and discuss an alternative loading point."
+msgstr "در ریچموند نزدیک‌ترین ورودی به واحدتان را پیدا کنید. اگر مسیر از پارکینگ می‌گذرد، ارتفاع مجاز را بررسی کنید و درباره محل جایگزین بارگیری صحبت کنید."
+
+msgid "Moving into a Coquitlam home with a sloped driveway? Describe the approach and any exterior steps. Measure large items before deciding where to unload."
+msgstr "در کوکیتلام به خانه‌ای با ورودی شیب‌دار می‌روید؟ مسیر ورودی و پله‌های بیرونی را توضیح دهید. پیش از انتخاب محل تخلیه، وسایل بزرگ را اندازه بگیرید."
+
+msgid "For a North Vancouver move across the inlet, share your preferred time window and any building access limits so the route and loading sequence can be planned together."
+msgstr "برای عبور از خلیج در مسیر نورث ونکوور، بازه زمانی دلخواه و محدودیت‌های دسترسی ساختمان را بگویید تا مسیر و ترتیب بارگیری را برنامه‌ریزی کنیم."
+
+msgid "For a West Vancouver move, note steep paths, gates and the distance from the road to the door. Identify bulky items that may need a different entrance."
+msgstr "برای اسباب‌کشی در وست ونکوور، مسیرهای شیب‌دار، دروازه‌ها و فاصله خیابان تا در خانه را در نظر بگیرید. وسایل بزرگی را که شاید به ورودی دیگری نیاز دارند مشخص کنید."
+
+msgid "Explore packing, storage and moving options for your home or business."
+msgstr "با گزینه‌های بسته‌بندی، انبارداری و اسباب‌کشی خانه یا محل کار آشنا شوید."
+
+#, python-format
+msgid "Moving in %(city)s"
+msgstr "اسباب‌کشی در %(city)s"
+
+msgid "Breadcrumbs"
+msgstr "مسیر صفحه"
+
+msgid "Related services"
+msgstr "خدمات مرتبط"
+
+msgid "Nearby service areas"
+msgstr "مناطق نزدیک تحت پوشش"
+
+msgid "Contact"
+msgstr "تماس با ما"
+
+msgid "Tell us where you’re moving and when."
+msgstr "بگویید چه زمانی و به کجا اسباب‌کشی می‌کنید."
+
+msgid "Pricing"
+msgstr "هزینه اسباب‌کشی"
+
+msgid "What affects the cost of your move?"
+msgstr "چه عواملی روی هزینه اسباب‌کشی تأثیر می‌گذارند؟"
+
+msgid "Reviews"
+msgstr "نظرات مشتریان"
+
+msgid "Verified reviews are not available yet."
+msgstr "هنوز نظر تأییدشده‌ای در دسترس نیست."
+
+msgid "Individual team members have between 2 and 20 years of moving experience."
+msgstr "اعضای تیم به‌صورت فردی بین ۲ تا ۲۰ سال تجربه اسباب‌کشی دارند."
+
+msgid "We start by listening to your plans. Together we discuss access, packing and timing, with special attention to fragile items and clear communication at each step."
+msgstr "ابتدا به برنامه‌هایتان گوش می‌دهیم. با هم درباره دسترسی، بسته‌بندی و زمان‌بندی صحبت می‌کنیم و در هر مرحله به مراقبت از وسایل شکستنی و ارتباط روشن توجه داریم."
+
+msgid "Use the quote form to start a conversation. You can share your addresses later."
+msgstr "برای شروع گفت‌وگو، فرم درخواست استیمیت را پر کنید. آدرس‌ها را بعداً هم می‌توانید بدهید."
+
+msgid "Distance, the size of your move and the crew needed all affect the estimate. Tell us about stairs, elevators, packing, specialty items and any extra services."
+msgstr "مسافت، حجم اسباب‌کشی و تعداد نیروهای موردنیاز روی استیمیت تأثیر دارند. درباره پله‌ها، آسانسور، بسته‌بندی، وسایل خاص و خدمات اضافی توضیح دهید."
+
+msgid "Once the review service is connected, this page will show customer feedback from the approved source."
+msgstr "پس از اتصال سرویس نظرات، بازخورد مشتریان از منبع تأییدشده در این صفحه نمایش داده می‌شود."
+
+msgid "Business hours"
+msgstr "ساعات کاری"
+
+msgid "Request a personal estimate"
+msgstr "درخواست استیمیت اختصاصی"
+
+msgid "We do not have published rates yet. Share your moving details for an estimate tailored to your plans."
+msgstr "هنوز نرخ‌ها منتشر نشده‌اند. برای دریافت استیمیت متناسب با برنامه‌تان، جزئیات اسباب‌کشی را بگویید."
+
+msgid "An estimate is not a final price or a confirmed booking."
+msgstr "استیمیت به معنی قیمت نهایی یا رزرو قطعی نیست."
+
+msgid "Planning your move"
+msgstr "برنامه‌ریزی اسباب‌کشی"
+
+msgid "Packing and moving day"
+msgstr "بسته‌بندی و روز اسباب‌کشی"
+
+msgid "Distance and special items"
+msgstr "مسافت و وسایل خاص"
+
+msgid "Several weeks before"
+msgstr "چند هفته قبل"
+
+msgid "One to two weeks before"
+msgstr "یک تا دو هفته قبل"
+
+msgid "The day before"
+msgstr "روز قبل"
+
+msgid "Moving day"
+msgstr "روز اسباب‌کشی"
+
+msgid "After arrival"
+msgstr "پس از رسیدن"
+
+msgid "Sort items to keep, donate or remove."
+msgstr "وسایل را برای نگهداری، اهدا یا دور ریختن جدا کنید."
+
+msgid "List large furniture and measure entrances."
+msgstr "مبلمان بزرگ را فهرست کنید و ورودی‌ها را اندازه بگیرید."
+
+msgid "Check building access and ask about elevator reservations."
+msgstr "دسترسی به ساختمان را بررسی کنید و درباره رزرو آسانسور بپرسید."
+
+msgid "Label boxes by room and mark fragile contents."
+msgstr "روی کارتن‌ها نام اتاق را بنویسید و وسایل شکستنی را مشخص کنید."
+
+msgid "Arrange utility changes and update your mailing address."
+msgstr "انتقال خدمات آب، برق و گاز را هماهنگ کنید و آدرس پستی را به‌روز کنید."
+
+msgid "Confirm the date, access details and moving plan."
+msgstr "تاریخ، شرایط دسترسی و برنامه اسباب‌کشی را تأیید کنید."
+
+msgid "Pack a separate bag with medication, chargers and essentials."
+msgstr "دارو، شارژر و وسایل ضروری را در کیف جداگانه بگذارید."
+
+msgid "Keep keys and important documents with you."
+msgstr "کلیدها و مدارک مهم را همراه خود داشته باشید."
+
+msgid "Clear walking paths and point out fragile items."
+msgstr "مسیرهای رفت‌وآمد را خلوت کنید و وسایل شکستنی را نشان دهید."
+
+msgid "Check closets, drawers and storage areas before leaving."
+msgstr "قبل از رفتن، کمدها، کشوها و انباری را بررسی کنید."
+
+msgid "Check your belongings against the inventory."
+msgstr "وسایل را با فهرستتان تطبیق دهید."
+
+msgid "Unpack essentials and check that utilities work."
+msgstr "وسایل ضروری را باز کنید و از وصل بودن آب، برق و گاز مطمئن شوید."
+
+msgid "What should I keep with me?"
+msgstr "چه وسایلی را همراه خودم نگه دارم؟"
+
+msgid "Carry keys, medication, important documents and a change of clothes separately from the boxes."
+msgstr "کلیدها، داروها، مدارک مهم و یک دست لباس را جدا از کارتن‌ها همراه داشته باشید."
+
+msgid "How can I prepare an office move?"
+msgstr "چطور برای جابه‌جایی دفتر آماده شوم؟"
+
+msgid "Label equipment by room, back up important files and agree on a sequence that works around business hours."
+msgstr "تجهیزات را بر اساس اتاق برچسب بزنید، از فایل‌های مهم نسخه پشتیبان بگیرید و ترتیب کار را با ساعات کاری هماهنگ کنید."
+
+msgid "Can I move to another province?"
+msgstr "می‌توانم به استان دیگری اسباب‌کشی کنم؟"
+
+msgid "We welcome inquiries across BC, Alberta and between provinces. Include both locations and your preferred dates."
+msgstr "درخواست‌های جابه‌جایی در بریتیش کلمبیا، آلبرتا و بین استان‌ها را بررسی می‌کنیم. مبدأ، مقصد و تاریخ‌های دلخواهتان را بگویید."
+
+msgid "What if an item is unusually large?"
+msgstr "اگر وسیله‌ای خیلی بزرگ باشد چه کار کنم؟"
+
+msgid "Measure it and tell us about narrow doors, stairs and turns so we can discuss handling before the move."
+msgstr "ابعاد آن را اندازه بگیرید و درباره درهای باریک، پله‌ها و پیچ‌ها بگویید تا قبل از اسباب‌کشی نحوه حمل را بررسی کنیم."
+
+msgid "Moving checklist"
+msgstr "چک‌لیست اسباب‌کشی"
+
+msgid "Check off each task as you prepare for moving day."
+msgstr "برای روز اسباب‌کشی آماده شوید و هر کار را پس از انجام تیک بزنید."
+
+msgid "Plan your move, prepare your belongings and understand what happens after a quote request."
+msgstr "برای اسباب‌کشی برنامه‌ریزی کنید، وسایلتان را آماده کنید و بدانید بعد از درخواست استیمیت چه می‌شود."
+
+msgid "Print checklist"
+msgstr "چاپ چک‌لیست"
+
+msgid "Blog"
+msgstr "وبلاگ"
+
+msgid "There are no published articles yet."
+msgstr "هنوز مطلبی منتشر نشده است."
+
+msgid "Privacy notice"
+msgstr "اطلاعیه حریم خصوصی"
+
+msgid "Draft for owner and legal review."
+msgstr "پیش‌نویس برای بررسی مالک و مشاور حقوقی."
+
+msgid "Terms of use"
+msgstr "شرایط استفاده"
+
+msgid "For practical preparation tips, start with the moving checklist."
+msgstr "برای نکات کاربردی، از چک‌لیست اسباب‌کشی شروع کنید."
+
+msgid "The quote form collects your name, phone, email and preferred moving date. Addresses and moving details are optional. We use these details to review your inquiry and contact you about the move."
+msgstr "فرم درخواست استیمیت نام، تلفن، ایمیل و تاریخ موردنظر اسباب‌کشی را دریافت می‌کند. آدرس‌ها و جزئیات اسباب‌کشی اختیاری‌اند. این اطلاعات را برای بررسی درخواست و تماس با شما درباره اسباب‌کشی به کار می‌بریم."
+
+msgid "A cookie remembers your language for 365 days. Your session links the confirmation page to your request. The reference alone cannot open a confirmation."
+msgstr "کوکی زبان انتخابی شما را ۳۶۵ روز به خاطر می‌سپارد. نشست مرورگر صفحه تأیید را به درخواستتان وصل می‌کند. کد پیگیری به‌تنهایی برای دیدن تأییدیه کافی نیست."
+
+msgid "The proposed retention period is 12 months for quotes and 90 days for future photos and chat history. Automated deletion is not active. Photo uploads and chat are not available."
+msgstr "مدت پیشنهادی نگهداری درخواست‌های استیمیت ۱۲ ماه و برای عکس‌ها و سابقه گفت‌وگو در آینده ۹۰ روز است. حذف خودکار فعال نیست. بارگذاری عکس و چت در دسترس نیستند."
+
+msgid "Use fictional information in this demo. The site provides planning information and a way to ask about moving services."
+msgstr "در این نسخه نمایشی از اطلاعات ساختگی استفاده کنید. سایت راهنمای برنامه‌ریزی و امکان پرس‌وجو درباره خدمات اسباب‌کشی را فراهم می‌کند."
+
+msgid "A quote request is an inquiry. It does not reserve a date or establish a final price. Availability, cost and arrangements require separate confirmation."
+msgstr "درخواست استیمیت صرفاً برای پرس‌وجوست. با آن تاریخ رزرو یا قیمت نهایی تعیین نمی‌شود. زمان، هزینه و جزئیات کار نیاز به تأیید جداگانه دارند."
+
+msgid "The website does not accept bookings or payments. Use the quote form for questions about your move."
+msgstr "در این سایت امکان رزرو یا پرداخت ندارید. برای پرسش درباره اسباب‌کشی از فرم درخواست استیمیت استفاده کنید."
+
+msgid "We could not process this request."
+msgstr "این درخواست قابل پردازش نیست."
+
+msgid "You do not have access to this page."
+msgstr "به این صفحه دسترسی ندارید."
+
+msgid "We could not find this page."
+msgstr "این صفحه پیدا نشد."
+
+msgid "Something went wrong. Please try again later."
+msgstr "مشکلی پیش آمد. لطفاً بعداً دوباره تلاش کنید."
+
+msgid "Plan the first hour at home"
+msgstr "برای ساعت اول در خانه جدید برنامه‌ریزی کنید"
+
+msgid "Ask the building manager about elevator times and loading access. Mark fragile boxes and decide where large furniture belongs. Arrange a quiet spot for children and pets while doors are open."
+msgstr "از مدیر ساختمان درباره زمان آسانسور و دسترسی بارگیری بپرسید. کارتن‌های شکستنی را علامت بزنید و جای مبلمان را مشخص کنید. تا وقتی درها بازند، برای بچه‌ها و حیوانات خانگی جای آرامی در نظر بگیرید."
+
+msgid "What should I unpack first?"
+msgstr "اول چه چیزهایی را باز کنم؟"
+
+msgid "Keep bedding, toiletries and a change of clothes together. Label that box for the bedroom so you can find it before unpacking the rest."
+msgstr "ملحفه، وسایل بهداشتی و یک دست لباس را کنار هم بگذارید. روی کارتن بنویسید اتاق خواب تا پیش از باز کردن بقیه آن را پیدا کنید."
+
+msgid "Keep teams working"
+msgstr "کار تیم‌ها را هماهنگ کنید"
+
+msgid "Ask each department to list desks, equipment and files by destination. Confirm both buildings’ access hours. Schedule the teams that need to reopen first and allow time for testing."
+msgstr "از هر بخش بخواهید میزها، تجهیزات و پرونده‌ها را بر اساس مقصد فهرست کند. ساعت دسترسی هر دو ساختمان را بررسی کنید. تیم‌هایی را که زودتر شروع می‌کنند در اولویت بگذارید و برای آزمایش تجهیزات وقت بگذارید."
+
+msgid "Who prepares computers?"
+msgstr "چه کسی کامپیوترها را آماده می‌کند؟"
+
+msgid "Ask your IT team to back up files, label cables and decide who disconnects and reconnects each device. Keep a contact list for the first day back."
+msgstr "از تیم فناوری اطلاعات بخواهید نسخه پشتیبان بگیرد، کابل‌ها را برچسب بزند و مسئول قطع و وصل هر دستگاه را مشخص کند. فهرست تماس‌ها را برای روز اول کار نگه دارید."
+
+msgid "Choose what to pack"
+msgstr "بسته‌بندی را مشخص کنید"
+
+msgid "Discuss help with every room or just the kitchen and fragile items. Use sturdy boxes, wrap pieces separately and fill gaps. Label each box with its room and a short contents list."
+msgstr "درباره بسته‌بندی همه اتاق‌ها یا فقط آشپزخانه و شکستنی‌ها صحبت کنید. از کارتن محکم استفاده کنید، وسایل را جداگانه بپیچید و جاهای خالی را پر کنید. نام اتاق و خلاصه محتویات را بنویسید."
+
+msgid "Are supplies included?"
+msgstr "وسایل بسته‌بندی هم شامل می‌شود؟"
+
+msgid "Ask which materials are included in your estimate. Mention unusual shapes before packing and keep medications and documents in your own bag."
+msgstr "بپرسید چه لوازمی در استیمیت آمده است. پیش از بسته‌بندی وسایل با شکل خاص را معرفی کنید و داروها و مدارک را در کیف خودتان نگه دارید."
+
+msgid "Bridge the gap between homes"
+msgstr "فاصله بین دو اسباب‌کشی"
+
+msgid "Number boxes and record what goes into storage. Separate anything you may need during the gap. Share a likely duration and ask how a change of dates would affect your estimate."
+msgstr "کارتن‌ها را شماره‌گذاری و وسایل انباری را ثبت کنید. چیزهایی را که در این فاصله نیاز دارید جدا بگذارید. مدت احتمالی را بگویید و درباره تأثیر تغییر تاریخ بر استیمیت بپرسید."
+
+msgid "Can I collect one box early?"
+msgstr "می‌توانم یک کارتن را زودتر بگیرم؟"
+
+msgid "Before arranging storage, ask how access works, what notice is needed and whether separate collection or delivery changes the cost."
+msgstr "قبل از هماهنگی انبار، درباره نحوه دسترسی، زمان اطلاع قبلی و هزینه دریافت یا تحویل جداگانه بپرسید."
+
+msgid "Sort before moving day"
+msgstr "قبل از اسباب‌کشی وسایل را جدا کنید"
+
+msgid "Group reusable furniture separately from household items for removal. Check donation and recycling options first. Count the pieces and identify stairs or tight corners on the way out."
+msgstr "مبلمان قابل استفاده را از وسایلی که باید جمع شوند جدا کنید. ابتدا امکان اهدا یا بازیافت را بررسی کنید. تعداد وسایل و پله‌ها یا پیچ‌های تنگ را مشخص کنید."
+
+msgid "What needs separate arrangements?"
+msgstr "برای چه وسایلی باید جداگانه هماهنگ کنم؟"
+
+msgid "Keep paint, batteries and unknown liquids apart. Check local disposal guidance and confirm what can be collected before including any item in the plan."
+msgstr "رنگ، باتری و مایعات ناشناس را جدا نگه دارید. راهنمای محلی دفع را بررسی کنید و پیش از برنامه‌ریزی تأیید بگیرید که چه وسایلی قابل جمع‌آوری هستند."
+
+msgid "Measure the whole route"
+msgstr "تمام مسیر را اندازه بگیرید"
+
+msgid "Measure the item with handles and legs in place. Compare its width, height and depth with doorways, stair landings and elevator doors at both ends. Flag fragile surfaces and removable parts."
+msgstr "وسیله را با دسته و پایه اندازه بگیرید. عرض، ارتفاع و عمق را با درها، پاگرد و در آسانسور در هر دو محل مقایسه کنید. سطوح حساس و قطعات جداشدنی را مشخص کنید."
+
+msgid "Can you move a heavy item?"
+msgstr "وسیله سنگین را می‌توانید حمل کنید؟"
+
+msgid "Share the approximate weight and any tight turns. Ask for an assessment of handling and access before confirming the estimate or moving date."
+msgstr "وزن تقریبی و پیچ‌های تنگ را بگویید. پیش از تأیید استیمیت یا تاریخ، بررسی نحوه حمل و دسترسی را درخواست کنید."
+
+msgid "Coordinate both ends"
+msgstr "دو طرف مسیر را هماهنگ کنید"
+
+msgid "For a move between BC and Alberta, list each stop and the access hours at both addresses. Number your boxes and keep a copy of the inventory. Agree on a contact for any timing changes."
+msgstr "برای اسباب‌کشی بین بریتیش کلمبیا و آلبرتا، توقف‌ها و ساعات دسترسی هر دو آدرس را بنویسید. کارتن‌ها را شماره‌گذاری کنید و یک نسخه از فهرست را نگه دارید. مسئول هماهنگی تغییر زمان را مشخص کنید."
+
+msgid "What travels with me?"
+msgstr "چه چیزهایی را همراه خودم ببرم؟"
+
+msgid "Keep documents, keys, medication and enough clothing for your own journey. Discuss arrival windows and a backup plan if your new home is not ready."
+msgstr "مدارک، کلیدها، دارو و لباس کافی برای مسیر را همراه داشته باشید. درباره زمان رسیدن و برنامه جایگزین در صورت آماده نبودن خانه صحبت کنید."
+
+msgid "If the elevator is shared, ask how long you can use it. Pack by room and mark the first load so you can make the most of the reserved time."
+msgstr "اگر آسانسور مشترک است، مدت استفاده را بپرسید. کارتن‌ها را بر اساس اتاق بچینید و بار اول را مشخص کنید تا از وقت رزرو بهتر استفاده کنید."
+
+msgid "Walk the route with an empty cart. If a door locks behind you, ask the building manager who can provide access on moving day."
+msgstr "مسیر را با چرخ‌دستی خالی امتحان کنید. اگر دری خودکار قفل می‌شود، از مدیر ساختمان بپرسید روز اسباب‌کشی چه کسی آن را باز می‌کند."
+
+msgid "If you are collecting furniture from a second address, list those pieces separately. Confirm who will be there and which stop comes first."
+msgstr "اگر از آدرس دوم هم مبلمان می‌گیرید، آن‌ها را جدا فهرست کنید. مشخص کنید چه کسی آنجا خواهد بود و اول به کدام آدرس می‌روید."
+
+msgid "Check whether the loading door needs a key or a code. Arrange access with the building manager and keep private codes out of the quote form."
+msgstr "بررسی کنید در بارگیری کلید یا کد می‌خواهد یا نه. با مدیر ساختمان هماهنگ کنید و کدهای خصوصی را در فرم استیمیت ننویسید."
+
+msgid "For wet weather, choose a dry staging spot near the entrance. Ask how to protect floors and keep the path clear of loose coverings."
+msgstr "برای هوای بارانی جای خشکی نزدیک ورودی انتخاب کنید. درباره محافظت از کف و جمع کردن پوشش‌های شل از مسیر بپرسید."
+
+msgid "Compare the pickup window with the time you can collect your new keys. If there is a gap, discuss temporary storage before setting the schedule."
+msgstr "زمان بارگیری را با زمان دریافت کلیدهای جدید مقایسه کنید. اگر فاصله‌ای هست، پیش از تعیین برنامه درباره نگهداری موقت وسایل صحبت کنید."
+
+msgid "Compare the front and side entrances. Note the narrowest turn on each path and ask whether furniture legs should come off before loading."
+msgstr "ورودی جلو و کنار خانه را مقایسه کنید. تنگ‌ترین پیچ هر مسیر را مشخص کنید و بپرسید آیا باید قبل از بارگیری پایه‌های مبلمان را باز کرد."
+
+msgid "A move can combine several services. Start with the items you need to move, then ask about packing, temporary storage or removal before setting a date."
+msgstr "می‌توانید چند خدمت را با هم درخواست کنید. ابتدا وسایل را مشخص کنید و پیش از تعیین تاریخ درباره بسته‌بندی، انبار یا جمع‌آوری وسایل اضافی بپرسید."
+
+msgid "Start with the city where you need help. For a move between provinces, include both locations and any stops along the way."
+msgstr "از شهری که در آن کمک می‌خواهید شروع کنید. برای اسباب‌کشی بین استان‌ها، هر دو محل و توقف‌های مسیر را مشخص کنید."
+
+msgid "Tell us which items need special care and what has to happen first. We can then discuss the order of work with you before you decide."
+msgstr "بگویید کدام وسایل به مراقبت ویژه نیاز دارند و اول چه کاری باید انجام شود. قبل از تصمیم شما درباره ترتیب کار صحبت می‌کنیم."
+
+msgid "A short move with several flights of stairs can need more handling than a longer trip with direct access. Include the number of rooms, large pieces, stops and any unpacking help you need."
+msgstr "مسیر کوتاه با چند طبقه پله ممکن است از مسیر طولانی با دسترسی مستقیم کار بیشتری بخواهد. تعداد اتاق‌ها، وسایل بزرگ، توقف‌ها و نیاز به باز کردن کارتن‌ها را بگویید."
+
+msgid "When comparing estimates, check that each covers the same inventory, crew, access and packing work. Ask how changes to the plan would affect the total."
+msgstr "برای مقایسه استیمیت‌ها بررسی کنید که فهرست وسایل، تعداد نیروها، دسترسی و بسته‌بندی یکسان باشد. بپرسید تغییر برنامه چه تأثیری بر مبلغ کل دارد."
+
+msgid "What if my moving date changes?"
+msgstr "اگر تاریخ اسباب‌کشی تغییر کند چه کار کنم؟"
+
+msgid "Send the new date and any revised building access windows. Ask for availability and the estimate to be confirmed again."
+msgstr "تاریخ جدید و ساعات تازه دسترسی ساختمان را بفرستید. بخواهید امکان اسباب‌کشی و استیمیت دوباره تأیید شود."
+
+msgid "Why choose MoveMate?"
+msgstr "چرا MoveMate؟"
+
+msgid "Plan around your day"
+msgstr "برنامه‌ریزی متناسب با روز شما"
+
+msgid "From home and office moves to packing, storage and removal, start with the help you need. Tell us about special items or a long-distance move."
+msgstr "از اسباب‌کشی خانه و دفتر تا بسته‌بندی، انبارداری و جمع‌آوری وسایل اضافی، بگویید چه کمکی می‌خواهید. اگر وسیله خاصی دارید یا راهتان دور است، به ما بگویید."
+
+msgid "How your move takes shape"
+msgstr "مراحل برنامه‌ریزی اسباب‌کشی"
+
+msgid "Share your plans"
+msgstr "برنامه‌تان را بگویید"
+
+msgid "Start with a date and contact details. You can add addresses later."
+msgstr "با تاریخ و اطلاعات تماس شروع کنید. آدرس‌ها را بعداً هم می‌توانید بدهید."
+
+msgid "Review the details"
+msgstr "جزئیات را بررسی کنید"
+
+msgid "Discuss the inventory, access and packing needs before agreeing on the work."
+msgstr "قبل از توافق درباره کار، فهرست وسایل، دسترسی و نیاز به بسته‌بندی را بررسی کنید."
+
+msgid "Confirm the plan"
+msgstr "برنامه را تأیید کنید"
+
+msgid "Check the date, cost and arrangements separately. A request alone does not reserve a date."
+msgstr "تاریخ، هزینه و جزئیات را جداگانه تأیید کنید. درخواست به‌تنهایی تاریخ را رزرو نمی‌کند."
+
+msgid "Moving tips"
+msgstr "نکات اسباب‌کشی"
+
+msgid "What our customers say"
+msgstr "نظر مشتریان ما"
+
+msgid "Selected five-star reviews"
+msgstr "گزیده نظرات پنج‌ستاره"
+
+msgid "View all reviews"
+msgstr "مشاهده همه نظرات"
+
+msgid "Moving Days with MoveMate"
+msgstr "روزهای اسباب‌کشی با MoveMate"
+
+msgid "See the people, preparation and care behind a moving day."
+msgstr "با تیم، تدارکات و دقت پشت هر اسباب‌کشی آشنا شوید."
+
+msgid "Transcript"
+msgstr "متن ویدیو"
+
+msgid "Captions"
+msgstr "زیرنویس"
+
+#, python-format
+msgid "%(rating)s out of 5 stars"
+msgstr "%(rating)s از ۵ ستاره"
+
+msgid "Overall rating"
+msgstr "امتیاز کلی"
+
+msgid "Review count"
+msgstr "تعداد نظرات"
+
+msgid "Read the original review"
+msgstr "مشاهده نظر اصلی"
+
+msgid "Residential movers in Vancouver"
+msgstr "اسباب‌کشی منزل در ونکوور"
+
+msgid "The first question we ask about your move is what needs to be ready when you arrive. For one household that might be a bed in a new apartment before the first night. For another it is a kitchen that can be used while the rest of the house is still in boxes. Tell MoveMate what matters first, and we can discuss a loading order that makes the first evening easier."
+msgstr "اول بگویید وقتی به خانه جدید می‌رسید چه چیزی باید آماده باشد. شاید تخت برای شب اول در آپارتمان یا آشپزخانه‌ای که پیش از باز کردن همه کارتن‌ها بتوانید از آن استفاده کنید. اولویتتان را با MoveMate در میان بگذارید تا درباره ترتیب بارگیری صحبت کنیم."
+
+msgid "An apartment move often starts with a conversation about the building. Ask the manager which entrance to use, when a lift is available and how far the vehicle can get from the door. If you have a storage locker, include its contents in your list. A small suite with a full locker and a long corridor can take more handling than its floor plan suggests."
+msgstr "برای اسباب‌کشی آپارتمان از مدیر ساختمان درباره ورودی، زمان آسانسور و فاصله خودرو تا در بپرسید. وسایل انباری را هم فهرست کنید. یک سوئیت کوچک با انباری پر و راهروی طولانی ممکن است کار زیادی بخواهد."
+
+msgid "In a condo, the two buildings may offer different time windows. Share both before setting the date. If the old unit must be empty before you can enter the new one, ask about temporary storage. For a house move, include the garage, basement, garden furniture and anything on an upper floor. Note the side entrance if it offers a straighter path for a sectional."
+msgstr "در کاندو ممکن است ساعت دسترسی دو ساختمان متفاوت باشد. پیش از تعیین تاریخ هر دو را بگویید. اگر بین تخلیه و تحویل فاصله هست درباره انبار موقت بپرسید. در خانه، گاراژ، زیرزمین، وسایل حیاط و طبقات بالا را هم در نظر بگیرید. ورودی کناری شاید برای کاناپه مناسب‌تر باشد."
+
+msgid "For a larger household, work room by room. Decide which pieces stay, which go to another address and which need special attention. If the dining table has removable legs, ask who will take them off and put them back. Keep the hardware together and mark the bag with the name of the piece. Discuss packing supplies and any help you want with glassware before the estimate is prepared."
+msgstr "برای خانه بزرگ اتاق‌به‌اتاق مشخص کنید چه وسایلی می‌مانند، به آدرس دیگری می‌روند یا مراقبت ویژه می‌خواهند. درباره باز و بسته کردن پایه میز ناهارخوری بپرسید. پیچ‌ها را در کیسه‌ای با نام میز نگه دارید. پیش از استیمیت درباره لوازم بسته‌بندی و ظروف شیشه‌ای صحبت کنید."
+
+msgid "On moving day, walk through the rooms with the team before loading. Point out fragile items and anything that should stay behind. Confirm the destination and who will meet the vehicle after transport. At unloading, use the same room names on your floor plan and on each box. That gives everyone a clear place to put the furniture and leaves the hall free for the next load."
+msgstr "روز اسباب‌کشی پیش از بارگیری همراه تیم اتاق‌ها را بررسی کنید. شکستنی‌ها و وسایلی را که باید بمانند نشان دهید. مقصد و شخص تحویل‌گیرنده را تأیید کنید. هنگام تخلیه نام اتاق‌ها روی کارتن و نقشه یکی باشد تا مسیر برای بار بعدی باز بماند."
+
+msgid "Office and commercial movers in Vancouver"
+msgstr "اسباب‌کشی اداری و تجاری در ونکوور"
+
+msgid "A change of address affects more than desks. It changes where staff pick up calls, where deliveries go and how a customer finds the right door. Start your conversation with MoveMate by naming the work that needs to resume first. A small practice, a busy office and a shop with stock in the back room each need a different order of work."
+msgstr "تغییر آدرس روی تماس‌ها، تحویل کالا و مراجعه مشتری هم اثر دارد. به MoveMate بگویید کدام کار باید زودتر شروع شود. دفتر کوچک، شرکت شلوغ و فروشگاه با انبار هر کدام برنامه متفاوتی می‌خواهند."
+
+msgid "Choose a coordinator for each department. Have them mark the new location of each desk, cabinet and shared printer on a floor plan. Give each room a short code and use it on the furniture and cartons. If two teams share equipment, assign one person to check it at both ends so the inventory does not count it twice."
+msgstr "برای هر بخش هماهنگ‌کننده‌ای انتخاب کنید. جای میز، کمد و چاپگر را روی نقشه مشخص کنید و کد اتاق را روی مبلمان و کارتن‌ها بزنید. برای تجهیزات مشترک یک مسئول تعیین کنید تا دوبار شمرده نشوند."
+
+msgid "Before anyone packs a workstation, ask your IT lead to decide how files will be backed up and tested. Keep cables with the right device and identify the person responsible for disconnecting it. Agree on a separate process for confidential records. The moving list can identify a cabinet without showing the contents of a client file."
+msgstr "پیش از بسته‌بندی، با مسئول فناوری درباره پشتیبان‌گیری و آزمایش فایل‌ها هماهنگ کنید. کابل‌ها را کنار دستگاه بگذارید و مسئول قطع آن را مشخص کنید. پرونده‌های محرمانه را جدا مدیریت کنید و محتوای آن‌ها را در فهرست ننویسید."
+
+msgid "Compare the loading access at both buildings with your working hours. Ask about shared elevators, visitor entry and the space available for staging. If the reception team must stay available, discuss moving its equipment last and setting it up first. Plan time for a test call and a working internet connection before relying on the new office."
+msgstr "دسترسی بارگیری دو ساختمان را با ساعت کار مقایسه کنید. درباره آسانسور مشترک، ورود و فضای موقت بپرسید. اگر پذیرش باید فعال بماند، درباره انتقال آخر و راه‌اندازی اول تجهیزات آن صحبت کنید. برای آزمایش تماس و اینترنت وقت بگذارید."
+
+msgid "For your estimate, include the number of workstations, the furniture that may need taking apart and any extra stops. Separate packing time from the time needed for loading, travel and unloading. Ask how a change to the access window would affect staffing. A staged relocation can reduce disruption, but the timing still depends on the work and the people available."
+msgstr "برای استیمیت تعداد ایستگاه‌ها، مبلمان نیازمند باز کردن و توقف‌ها را بگویید. زمان بسته‌بندی را از بارگیری، مسیر و تخلیه جدا کنید. درباره اثر تغییر ساعت دسترسی بر نیروها بپرسید. جابه‌جایی مرحله‌ای می‌تواند اختلال را کاهش دهد."
+
+msgid "Packing help for Vancouver moves"
+msgstr "کمک در بسته‌بندی اسباب‌کشی در ونکوور"
+
+msgid "You may have time to pack the bedrooms but want help with the kitchen. Tell MoveMate which rooms are ready and which still need work. A partial packing request can be as specific as the dishes, glassware and small appliances on one counter. For a whole home, start with the rooms you use least so daily routines can continue."
+msgstr "شاید برای اتاق‌ها وقت داشته باشید ولی در آشپزخانه کمک بخواهید. به MoveMate بگویید چه بخش‌هایی آماده‌اند. می‌توانید فقط برای ظروف و وسایل کوچک کمک بخواهید. برای کل خانه از اتاق‌های کم‌استفاده شروع کنید."
+
+msgid "Set aside a clear work surface. Check the seams of reused boxes and choose a size you can manage. Put heavy books in smaller cartons and reserve larger ones for light bedding. Wrap each fragile piece on its own and cushion the spaces between pieces so objects do not knock against each other."
+msgstr "سطحی خالی برای کار کنار بگذارید. درز کارتن‌ها را بررسی کنید. کتاب‌ها را در کارتن کوچک و رختخواب را در کارتن بزرگ بگذارید. شکستنی‌ها را جدا بپیچید و فاصله‌ها را پر کنید."
+
+msgid "Agree on destination labels before packing. If two people call different rooms the office, use a short description such as the room beside the stairs. Mark the top and one side so the label remains readable when boxes are stacked. Keep a separate inventory for anything that should stay private."
+msgstr "پیش از بسته‌بندی نام اتاق‌های مقصد را تعیین کنید. مثلاً بنویسید اتاق کنار پله. روی بالا و یک طرف کارتن برچسب بزنید تا در چیدمان خوانا باشد. اطلاعات خصوصی را جدا نگه دارید."
+
+msgid "On moving day, keep the first-night box and your personal bag separate. Tell the team which cartons are ready to load and which still need attention. If a lamp has a delicate shade or a frame has loose glass, discuss how to prepare it before closing the box."
+msgstr "روز اسباب‌کشی کارتن شب اول و کیف شخصی را جدا بگذارید. به تیم بگویید کدام کارتن‌ها آماده‌اند. قبل از بستن کارتن درباره چراغ حساس یا قاب شیشه‌ای صحبت کنید."
+
+msgid "The estimate depends on how much is left to pack, how delicate it is and whether materials are needed. List what you already have and ask who will supply the rest. If you also want help unpacking, agree on the rooms and tasks separately."
+msgstr "استیمیت به حجم کار، حساسیت وسایل و لوازم موردنیاز بستگی دارد. وسایل موجود را فهرست کنید و درباره تهیه بقیه بپرسید. برای باز کردن کارتن‌ها جداگانه هماهنگ کنید."
+
+msgid "Moving and temporary storage in Vancouver"
+msgstr "اسباب‌کشی و نگهداری موقت در ونکوور"
+
+msgid "When keys change hands on different days, a direct move may leave you with nowhere to put the furniture. Tell MoveMate when the old place must be empty and when you can enter the new one. With those dates in view, you can discuss temporary storage and what happens if either handover moves."
+msgstr "اگر تاریخ تحویل کلیدها متفاوت است، زمان تخلیه و ورود به خانه جدید را به MoveMate بگویید. درباره نگهداری موقت و تغییر احتمالی تاریخ‌ها صحبت کنید."
+
+msgid "Start with two lists. The first is for items you will need between addresses, including a change of clothes, chargers, keys and paperwork. The second is for items that can wait. If you need a desk for remote work, mark that separately instead of packing it with furniture you will not use until arrival."
+msgstr "دو فهرست تهیه کنید. لباس، شارژر، کلید و مدارک لازم در فاصله دو خانه را جدا کنید. وسایلی را که می‌توانند منتظر بمانند فهرست کنید. میز کار موردنیاز را هم جدا مشخص کنید."
+
+msgid "For a business move, separate equipment needed to reopen from archived material. Use numbered labels and keep a private list of contents. Ask about access restrictions, storage conditions and any limits on the items that can be held. Confirm the arrangement before sending anything sensitive."
+msgstr "در جابه‌جایی شرکت، تجهیزات لازم برای شروع کار را از بایگانی جدا کنید. کارتن‌ها را شماره بزنید، فهرست را خصوصی نگه دارید و درباره دسترسی، شرایط و محدودیت‌های نگهداری بپرسید."
+
+msgid "Discuss the loading and return plan as two separate trips. A box going into storage might leave from a house and return to an apartment with a reserved elevator. Share the access details for each trip and ask how far ahead you need to arrange the second delivery."
+msgstr "بارگیری و تحویل دوباره را دو مسیر جدا ببینید. شاید وسایل از خانه به آپارتمان با آسانسور رزروی برسند. دسترسی هر مسیر و زمان هماهنگی تحویل دوم را بپرسید."
+
+msgid "Ask for the estimate to distinguish transport, handling and time in storage. Check how a shorter or longer stay affects the total. If the date is uncertain, agree on who will confirm the next step and how you can reach them."
+msgstr "بخواهید هزینه حمل، جابه‌جایی و مدت نگهداری در استیمیت جدا باشد. تأثیر تغییر مدت را بپرسید و مسئول هماهنگی بعدی را مشخص کنید."
+
+msgid "Furniture and junk removal in Vancouver"
+msgstr "جمع‌آوری مبلمان و وسایل اضافی در ونکوور"
+
+msgid "Before you pay to move something, decide whether it belongs in the new space. Measure the room and compare it with the furniture you already own. If a second sofa would block a doorway, ask MoveMate about removing it before the rest of the household is packed."
+msgstr "قبل از اسباب‌کشی اندازه اتاق و مبلمان را مقایسه کنید. اگر کاناپه دوم جلوی در را می‌گیرد، درباره جمع‌آوری آن پیش از بسته‌بندی از MoveMate بپرسید."
+
+msgid "Start with the pieces that have another use. A desk might suit a relative or a donation organization. Check what the recipient can take and when they can collect it. Keep those arrangements separate from the items you want to discuss for removal."
+msgstr "ابتدا وسایل قابل استفاده را جدا کنید. شاید میزی برای یکی از بستگان یا اهدا مناسب باشد. با گیرنده درباره زمان و شرایط تحویل هماهنگ کنید و این وسایل را از دورریختنی‌ها جدا نگه دارید."
+
+msgid "For a household or office clear-out, list each large item and the number of smaller boxes. Mention anything that needs special disposal and ask about appropriate local options. Remove private papers from drawers and follow your own secure process for devices and business records."
+msgstr "برای خانه یا دفتر، وسایل بزرگ و تعداد کارتن‌ها را مشخص کنید. درباره دفع خاص و گزینه‌های محلی بپرسید. مدارک خصوصی را از کشوها بردارید و دستگاه‌ها و پرونده‌ها را امن مدیریت کنید."
+
+msgid "Check the path from each item to the loading point. A cabinet in the basement may need a different approach from one beside the door. Ask about disassembly before taking it apart. On collection day, mark pieces to keep and walk through the list together before anything leaves."
+msgstr "مسیر هر وسیله تا محل بارگیری را بررسی کنید. حمل کمد زیرزمین با کمد کنار در فرق دارد. درباره باز کردن آن بپرسید و روز جمع‌آوری وسایل ماندنی را مشخص کنید."
+
+msgid "For an estimate, state the quantity, size, access and number of stops. Ask whether collection can be coordinated with your move and which items need separate arrangements. Confirm the scope before relying on a single total for both jobs."
+msgstr "برای استیمیت تعداد، اندازه، دسترسی و توقف‌ها را بگویید. درباره هماهنگی جمع‌آوری با اسباب‌کشی و وسایل نیازمند برنامه جدا بپرسید. محدوده هر دو کار را تأیید کنید."
+
+msgid "Specialty moving in Vancouver"
+msgstr "حمل وسایل خاص در ونکوور"
+
+msgid "A long table may fit through a door and still be difficult to turn onto a landing. A light piece with a delicate finish can need more preparation than a heavier one. Describe your item to MoveMate before choosing a date so we can discuss the handling and access it needs."
+msgstr "میز بلند شاید از در رد شود اما در پاگرد نچرخد. وسیله سبک با سطح حساس هم مراقبت می‌خواهد. قبل از انتخاب تاریخ، مشخصات را به MoveMate بگویید تا مسیر و نحوه حمل را بررسی کنیم."
+
+msgid "Measure the piece as it stands, including handles and legs. Write down any parts that can be removed and whether you have the original instructions. Note the approximate weight if known. If a part is loose or the piece needs to remain upright, mention that before anyone plans to lift it."
+msgstr "ابعاد وسیله را با دسته و پایه بنویسید. قطعات جداشدنی، دستور سازنده و وزن تقریبی را مشخص کنید. لق بودن قطعه یا نیاز به حمل عمودی را پیشاپیش بگویید."
+
+msgid "Walk the route at both properties. Measure the opening with the door fully open and check the hallway beyond it. Look for tight turns, railings and changes in floor height. Compare the front entrance with a side door and ask the building manager whether an alternative path is available."
+msgstr "هر دو مسیر را بررسی کنید. عرض در باز، راهرو، پیچ‌ها، نرده‌ها و اختلاف سطح را اندازه بگیرید. ورودی جلو و کنار را مقایسه کنید و از مدیر درباره مسیر جایگزین بپرسید."
+
+msgid "If a piece is especially heavy or fragile, ask for a separate assessment. Confirm what preparation, staff and equipment would be required and whether the work can be accepted. Avoid dismantling a piece without checking the instructions and agreeing who will put it back together."
+msgstr "برای وسیله خیلی سنگین یا حساس، ارزیابی جداگانه بخواهید. نیرو، تجهیزات و امکان انجام کار را تأیید کنید. پیش از باز کردن، دستور سازنده و مسئول مونتاژ را بررسی کنید."
+
+msgid "For the estimate, separate the item from the general inventory. Include the distance to the vehicle at both ends, stairs, any extra packing and the final placement. A clear plan for unloading can be as important as the initial lift."
+msgstr "برای استیمیت وسیله را جدا فهرست کنید. فاصله تا خودرو در دو محل، پله، بسته‌بندی اضافی و جای نهایی را بگویید. برنامه تخلیه به اندازه بلند کردن اولیه مهم است."
+
+msgid "Long-distance movers from Vancouver"
+msgstr "اسباب‌کشی راه دور از ونکوور"
+
+msgid "Moving to another city means coordinating two addresses and your own journey. Tell MoveMate when you need to leave, when you can get into the new property and who will be there to receive the load. For a move between British Columbia and Alberta, start with the dates that cannot change and the ones that can."
+msgstr "برای اسباب‌کشی بین شهرها، زمان خروج، ورود و شخص تحویل‌گیرنده را به MoveMate بگویید. بین بریتیش کلمبیا و آلبرتا، تاریخ‌های قطعی و قابل تغییر را جدا کنید."
+
+msgid "Build the inventory by room. Include the garage, storage locker and outdoor furniture, then mark the pieces that need special handling. Give each carton a number and keep a copy of the list with you. If something will be collected from a second address, put it in a separate group."
+msgstr "فهرست را اتاق‌به‌اتاق تهیه کنید و گاراژ، انباری و وسایل حیاط را اضافه کنید. وسایل خاص و کارتن‌ها را شماره بزنید. فهرست را همراه داشته باشید و بار آدرس دوم را جدا کنید."
+
+msgid "Discuss the packing plan before loading. A box that will be handled more than once should have a clear destination label and enough protection for its contents. Keep your own travel bag separate. Agree on the order of collection, who checks the inventory and how changes will be communicated."
+msgstr "پیش از بارگیری درباره بسته‌بندی صحبت کنید. کارتن‌های چندبار جابه‌جا شده را برچسب بزنید و محافظت کنید. کیف سفر را جدا بگذارید و ترتیب دریافت، بررسی فهرست و اعلام تغییرات را مشخص کنید."
+
+msgid "The unloading plan starts at the destination door. Ask about parking, elevator reservations and access hours, then compare them with your travel arrangements. If someone else is receiving the load, share a room plan and an agreed contact method. Discuss temporary storage if the new home will not be ready."
+msgstr "برنامه تخلیه از در مقصد شروع می‌شود. پارکینگ، آسانسور و ساعات دسترسی را با سفرتان هماهنگ کنید. برای تحویل‌گیرنده نقشه اتاق‌ها و راه تماس بفرستید. در صورت تأخیر درباره انبار موقت بپرسید."
+
+msgid "For a useful estimate, include the route, inventory, packing needs, access at both ends and any extra stops. Ask which timing assumptions are included and what changes if a key handover slips. Confirm transport and delivery arrangements separately before making plans around them."
+msgstr "برای استیمیت مسیر، فهرست، بسته‌بندی، دسترسی و توقف‌ها را بگویید. درباره فرض‌های زمانی و تغییر تحویل کلید بپرسید. حمل و تحویل را جداگانه تأیید کنید."
+
+msgid "Vancouver movers for homes and offices"
+msgstr "اسباب‌کشی خانه و دفتر در ونکوور"
+
+msgid "A downtown apartment and a house with a driveway can be only a short trip apart, yet the loading plans may look entirely different. At MoveMate we start with the two entrances. Tell us where the boxes will leave the building, where the furniture needs to end up and which part of the day is fixed."
+msgstr "فاصله آپارتمان مرکز شهر تا خانه شاید کوتاه باشد، اما شیوه بارگیری متفاوت است. در MoveMate از دو ورودی شروع می‌کنیم. مسیر خروج، محل نهایی مبلمان و ساعت قطعی را بگویید."
+
+msgid "For a condo move, ask whether the elevator and the loading area can be used at the same time. A reservation for one may leave you waiting for the other. If there are two entrances, walk both paths and choose the one that leaves enough room to turn a sofa. Check the same details at the other address."
+msgstr "برای کاندو بپرسید آسانسور و محل بارگیری هم‌زمان در دسترس‌اند یا نه. هر دو ورودی را بررسی کنید و مسیر مناسب چرخاندن کاناپه را در هر دو آدرس انتخاب کنید."
+
+msgid "For a house, start with the largest item on each floor. Decide whether it needs to travel through the main hall or a side entrance. Ask about furniture preparation and reassembly before you move the smaller pieces into the hallway. That keeps the path open while you finish packing."
+msgstr "در خانه ابتدا بزرگ‌ترین وسیله هر طبقه را بررسی کنید. مسیر اصلی یا ورودی کناری را انتخاب کنید و پیش از پر کردن راهرو درباره باز و بسته کردن مبلمان بپرسید."
+
+msgid "An office relocation can involve a different set of priorities. If clients need to reach a reception desk on the first morning, mark those cartons clearly. Have the person responsible for building access meet the team at loading and arrange a separate contact for the destination."
+msgstr "برای دفتر، کارتن‌های پذیرش را اولویت‌بندی کنید. مسئول دسترسی هنگام بارگیری حاضر باشد و برای مقصد هم یک نفر تعیین کنید."
+
+msgid "A Vancouver estimate starts with the scope of the work. Include the number of rooms, loading distance, access windows, bulky furniture and packing help. If a date is still tentative, tell us which details are confirmed and what you are waiting to hear from the building manager."
+msgstr "برای استیمیت ونکوور تعداد اتاق‌ها، فاصله بارگیری، ساعات دسترسی، مبلمان و بسته‌بندی را بگویید. اگر تاریخ قطعی نیست، اطلاعات تأییدشده و موارد در انتظار مدیر را مشخص کنید."
+
+msgid "Burnaby moving services for homes and businesses"
+msgstr "خدمات اسباب‌کشی خانه و محل کار در برنابی"
+
+msgid "The distance between a Burnaby apartment and the loading area can matter as much as the trip across town. A cart may have to pass several doors before it reaches your unit. Walk the route before requesting an estimate and note where you need help with doors, turns or changes in level."
+msgstr "در برنابی فاصله واحد تا محل بارگیری می‌تواند به اندازه مسیر شهری مهم باشد. پیش از استیمیت مسیر چرخ‌دستی را بررسی کنید و پیچ، در و اختلاف سطح را مشخص کنید."
+
+msgid "Ask your building contact whether the elevator opens directly onto the loading floor. If a second lift or a different entrance is needed, include that in the plan. For a condo with a locker, match each locker item to a room in the new home before packing begins."
+msgstr "از مدیر بپرسید آسانسور به محل بارگیری می‌رسد یا ورودی دیگری لازم است. پیش از بسته‌بندی، برای هر وسیله انباری اتاق مقصد را تعیین کنید."
+
+msgid "When leaving a house, check whether garden furniture or tools will travel with you. Separate anything that needs special disposal. If the new apartment has less room, discuss storage or removal before packing a piece you may not be able to use."
+msgstr "برای تخلیه خانه درباره وسایل حیاط و ابزار تصمیم بگیرید. موارد نیازمند دفع خاص را جدا کنید. اگر آپارتمان کوچک‌تر است، پیش از بسته‌بندی درباره انبار یا جمع‌آوری بپرسید."
+
+msgid "For a business move, label boxes by the team receiving them. Choose a staging area that does not block the common entrance. Ask each department to confirm its own inventory before the loading window begins, particularly if supplies are stored away from the workstations."
+msgstr "برای شرکت، کارتن‌ها را به نام تیم مقصد برچسب بزنید. ورودی مشترک را باز نگه دارید و پیش از بارگیری از هر بخش تأیید فهرست وسایل را بگیرید."
+
+msgid "When you contact MoveMate, describe both routes from the vehicle to the rooms. List furniture that needs assessment, cartons that need packing and any limits on loading time. Ask how those details affect the number of people needed and the estimate."
+msgstr "به MoveMate مسیر خودرو تا اتاق‌ها، مبلمان نیازمند بررسی، کارتن‌های آماده‌نشده و محدودیت زمان را بگویید. درباره اثر این موارد بر تعداد نیرو و استیمیت بپرسید."
+
+msgid "Moving a home or business in Surrey"
+msgstr "اسباب‌کشی خانه و کسب‌وکار در ساری"
+
+msgid "A move across Surrey may involve a second pickup, a stop at storage or a separate delivery for a family member. Instead of starting with a single box count, list what goes to each address. Tell MoveMate which stop has the least flexibility so we can discuss the order of the trip."
+msgstr "اسباب‌کشی در ساری ممکن است توقف دوم یا تحویل جداگانه داشته باشد. وسایل هر آدرس را فهرست کنید و به MoveMate بگویید کدام توقف ساعت ثابت دارد."
+
+msgid "For a townhouse, measure the space around each landing. A dresser may fit through the door but need more room at the top of the stairs. Ask whether removing drawers or legs would help and who can prepare the piece. Keep the hardware labelled for the correct destination."
+msgstr "در خانه ردیفی پاگردها را اندازه بگیرید. شاید کمد از در رد شود اما بالای پله جا نداشته باشد. درباره باز کردن پایه یا کشو بپرسید و قطعات را با مقصد مشخص کنید."
+
+msgid "If an apartment or condo is one of the stops, check the available elevator times first. For a house, note the distance from a possible parking spot to the door. If a key handover is uncertain, make a backup plan rather than assuming someone will be able to open the building."
+msgstr "برای آپارتمان ابتدا زمان آسانسور و برای خانه فاصله پارک تا در را بررسی کنید. اگر تحویل کلید نامشخص است برنامه جایگزین داشته باشید."
+
+msgid "A business splitting supplies between a new office and a storage space needs clear destination labels. Use a short code on every carton and a separate list for each stop. Check that the right person can receive the items and that the loading area is available."
+msgstr "برای دفتر و انبار روی هر کارتن کد مقصد بزنید و برای هر توقف فهرست جدا تهیه کنید. حضور تحویل‌گیرنده و دسترسی بارگیری را تأیید کنید."
+
+msgid "The estimate should reflect the stops, travel, loading time and any requested packing. Share the order of the addresses, the quantity at each one and any items needing special attention. Ask what changes if a stop is added after the initial discussion."
+msgstr "استیمیت باید توقف‌ها، مسیر، زمان بارگیری و بسته‌بندی را در نظر بگیرد. ترتیب آدرس‌ها و حجم هر بار را بگویید و درباره اضافه شدن توقف بپرسید."
+
+msgid "Richmond movers for apartments and offices"
+msgstr "اسباب‌کشی آپارتمان و دفتر در ریچموند"
+
+msgid "For a Richmond move, start at the entrance you actually use. The front lobby may be convenient for visitors, while a different door could make moving furniture easier. Ask your building contact which path is suitable and let MoveMate know how far it is from a possible loading spot."
+msgstr "در ریچموند از ورودی مناسب بار شروع کنید. شاید مسیر مبلمان با ورودی مهمان فرق کند. از مدیر بپرسید و فاصله تا بارگیری را به MoveMate بگویید."
+
+msgid "For a condo or apartment, ask whether the route crosses a parking garage. Check the entrance height and whether there is an alternative if the vehicle cannot use it. Arrange elevator access around that decision so the team knows where the first boxes should go."
+msgstr "برای آپارتمان ارتفاع ورودی پارکینگ و مسیر جایگزین را بررسی کنید. زمان آسانسور را مطابق مسیر بارگیری تعیین کنید."
+
+msgid "For a house move, decide which doors give the best access to the largest rooms. A partly packed kitchen can slow the first load if cartons are mixed with everyday supplies. Ask about help with fragile items and set aside what you will need for the first meal."
+msgstr "در خانه مسیر اتاق‌های بزرگ را مشخص کنید. وسایل روزمره را از کارتن‌های آشپزخانه جدا کنید. درباره شکستنی‌ها کمک بخواهید و وسایل اولین وعده را کنار بگذارید."
+
+msgid "If your business receives deliveries, coordinate the move with the people who use the same loading area. Ask when stock can be moved without interfering with incoming supplies. Label the first items needed at the new location and agree on who checks them after unloading."
+msgstr "اگر کسب‌وکارتان تحویل کالا دارد، بارگیری را با دریافت اجناس هماهنگ کنید. وسایل ضروری مقصد را علامت بزنید و مسئول بررسی بعد از تخلیه را مشخص کنید."
+
+msgid "To prepare an estimate, include the loading path, parking options, elevator access and items that need extra handling. A longer walk or a second trip can change the work even if the addresses are close. Confirm which arrangements are possible before choosing a date."
+msgstr "برای استیمیت، مسیر، پارک، آسانسور و وسایل خاص را بگویید. حتی با فاصله کم، پیاده‌روی طولانی یا سفر دوم حجم کار را تغییر می‌دهد. قبل از تعیین تاریخ هماهنگ کنید."
+
+msgid "Coquitlam moving and packing services"
+msgstr "اسباب‌کشی و بسته‌بندی در کوکیتلام"
+
+msgid "A Coquitlam move can start with a simple question about the driveway. Where can a vehicle stop, and how will the largest piece reach the door? Share the route with MoveMate, including any slope, steps or tight turn. A few measurements can make the first planning conversation much more useful."
+msgstr "برای کوکیتلام محل توقف و مسیر بزرگ‌ترین وسیله تا در را مشخص کنید. شیب، پله و پیچ را با اندازه‌ها به MoveMate بگویید."
+
+msgid "If you are moving out of a house, compare the garage and front door. A straight path may be easier for a long table, while a side entrance could work better for boxes. Check the width with the doors fully open and ask about dismantling before moving furniture."
+msgstr "برای خانه گاراژ و در جلو را مقایسه کنید. مسیر مستقیم برای میز بلند و در کناری برای کارتن‌ها مناسب‌تر است. عرض در باز و امکان باز کردن مبلمان را بررسی کنید."
+
+msgid "For an apartment or condo, ask about the route from the elevator to the vehicle. If part of the path is outside, think about how to keep cartons dry. Pack room by room and discuss materials for delicate pieces that will be handled more than once."
+msgstr "برای آپارتمان مسیر آسانسور تا خودرو را بپرسید. برای فضای بیرونی به خشک ماندن کارتن‌ها فکر کنید. اتاق‌به‌اتاق بسته‌بندی کنید و درباره لوازم شکستنی‌ها بپرسید."
+
+msgid "A business changing premises can use the same approach for bulky shelving or desks. Measure the path to the receiving room, then identify the equipment that should arrive first. Ask the person responsible for the new space to confirm that the delivery path is clear."
+msgstr "برای جابه‌جایی کسب‌وکار مسیر قفسه و میز تا اتاق مقصد را اندازه بگیرید. تجهیزات اولویت‌دار را مشخص کنید و باز بودن مسیر را با مسئول محل جدید تأیید کنید."
+
+msgid "When requesting an estimate, describe the steps and access at both addresses. Include the number of large items, the packing work left to do and any storage needs. Ask how the team would handle a change in weather or a different loading point."
+msgstr "برای استیمیت پله‌ها، دسترسی دو آدرس، وسایل بزرگ، کار بسته‌بندی و نیاز به انبار را بگویید. درباره تغییر هوا یا محل بارگیری بپرسید."
+
+msgid "Moving to or from North Vancouver"
+msgstr "اسباب‌کشی به نورث ونکوور یا از آن"
+
+msgid "For a move between North Vancouver and another part of Metro Vancouver, plan around the two handovers. A morning pickup and an afternoon key collection may leave enough room for the trip, but neither tells you when unloading can begin. Give MoveMate both windows and explain which can change."
+msgstr "بین نورث ونکوور و دیگر مناطق، دو زمان تحویل را هماهنگ کنید. زمان دریافت کلید با شروع تخلیه یکی نیست. هر دو بازه و امکان تغییرشان را به MoveMate بگویید."
+
+msgid "For a condo or apartment, check when someone can open the loading door and reserve the elevator if required. Ask how to adjust a window if the other building changes its schedule. Keep the manager’s contact details handy and avoid sending private entry codes with your quote request."
+msgstr "برای آپارتمان زمان باز شدن در بارگیری و رزرو احتمالی آسانسور را بپرسید. درباره تغییر زمان هماهنگ کنید و کد ورود را در درخواست استیمیت ننویسید."
+
+msgid "For a house, note the route from the street to each floor. Decide whether the basement contents should travel with the main load. If a garden table needs dismantling, ask what preparation is expected and where it should be reassembled at the new address."
+msgstr "در خانه مسیر خیابان تا طبقات و وسایل زیرزمین را بررسی کنید. درباره باز کردن میز حیاط و مونتاژ در مقصد بپرسید."
+
+msgid "For an office move, confirm who can receive equipment if the original coordinator is still at the old location. Send both teams the same inventory and label the equipment that needs to be available first. Agree on a contact for any delay before the first load leaves."
+msgstr "برای دفتر، شخص تحویل‌گیرنده را مشخص کنید. فهرست یکسان و اولویت تجهیزات را به دو تیم بدهید و پیش از حرکت مسئول اطلاع‌رسانی تأخیر را تعیین کنید."
+
+msgid "For an estimate, list the addresses, the number of stops, access limits and the work still needed for packing. If the two schedules do not match, ask about storage or a revised sequence. Confirm the final arrangements once you know when the destination is ready."
+msgstr "برای استیمیت آدرس‌ها، توقف‌ها، دسترسی و بسته‌بندی را بگویید. اگر زمان‌ها هماهنگ نیست درباره انبار یا تغییر ترتیب بپرسید و پس از آماده شدن مقصد تأیید کنید."
+
+msgid "West Vancouver home and office moving"
+msgstr "اسباب‌کشی خانه و دفتر در وست ونکوور"
+
+msgid "Before a West Vancouver move, compare the route to the front door with the route to a side entrance. A short set of steps or a narrow gate can change the way a large item is handled. Tell MoveMate which pieces are difficult to turn and where you would like them placed."
+msgstr "در وست ونکوور ورودی جلو و کنار را مقایسه کنید. پله یا دروازه باریک شیوه حمل را تغییر می‌دهد. به MoveMate درباره وسایل بزرگ و محل قرارگیری بگویید."
+
+msgid "For a house, check the approach from a possible parking spot. Record the width of gates, the longest stretch of path and any stairs leading to an upper floor. If a sofa can be separated into sections, ask who will prepare it and how to keep the parts together."
+msgstr "در خانه عرض دروازه، طول مسیر از محل پارک و پله‌های طبقه بالا را بررسی کنید. درباره جدا کردن کاناپه و نگهداری قطعات بپرسید."
+
+msgid "For an apartment or condo, check the elevator opening and the hallway immediately beyond it. Make a note of anything that might need to be unpacked in a different room. Discuss extra wrapping for fragile surfaces before arranging loading."
+msgstr "برای آپارتمان در آسانسور و راهروی بعد از آن را بررسی کنید. وسایل نیازمند باز کردن در اتاق دیگر و پوشش اضافی را پیش از بارگیری مشخص کنید."
+
+msgid "If you are moving a business, decide which furniture and supplies belong at the new address. Separate the pieces you plan to keep from those you want to discuss for removal. A labelled floor plan helps the team place desks without blocking the next delivery."
+msgstr "برای کسب‌وکار، مبلمان و لوازم مقصد را از وسایل اضافی جدا کنید. نقشه برچسب‌دار کمک می‌کند میزها راه تحویل بعدی را نبندند."
+
+msgid "To request an estimate, include measurements, stairs, parking distance and any help with packing or furniture preparation. Mention any items that may need a separate assessment. Confirm the unloading route as carefully as the route out of your old home."
+msgstr "برای استیمیت اندازه‌ها، پله‌ها، فاصله پارک، بسته‌بندی و آماده‌سازی مبلمان را بگویید. وسایل خاص و مسیر تخلیه را هم بررسی کنید."
+
+msgid "What to include in your estimate request"
+msgstr "در درخواست استیمیت چه بنویسید"
+
+msgid "Start with the stops, even if the exact addresses are still changing. Say whether you are moving within Metro Vancouver, elsewhere in British Columbia or between provinces. A second pickup, a storage stop or a delivery to a relative can change the order of the work. List the stops in the order you expect to visit them and mark any with a fixed time."
+msgstr "حتی اگر آدرس‌ها هنوز قطعی نیستند، توقف‌ها را بنویسید. بگویید جابه‌جایی در ونکوور بزرگ، بریتیش کلمبیا یا بین استان‌هاست. بارگیری دوم، انبار یا تحویل به بستگان ترتیب کار را تغییر می‌دهد. توقف‌ها را به ترتیب بنویسید و زمان‌های ثابت را مشخص کنید."
+
+msgid "Give us a working inventory rather than trying to count every small object. For example, a bedroom might have a bed, a dresser, two side tables and a few boxes. If a wardrobe is staying behind, leave it off the list. If the contents of a locker are coming with you, add them separately so they are not missed."
+msgstr "به‌جای شمارش تک‌تک وسایل، فهرست تقریبی بدهید. مثلاً یک اتاق خواب با تخت، دراور، دو میز کنار تخت و چند کارتن. کمدی را که می‌ماند حذف کنید و وسایل انباری را جدا اضافه کنید."
+
+msgid "Tell us which parts of the work you want to handle yourself. You might pack most rooms and ask for help with glassware, or arrange a separate collection for unwanted furniture. When you compare estimates, check that each one includes the same tasks, materials and number of stops. Ask for clarification if an item is missing."
+msgstr "مشخص کنید کدام بخش‌ها را خودتان انجام می‌دهید. ممکن است فقط برای ظروف شیشه‌ای کمک بخواهید یا جمع‌آوری مبلمان اضافه را جدا هماهنگ کنید. هنگام مقایسه استیمیت‌ها، کارها، لوازم و توقف‌ها را تطبیق دهید و موارد نامشخص را بپرسید."
+
+msgid "How to coordinate access"
+msgstr "چطور دسترسی را هماهنگ کنید"
+
+msgid "On each end of the move, picture the path from the vehicle to the room. A parking spot near the main entrance may still leave a long walk to the service elevator. If the loading door is around the corner, ask who can open it and where the team can wait without blocking a shared passage."
+msgstr "در هر دو محل مسیر خودرو تا اتاق را تصور کنید. پارک نزدیک ورودی اصلی شاید از آسانسور بار دور باشد. بپرسید چه کسی در بارگیری را باز می‌کند و تیم کجا می‌تواند بدون بستن راه منتظر بماند."
+
+msgid "If you are working with a property manager, ask what needs to be arranged in advance. Check the time available for loading, whether an elevator is shared and how to get help if a door is locked. Use an agreed private channel for sensitive information. A public estimate request only needs a description of the access conditions."
+msgstr "از مدیر ساختمان درباره هماهنگی‌های قبلی، زمان بارگیری، آسانسور مشترک و درهای قفل‌شده بپرسید. اطلاعات حساس را فقط از راه خصوصی بفرستید. در فرم استیمیت توضیح شرایط دسترسی کافی است."
+
+msgid "Before the team arrives, decide who will answer questions at each address. If you are handling both ends yourself, allow time to travel between them. If a friend or colleague will receive the load, share a simple room plan and agree on how to reach you when a piece needs a different position."
+msgstr "قبل از رسیدن تیم، مسئول پاسخ‌گویی هر آدرس را مشخص کنید. اگر خودتان هر دو محل را مدیریت می‌کنید، زمان رفت‌وآمد را حساب کنید. به دوست یا همکار تحویل‌گیرنده نقشه اتاق‌ها و راه تماس بدهید."
+
+msgid "Can I start before I have both addresses?"
+msgstr "قبل از مشخص شدن هر دو آدرس می‌توانم شروع کنم؟"
+
+msgid "Yes. Start with the area, the kind of property and the date you have in mind. Once you know the destination, update the plan with the access details and any changes to the inventory. The estimate and availability need to be confirmed separately."
+msgstr "بله. منطقه، نوع ملک و تاریخ موردنظر را بگویید. بعد از مشخص شدن مقصد، دسترسی و تغییرات فهرست را اضافه کنید. استیمیت و امکان انجام کار جداگانه تأیید می‌شوند."
+
+msgid "What happens when the vehicle arrives?"
+msgstr "وقتی خودرو می‌رسد چه می‌شود؟"
+
+msgid "Meet the team at the agreed entrance and walk through anything that has changed. A piece of furniture may have been sold, a room might still be in use or the loading point may have moved. Let everyone know before the first item is carried out. At the other end, confirm the room names and where you want the largest pieces placed."
+msgstr "در ورودی توافق‌شده با تیم ملاقات کنید و تغییرات را توضیح دهید. شاید مبلمان فروخته شده، اتاقی هنوز در استفاده باشد یا محل بارگیری تغییر کرده باشد. پیش از شروع اطلاع دهید و در مقصد نام اتاق‌ها و جای وسایل بزرگ را مشخص کنید."
+
+msgid "Development placeholders"
+msgstr "نمونه‌های نمایشی برای توسعه"
+
+msgid "Google reviews"
+msgstr "نظرات گوگل"
+
+msgid "No reviews or ratings are connected. These cards show where verified feedback will appear."
+msgstr "هنوز نظرات یا امتیازی متصل نیست. این کارت‌ها محل نمایش بازخورد تأییدشده را نشان می‌دهند."
+
+msgid "Sample layout only"
+msgstr "فقط نمونه چیدمان"
+
+msgid "Reviewer name"
+msgstr "نام نویسنده نظر"
+
+msgid "Review date"
+msgstr "تاریخ نظر"
+
+msgid "Review text"
+msgstr "متن نظر"
+
+msgid "Google profile unavailable"
+msgstr "پروفایل گوگل در دسترس نیست"
+
+msgid "No customer footage is available. These are illustrated placeholders."
+msgstr "هنوز ویدیوی مشتریان در دسترس نیست. این تصاویر صرفاً نمونه‌اند."
+
+msgid "Packing and loading"
+msgstr "بسته‌بندی و بارگیری"
+
+msgid "Customer feedback"
+msgstr "بازخورد مشتری"
+
+msgid "Behind the scenes"
+msgstr "پشت صحنه"
+
+msgid "Video unavailable"
+msgstr "ویدیو در دسترس نیست"
+
+msgid "Preparing for the first load"
+msgstr "آماده‌سازی برای بار اول"
+
+msgid "Customer perspectives on moving day"
+msgstr "نظر مشتریان درباره روز اسباب‌کشی"
+
+msgid "A look at the work before arrival"
+msgstr "نگاهی به کارهای پیش از رسیدن"
+
+msgid "Company"
+msgstr "شرکت"
+
+msgid "Resources"
+msgstr "منابع"
+
+msgid "Latest moving articles"
+msgstr "تازه‌ترین مطالب اسباب‌کشی"
+
+msgid "Editorial draft · Local preview only"
+msgstr "پیش‌نویس مقاله · فقط نمایش محلی"
+
+msgid "Read the draft"
+msgstr "خواندن پیش‌نویس"
+
+msgid "This article is available in English only."
+msgstr "این مقاله فعلاً فقط به انگلیسی در دسترس است."
+
+msgid "Related articles"
+msgstr "مطالب مرتبط"
+
+msgid "Vancouver moving checklist"
+msgstr "چک‌لیست اسباب‌کشی در ونکوور"
+
+msgid "What affects moving costs in Vancouver?"
+msgstr "چه عواملی روی هزینه اسباب‌کشی در ونکوور تأثیر دارند؟"
+
+msgid "Packing fragile belongings"
+msgstr "بسته‌بندی وسایل شکستنی"
+
+msgid "Apartment and condo moves"
+msgstr "اسباب‌کشی آپارتمان و کاندو"
+
+msgid "Preparing for a long-distance move"
+msgstr "آمادگی برای اسباب‌کشی راه دور"
+
+msgid "Plan around key handovers, elevator times and your first night."
+msgstr "تحویل کلید، زمان آسانسور و شب اول را برنامه‌ریزی کنید."
+
+msgid "Compare estimates using the same inventory and access details."
+msgstr "استیمیت‌ها را با فهرست وسایل و شرایط دسترسی یکسان مقایسه کنید."
+
+msgid "Protect everyday dishes and give each box a useful label."
+msgstr "ظروف روزمره را محافظت کنید و روی هر کارتن برچسب بزنید."
+
+msgid "Check both buildings before setting a moving date."
+msgstr "پیش از تعیین تاریخ هر دو ساختمان را بررسی کنید."
+
+msgid "Coordinate your travel, inventory and destination handover."
+msgstr "سفر، فهرست وسایل و تحویل در مقصد را هماهنگ کنید."
+
+msgid "What if my Vancouver building has two loading entrances?"
+msgstr "اگر ساختمانم در ونکوور دو ورودی برای بارگیری داشته باشد چه کار کنم؟"
+
+msgid "Ask which entrance serves your unit and whether a vehicle can wait there during your elevator window. Share the route from the door to the lift and identify the person who can open the entrance."
+msgstr "بپرسید کدام ورودی به واحدتان راه دارد و آیا خودرو می‌تواند در ساعت رزرو آسانسور آنجا بماند. مسیر تا آسانسور و نام کسی را که در را باز می‌کند مشخص کنید."
+
+msgid "How do I describe a Burnaby move with a separate storage locker?"
+msgstr "برای اسباب‌کشی در برنابی، انباری جداگانه را چطور در فهرست بنویسم؟"
+
+msgid "List the locker as a separate pickup point, even when it is in the same building. Include the floor, the path to the loading area and any items that need to come out first."
+msgstr "حتی اگر انباری در همان ساختمان است، آن را به‌عنوان محل جداگانه برای تحویل وسایل ذکر کنید. طبقه، مسیر بارگیری و وسایلی را که باید اول خارج شوند بنویسید."
+
+msgid "Can I include a second pickup in Surrey?"
+msgstr "می‌توانم در ساری از دو محل وسایل بردارم؟"
+
+msgid "Describe both stops and what needs to travel from each one. Confirm the order, access times and who will be there. Ask how the additional stop affects the estimate."
+msgstr "هر دو محل و وسایل هر کدام را مشخص کنید. ترتیب توقف‌ها، زمان دسترسی و حضور افراد را هماهنگ کنید و بپرسید توقف اضافه چه تأثیری بر استیمیت دارد."
+
+msgid "What if the Richmond loading bay is shared with deliveries?"
+msgstr "اگر محل بارگیری در ریچموند با بخش تحویل کالا مشترک باشد چه کنم؟"
+
+msgid "Ask the building contact when the bay is available and where the team can wait if it is occupied. Check whether the elevator reservation covers that same period."
+msgstr "از مسئول ساختمان بپرسید چه زمانی محل بارگیری آزاد است و در صورت اشغال تیم کجا می‌تواند منتظر بماند. ساعت رزرو آسانسور را هم با آن هماهنگ کنید."
+
+msgid "How should I plan a Coquitlam move between a house and a condo?"
+msgstr "برای جابه‌جایی بین خانه و کاندو در کوکیتلام چه برنامه‌ای داشته باشم؟"
+
+msgid "Compare the driveway or street approach at the house with the reserved entrance at the condo. Give the mover both routes and ask which furniture should be loaded last for easier unloading."
+msgstr "مسیر خیابان یا حیاط خانه را با ورودی رزروشده کاندو مقایسه کنید. هر دو مسیر را توضیح دهید و بپرسید برای تخلیه راحت‌تر کدام وسایل آخر بارگیری شوند."
+
+msgid "What if I cannot meet the team at both North Vancouver addresses?"
+msgstr "اگر نتوانم در هر دو نشانی در نورث ونکوور حاضر باشم چه کنم؟"
+
+msgid "Arrange a second contact for the destination and confirm who can accept delivery. Give them a room plan and agree on how to reach you if an item will not fit."
+msgstr "برای مقصد شخص دیگری را هماهنگ کنید و مشخص کنید چه کسی می‌تواند بار را تحویل بگیرد. نقشه اتاق‌ها و راه تماس برای زمانی که وسیله‌ای جا نمی‌شود را در اختیار او بگذارید."
+
+msgid "What should I measure before moving a sofa in West Vancouver?"
+msgstr "قبل از جابه‌جایی مبل در وست ونکوور چه چیزهایی را اندازه بگیرم؟"
+
+msgid "Check the full width of the sofa, including the arms, and measure gates, steps and turns along the approach. Share photographs privately if requested and ask about handling before the move."
+msgstr "عرض کامل مبل با دسته‌ها و اندازه دروازه، پله‌ها و پیچ‌های مسیر را بررسی کنید. اگر لازم بود عکس‌ها را خصوصی بفرستید و پیش از اسباب‌کشی درباره روش حمل بپرسید."
+
+
+
+
+
+
+
+
+msgid "When you compare estimates, look at the work included in each one. Does the plan cover packing supplies, a second pickup and the walk from the vehicle to the elevator? Ask how a change in the inventory or building access would affect the amount. If something is unclear, ask for a revised estimate before confirming your arrangements."
+msgstr "وقتی استیمیت‌ها را مقایسه می‌کنید ببینید هر کدام چه کارهایی را شامل می‌شود. آیا لوازم بسته‌بندی، بارگیری از محل دوم و مسیر خودرو تا آسانسور در نظر گرفته شده‌اند؟ بپرسید تغییر فهرست وسایل یا دسترسی به ساختمان چه اثری بر مبلغ دارد. اگر نکته‌ای روشن نیست قبل از تأیید برنامه استیمیت جدید بخواهید."
+
+
+
+
+msgid "When you are moving locally, it can be tempting to leave the last few cupboards until the morning. Instead, choose a point when you will stop packing and start checking the rooms. Walk through the kitchen, bathroom and storage areas with the person who knows what is staying behind. A labelled shelf for keys and cleaning supplies helps prevent them from being packed by mistake."
+msgstr "در اسباب‌کشی داخل شهر شاید بخواهید بستن چند کمد آخر را به صبح موکول کنید. بهتر است زمان پایان بسته‌بندی و شروع بازبینی اتاق‌ها را تعیین کنید. همراه کسی که می‌داند چه چیزهایی می‌ماند، آشپزخانه، حمام و انباری را بررسی کنید. یک قفسه با برچسب برای کلیدها و لوازم نظافت کنار بگذارید تا اشتباهی بسته‌بندی نشوند."
+
+msgid "For a move from a house to a smaller apartment, draw the new rooms before deciding which pieces to take. Include doors, windows and the space needed to open drawers. If a dining table will only fit with its extension removed, ask who will take it apart, how the leaves will travel and where they can be stored at the new address."
+msgstr "اگر از خانه به آپارتمان کوچک‌تری می‌روید، پیش از انتخاب وسایل نقشه اتاق‌های جدید را بکشید. جای درها، پنجره‌ها و فضای لازم برای باز کردن کشوها را مشخص کنید. اگر میز غذاخوری فقط با جدا کردن صفحه اضافه جا می‌شود، بپرسید چه کسی آن را جدا می‌کند و صفحه‌ها چطور حمل و در خانه جدید نگهداری می‌شوند."
+
+msgid "Once the vehicle is loaded, check the old home before handing back the keys. At the destination, confirm the placement of each large piece while the path is clear. A few minutes spent checking that you can open a wardrobe or reach a light switch can save you from moving a heavy item again after the room fills up."
+msgstr "بعد از بارگیری و پیش از تحویل کلیدها خانه قبلی را بررسی کنید. در مقصد تا مسیر باز است جای هر وسیله بزرگ را مشخص کنید. چند دقیقه وقت بگذارید تا مطمئن شوید در کمد باز می‌شود و به کلید برق دسترسی دارید. این کار از جابه‌جایی دوباره وسایل سنگین جلوگیری می‌کند."
+
+msgid "Consider a small office that receives deliveries throughout the day. Ask who will redirect incoming parcels while the reception desk is in transit. Put the new delivery instructions in the hands of the person managing suppliers, and decide when the old address should stop accepting deliveries. Keep a contact available for any shipment already on its way."
+msgstr "فرض کنید دفتر کوچکی دارید که در طول روز بسته دریافت می‌کند. مشخص کنید هنگام جابه‌جایی پیشخوان پذیرش چه کسی مسیر تحویل بسته‌ها را تغییر می‌دهد. دستورالعمل تحویل در نشانی جدید را به مسئول تأمین‌کنندگان بدهید و زمان پایان تحویل در نشانی قبلی را تعیین کنید. برای بسته‌های در راه یک نفر پاسخگو باشد."
+
+msgid "Before the move, give each team a simple version of the floor plan. Mark each workstation with a number and use that number on its chair, equipment carton and cable bag. Ask the person responsible for shared equipment to identify which items need to be ready first and which can wait until the desks are in place."
+msgstr "قبل از جابه‌جایی یک نقشه ساده از محل جدید به هر بخش بدهید. برای هر میز شماره‌ای تعیین کنید و همان شماره را روی صندلی، کارتن تجهیزات و کیسه کابل‌ها بنویسید. از مسئول تجهیزات مشترک بخواهید وسایل ضروری را از مواردی که می‌توانند تا چیدمان میزها منتظر بمانند جدا کند."
+
+msgid "For a phased relocation, ask for a separate list of tasks for each visit. A second trip may involve another access window, a different contact and a smaller inventory. Confirm who will check each area before the team leaves. Have your own staff test phones, computers and shared systems before announcing that the office is ready to reopen."
+msgstr "برای جابه‌جایی مرحله‌ای فهرست کارهای هر نوبت را جداگانه بخواهید. ممکن است نوبت دوم زمان دسترسی، مسئول و فهرست وسایل متفاوتی داشته باشد. مشخص کنید چه کسی پیش از رفتن تیم هر بخش را بررسی می‌کند. قبل از اعلام بازگشایی، کارکنان خودتان تلفن‌ها، کامپیوترها و سیستم‌های مشترک را آزمایش کنند."
+
+msgid "The person who receives your shipment may be seeing the new home for the first time. Give them a simple floor plan with the same room names used on your cartons. Mark which items need to be accessible immediately and where to put anything that will not fit through the intended doorway. Confirm how they can reach you during unloading."
+msgstr "ممکن است کسی که بار شما را تحویل می‌گیرد برای اولین بار خانه جدید را ببیند. نقشه ساده‌ای با همان نام اتاق‌های روی کارتن‌ها به او بدهید. وسایل ضروری و محل جایگزین برای وسایلی را که از در رد نمی‌شوند مشخص کنید. راه تماس با شما هنگام تخلیه را هماهنگ کنید."
+
+msgid "For a move between British Columbia and Alberta, plan your own journey separately from the shipment. Keep essential documents, medication, chargers and a change of clothes with you. If your travel plans change, update the destination contact and ask how the change affects the delivery arrangements. Check the agreed contact procedure before leaving your old home."
+msgstr "برای جابه‌جایی بین بریتیش کلمبیا و آلبرتا سفر خودتان را جدا از حمل بار برنامه‌ریزی کنید. مدارک ضروری، دارو، شارژر و لباس اضافه همراه داشته باشید. اگر برنامه سفر تغییر کرد، به مسئول مقصد اطلاع دهید و تأثیر آن بر تحویل بار را بپرسید. قبل از ترک خانه قبلی روش تماس توافق‌شده را بررسی کنید."
+
+msgid "If you are collecting belongings from two homes, label each group before pickup. A single inventory can show which address each item comes from and where it belongs. Record any pieces that will travel separately. At delivery, compare the items against the final list, note any discrepancies and follow the agreed procedure for reporting them."
+msgstr "اگر از دو خانه وسایل جمع می‌کنید، پیش از بارگیری هر گروه را برچسب بزنید. در یک فهرست مبدأ و مقصد هر وسیله را مشخص کنید. وسایلی را که جداگانه حمل می‌شوند ثبت کنید. هنگام تحویل وسایل را با فهرست نهایی تطبیق دهید و هر مغایرتی را طبق روش توافق‌شده گزارش کنید."
+
+msgid "If you are packing some rooms yourself, agree on a clear handover. For example, you might finish the bedrooms and leave the dishes and framed pictures for the packing team. Label the boxes you have already closed. Keep the remaining items together and point out any pieces that need a separate assessment before packing."
+msgstr "اگر بعضی اتاق‌ها را خودتان بسته‌بندی می‌کنید، تقسیم کار را روشن کنید. مثلاً اتاق‌خواب‌ها را تمام کنید و ظروف و قاب‌ها را به تیم بسته‌بندی بسپارید. کارتن‌های بسته را برچسب بزنید و وسایل باقی‌مانده را کنار هم بگذارید. مواردی را که به بررسی جداگانه نیاز دارند نشان دهید."
+
+msgid "For a kitchen, start with the serving dishes you use least often. Keep a small set of everyday items aside until the last meal. Ask how the team will protect the rims of glasses and separate heavy dishes from delicate pieces. If the original packaging is available, check that the inserts are intact and tell the team which items they fit."
+msgstr "در آشپزخانه از ظروفی شروع کنید که کمتر استفاده می‌کنید. چند ظرف روزمره را برای آخرین وعده کنار بگذارید. بپرسید تیم چطور لبه لیوان‌ها را محافظت می‌کند و ظروف سنگین را از وسایل ظریف جدا می‌گذارد. اگر بسته‌بندی اصلی را دارید سالم بودن محافظ‌ها را بررسی کنید و بگویید برای کدام وسیله هستند."
+
+msgid "If you expect to need your winter clothes before the rest of the shipment, ask about access to individual cartons. Keep a list of the items going into storage and label each box on two sides. Agree on who can request a release, how much notice is needed and what a separate delivery would involve."
+msgstr "اگر احتمال می‌دهید قبل از بقیه وسایل به لباس زمستانی نیاز داشته باشید، درباره دسترسی به کارتن‌های جداگانه بپرسید. فهرست وسایل انبار را نگه دارید و دو طرف هر کارتن را برچسب بزنید. مشخص کنید چه کسی می‌تواند درخواست تحویل بدهد، چقدر زودتر باید اطلاع دهید و تحویل جداگانه چطور انجام می‌شود."
+
+msgid "For a clear-out during a move, mark the pieces that must stay before anyone starts carrying items outside. Ask each person sharing the space to check the removal list. If a cabinet belongs to the property owner or a colleague, confirm permission before arranging pickup. Keep the removal list separate from the moving inventory."
+msgstr "برای جمع‌آوری وسایل اضافی هنگام اسباب‌کشی، قبل از خروج وسایل، مواردی را که باید بمانند علامت بزنید. از همه کسانی که از محل استفاده می‌کنند بخواهید فهرست را بررسی کنند. اگر کمد متعلق به صاحب‌ملک یا همکار است، قبل از هماهنگی اجازه بگیرید. فهرست جمع‌آوری را از فهرست اسباب‌کشی جدا نگه دارید."
+
+msgid "Consider a display cabinet with glass shelves. Measure the cabinet with its doors closed and check whether the shelves can be removed safely. Ask how the glass should be protected and what the team needs to know about the frame. If the cabinet is fixed to a wall, confirm who will detach it and whether that work is included."
+msgstr "ویترین با طبقات شیشه‌ای را در نظر بگیرید. آن را با درهای بسته اندازه بگیرید و بررسی کنید که طبقات با ایمنی جدا می‌شوند یا نه. درباره حفاظت شیشه و اطلاعات لازم درباره قاب بپرسید. اگر ویترین به دیوار وصل است، مشخص کنید چه کسی آن را جدا می‌کند و آیا این کار در استیمیت لحاظ شده است."
+
+msgid "At the destination, mark the intended position and clear enough space for the piece to turn. Check the floor surface and any change in level along the route. If a narrow opening makes the plan uncertain, discuss the measurements before moving day and agree on an alternative position that leaves the room usable."
+msgstr "در مقصد جای وسیله را مشخص کنید و فضای کافی برای چرخاندن آن خالی بگذارید. سطح کف و اختلاف ارتفاع مسیر را بررسی کنید. اگر ورودی باریک است قبل از اسباب‌کشی اندازه‌ها را بررسی و جای جایگزینی تعیین کنید که استفاده از اتاق را مختل نکند."
+
+msgid "Before packing, decide which parts of the move need extra help. You may want to box the bedrooms yourself and ask about packing the kitchen, or arrange a separate pickup for furniture that will not fit at the new address. Include these decisions in your estimate request and ask how they affect the schedule for each stop."
+msgstr "پیش از بسته‌بندی مشخص کنید کجا کمک لازم دارید. شاید اتاق‌خواب‌ها را خودتان بسته‌بندی کنید و برای آشپزخانه کمک بخواهید یا برای اثاثیه‌ای که در مقصد جا نمی‌شود جمع‌آوری جداگانه هماهنگ کنید. این موارد را در درخواست استیمیت بنویسید و درباره تأثیرشان بر زمان هر توقف بپرسید."
+
+msgid "When you request an estimate, tell us whether the move includes a garage, a balcony or a storage locker. Ask about packing help and any furniture that needs to be taken apart before loading."
+msgstr "برای درخواست استیمیت بگویید آیا پارکینگ، بالکن یا انباری هم جزو اسباب‌کشی است. درباره کمک برای بسته‌بندی و وسایلی که پیش از بارگیری باید باز شوند بپرسید."
+
+msgid "A shared filing room needs a different plan from a row of desks. Assign a staff member to decide which records can move, which need secure handling and which should remain accessible throughout the relocation. Ask about the handling arrangements before including any files in the general inventory."
+msgstr "برای اتاق بایگانی مشترک برنامه‌ای جدا از میزها داشته باشید. یکی از کارکنان مشخص کند کدام پرونده‌ها منتقل می‌شوند، کدام‌ها به حمل امن نیاز دارند و کدام باید در طول جابه‌جایی در دسترس باشند. پیش از اضافه کردن پرونده‌ها به فهرست عمومی درباره روش حمل بپرسید."
+
+msgid "Keep the names of clients and other sensitive information off visible labels. Use an internal identifier for each container and keep the matching list with your own coordinator. At the new office, have that person check the delivered containers against the list before anyone starts unpacking. Agree in advance on who can open the room and receive the delivery."
+msgstr "نام مشتریان و اطلاعات حساس را روی برچسب‌های بیرونی ننویسید. برای هر جعبه یک شناسه داخلی تعیین کنید و فهرست را به هماهنگ‌کننده خودتان بسپارید. در دفتر جدید او پیش از باز کردن جعبه‌ها آن‌ها را با فهرست تطبیق دهد. از قبل مشخص کنید چه کسی اتاق را باز و بار را تحویل می‌گیرد."
+
+msgid "Ask whether the piece needs dedicated equipment or a separate visit before arranging the rest of the move."
+msgstr "قبل از هماهنگی بقیه اسباب‌کشی بپرسید آیا وسیله به تجهیزات مخصوص یا بازدید جداگانه نیاز دارد."
+
+msgid "If the new address is still being finalized, give us the destination area and describe the kind of property you expect to move into. Tell us which details are provisional. Once you know the address, check the approach to the building and the distance from the loading point to the rooms. Ask for the estimate to be updated before you rely on it."
+msgstr "اگر نشانی جدید قطعی نیست محدوده مقصد و نوع ملک را بگویید و مشخص کنید کدام اطلاعات موقت است. پس از تعیین نشانی، مسیر ورود به ساختمان و فاصله محل تخلیه تا اتاق‌ها را بررسی کنید. قبل از اتکا به استیمیت بخواهید آن را به‌روز کنند."
+
+msgid "A change of province may also change the time you can be reached. Write the local time and time zone beside each access window, especially when you are coordinating with someone at the other end. Confirm the day as well as the hour. Keep one copy of the agreed schedule with the person travelling and another with the person receiving the load."
+msgstr "با تغییر استان ممکن است ساعت تماس هم تغییر کند. کنار هر بازه دسترسی، ساعت محلی و منطقه زمانی را بنویسید، به‌خصوص اگر با فردی در مقصد هماهنگ می‌کنید. روز و ساعت را تأیید کنید. یک نسخه برنامه را مسافر و نسخه دیگر را تحویل‌گیرنده بار نگه دارد."
+
+msgid "For an extra stop, check whether you need to bring keys, reserve an elevator or arrange access with a third person. Include the stop in the itinerary even if you are collecting only one piece."
+msgstr "برای توقف اضافه بررسی کنید آیا کلید، رزرو آسانسور یا هماهنگی با شخص دیگری لازم است. حتی برای یک وسیله هم توقف را در برنامه بنویسید."

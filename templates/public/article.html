@@ -1,0 +1,38 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{{ article.title }} | MoveMate{% endblock %}
+{% block description %}{{ article.summary }}{% endblock %}
+{% block page_class %}public-page{% endblock %}
+{% block body %}
+<div class="wrap">
+  <nav class="crumbs" aria-label="{% translate 'Breadcrumbs' %}">
+    <a href="{% url 'home' %}">{% translate "Home" %}</a><span aria-hidden="true">/</span>
+    <a href="{% url 'blog' %}">{% translate "Blog" %}</a><span aria-hidden="true">/</span>
+    <span aria-current="page">{{ article.title }}</span>
+  </nav>
+  <div class="page-intro split">
+    <div><p class="eyebrow">{% translate "Editorial draft · Local preview only" %}</p>
+      <h1>{{ article.title }}</h1><p class="intro">{{ article.summary }}</p>
+      {% if body_language != LANGUAGE_CODE %}<p>{% translate "This article is available in English only." %}</p>{% endif %}
+    </div>
+    {% include "public/illustration.html" with item=article %}
+  </div>
+  <article class="reading" lang="{{ body_language }}" dir="{% if body_language == 'fa' %}rtl{% else %}ltr{% endif %}">
+    {% for kind, text in paragraphs %}
+    {% if kind == "heading" %}<h2>{{ text }}</h2>
+    {% elif kind == "list" %}<ul>{% for point in text %}<li>{{ point }}</li>{% endfor %}</ul>
+    {% else %}<p>{% for label, link in text %}{% if link %}<a href="{{ link }}">{{ label }}</a>{% else %}{{ label }}{% endif %}{% endfor %}</p>{% endif %}
+    {% endfor %}
+  </article>
+  <section class="page-section">
+    <div class="actions">
+      <a href="{% url 'service' article.service %}">{{ service.title }}</a>
+      <a href="{% url 'city' article.city %}">{{ city.title }}</a>
+      <a href="{% url 'checklist' %}">{% translate "Moving checklist" %}</a>
+      <a class="btn" href="{% url 'quote' %}">{% translate "Get My Free Quote" %} ↗</a>
+    </div>
+  </section>
+  <section class="page-section"><h2>{% translate "Related articles" %}</h2>
+    {% include "public/articles.html" %}
+  </section>
+</div>
+{% endblock %}

@@ -1,4 +1,3 @@
-{% load i18n %}
-<details><summary>{% translate "Can I request a quote without both addresses?" %}</summary><p>{% translate "Yes. Start with your name, phone, email and preferred date. You can share addresses later." %}</p></details>
-<details><summary>{% translate "Can you help me pack?" %}</summary><p>{% translate "Yes. Tell us which rooms, fragile pieces or bulky items need extra care." %}</p></details>
-<details><summary>{% translate "Does a request reserve my date?" %}</summary><p>{% translate "A quote request starts the conversation. Availability and arrangements need separate confirmation." %}</p></details>
+{% for question, answer in questions %}
+<details><summary>{{ question }}</summary><p>{{ answer }}</p></details>
+{% endfor %}

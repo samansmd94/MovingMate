@@ -46,30 +46,36 @@
     {% for service in services %}
     <article>
       <svg viewBox="0 0 220 140" aria-hidden="true"><use href="{% static 'services.svg' %}#service-{{ forloop.counter }}"/></svg>
-      <h3>{{ service.title }}</h3><p>{{ service.summary }}</p>
+      <h3><a href="{% url 'service' service.slug %}">{{ service.title }}</a></h3><p>{{ service.summary }}</p>
       <a href="{% url 'quote' %}" aria-label="{% blocktranslate with title=service.title %}Get a free quote for {{ title }}{% endblocktranslate %}">{% translate "Get a free quote" %} ↗</a>
     </article>
     {% endfor %}
   </div>
 </section>
+{% include "public/overview.html" %}
 <section id="areas" class="soft">
   <div class="wrap split">
     <div><p class="eyebrow">{% translate "Service areas" %}</p><h2>{% translate "Across town." %}<br>{% translate "Across provinces." %}</h2>
       <p>{% translate "Moving within Metro Vancouver, across British Columbia and Alberta, or between provinces? Tell us where you’re headed." %}</p>
-      <div class="chips">{% for city in cities %}<a href="{% url 'quote' %}">{{ city }}</a>{% endfor %}</div>
+      <div class="chips">{% for city in cities %}<a href="{% url 'city' city.slug %}">{{ city.title }}</a>{% endfor %}</div>
     </div>
     {% include "landscape.html" %}
   </div>
 </section>
 <section class="wrap split about">
-  <div><p class="eyebrow">{% translate "About MoveMate" %}</p><h2>{% translate "Your partner in every move." %}</h2></div>
-  <div><p class="intro">{% translate "A good move starts with a clear conversation." %}</p>
-    <p>{% translate "Tell us what’s coming with you, what needs extra care and when you’d like to move. We’ll discuss access, packing and timing with you before you decide." %}</p>
-    <p>{% translate "Available every day from 7 AM to 7 PM Pacific." %}</p>
+  <div><p class="eyebrow">{% translate "Pricing" %}</p><h2>{{ pricing.summary }}</h2></div>
+  <div><p>{{ pricing.body.0 }}</p>
+    <p>{% translate "When you compare estimates, look at the work included in each one. Does the plan cover packing supplies, a second pickup and the walk from the vehicle to the elevator? Ask how a change in the inventory or building access would affect the amount. If something is unclear, ask for a revised estimate before confirming your arrangements." %}</p>
+    <div class="actions"><a href="{% url 'pricing' %}">{% translate "Pricing" %} ↗</a><a href="{% url 'quote' %}" class="btn">{% translate "Get My Free Quote" %} ↗</a></div>
   </div>
 </section>
+<section class="wrap page-section">
+  <h2>{% if articles %}{% translate "Latest moving articles" %}{% else %}{% translate "Moving tips" %}{% endif %}</h2>
+  <div>{% include "public/articles.html" %}</div>
+  {% if articles %}<a href="{% url 'blog' %}">{% translate "Blog" %} ↗</a>{% endif %}
+</section>
 <section id="faq" class="wrap split"><div><p class="eyebrow">{% translate "Before moving day" %}</p><h2>{% translate "Frequently asked questions" %}</h2></div>
-<div>{% include "questions.html" %}</div></section>
+<div>{% include "questions.html" %}<a class="btn" href="{% url 'faq' %}">{% translate "Frequently asked questions" %} ↗</a></div></section>
 <section class="wrap closing"><div class="banner"><h2>{% translate "Where’s next?" %}</h2><a class="btn" href="{% url 'quote' %}">{% translate "Get My Free Quote" %} ↗</a></div></section>
 {% endblock %}
 {% block scripts %}<script type="module" src="{% static 'motion/start.js' %}?v=phase3"></script>{% endblock %}

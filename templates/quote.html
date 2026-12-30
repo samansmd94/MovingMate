@@ -12,7 +12,7 @@
 {% for field in form %}
 {% if field.name == 'acknowledge' %}
 <div class="wide">
-<p id="privacy"><strong>{% translate "Demo privacy notice" %}</strong> · {% translate "Your details are stored in the demo database for review. No marketing signup or automatic emails. Use sample information only." %}</p>
+<p id="privacy"><strong><a href="{% url 'privacy' %}">{% translate "Demo privacy notice" %}</a></strong> · {% translate "Your details are stored in the demo database for review. No marketing signup or automatic emails. Use sample information only." %}</p>
 <label class="consent">{{ field }} {{ field.label }}</label>{{ field.errors }}
 </div>
 {% else %}

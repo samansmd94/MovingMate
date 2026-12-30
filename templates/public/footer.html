@@ -1,0 +1,37 @@
+{% load i18n %}
+<footer>
+  <div class="wrap footer-grid">
+    <div><a class="brand" dir="ltr" href="{% url 'home' %}">Move<span>Mate</span></a>
+      <p>{% translate "Your partner in every move." %}</p>
+      <p>{% translate "Metro Vancouver · BC · Alberta" %}</p>
+    </div>
+    <nav aria-label="{% translate 'Services' %}">
+      <a class="footer-title" href="{% url 'services' %}">{% translate "Services" %}</a>
+      {% for item in footer_services %}<a href="{% url 'service' item.slug %}">{{ item.title }}</a>{% endfor %}
+    </nav>
+    <nav aria-label="{% translate 'Service areas' %}">
+      <a class="footer-title" href="{% url 'areas' %}">{% translate "Service areas" %}</a>
+      {% for item in footer_cities %}<a href="{% url 'city' item.slug %}">{{ item.title }}</a>{% endfor %}
+    </nav>
+    <nav aria-label="{% translate 'Company' %}">
+      <strong class="footer-title">{% translate "Company" %}</strong>
+      <a href="{% url 'about' %}">{% translate "About MoveMate" %}</a>
+      <a href="{% url 'reviews' %}">{% translate "Reviews" %}</a>
+      <a href="{% url 'pricing' %}">{% translate "Pricing" %}</a>
+      <a href="{% url 'contact' %}">{% translate "Contact" %}</a>
+    </nav>
+    <nav aria-label="{% translate 'Resources' %}">
+      <strong class="footer-title">{% translate "Resources" %}</strong>
+      <a href="{% url 'faq' %}">{% translate "FAQ" %}</a>
+      <a href="{% url 'checklist' %}">{% translate "Moving checklist" %}</a>
+      <a href="{% url 'blog' %}">{% translate "Blog" %}</a>
+      <a href="{% url 'privacy' %}">{% translate "Privacy notice" %}</a>
+      <a href="{% url 'terms' %}">{% translate "Terms of use" %}</a>
+    </nav>
+    <div>
+      <strong class="footer-title">{% translate "Business hours" %}</strong>
+      <p>{% translate "Daily, 7 AM – 7 PM Pacific" %}</p>
+      <a href="{% url 'quote' %}">{% translate "Request a quote" %} ↗</a>
+    </div>
+  </div>
+</footer>

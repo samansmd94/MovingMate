@@ -15,8 +15,11 @@ def test_public_routes(client):
     page = client.get("/en/")
     assert page.status_code == 200
     for anchor in ("services", "areas", "process", "faq"):
-        assert f'href="/en/#{anchor}"'.encode() in page.content
         assert f'id="{anchor}"'.encode() in page.content
+        if anchor == "process":
+            assert f'href="/en/#{anchor}"'.encode() in page.content
+    for path in ("services", "service-areas", "faq"):
+        assert f'href="/en/{path}/"'.encode() in page.content
     assert b'href="/en/quote/"' in page.content
     assert client.get("/en/quote/").status_code == 200
     assert client.post("/quote/", {}).context["form"].errors

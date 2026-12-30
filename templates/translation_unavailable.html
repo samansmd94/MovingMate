@@ -7,7 +7,7 @@
 <body>
 <main>
 <h1>{% translate "Translation unavailable" %}</h1>
-<a href="{% url page %}">{% translate "Continue in English" %}</a>
+<a href="{{ english_url }}">{% translate "Continue in English" %}</a>
 <a href="{% url 'home' %}">{% translate "Home" %}</a>
 <a href="{% url 'quote' %}">{% translate "Get My Free Quote" %}</a>
 </main>

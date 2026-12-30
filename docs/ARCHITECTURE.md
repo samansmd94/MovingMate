@@ -33,3 +33,27 @@ English source strings use gettext, lazy labels, plural forms and shared templat
 The review registry in locale/reviews.json stores metadata only. For each locale and page, record the real reviewer, approved_at, source and catalog digests after qualified human review. Compute the source with apps.core.publication.revision over the ordered SHARED and SOURCES[page] paths rooted at BASE_DIR. Compute catalog with revision over the compiled django.mo path. A changed page or shared source invalidates the corresponding approvals. A changed catalog conservatively invalidates all its page approvals. A missing catalog, absent review or stale digest withholds the page in publication mode and offers an English equivalent. Development and the fictional demo permit drafts. Production currently exposes health only.
 
 Future CMS translations will use language-specific records with published source revisions, independent draft editing and review. Only publication of a changed source revision should trigger CMS staleness.
+
+## Phase 4 public content
+
+The public URL configuration supports services/, service-areas/, about/, contact/, pricing/, reviews/, faq/, moving-checklist/, blog/, privacy/ and terms/ under each language prefix. Services and cities use stable detail slugs. Blog articles require an explicitly published entry. Unknown slugs return 404. The production URL configuration remains health-only.
+
+The Page registry in apps/core/pages.py combines the existing service and city data with editorial copy. Shared templates under templates/public/ render the page, breadcrumbs, illustrations, related links and business sections. The homepage and FAQ share question data in apps/core/content.py. The language selector resolves allowlisted page identities and retains the detail slug. Publication checks bind the shared sources and compiled catalog to review records. Index signals exclude drafts, legal pages, empty blog and reviews, transactions and external-demo content.
+
+Configure approved business channels in apps/core/company.py using an E.164 North American phone, email and HTTPS links on the supported social domains. Empty channels are omitted. Future approved CAD ranges use label, low and high values. Verified reviews use text and source. No provider is connected. Phase 8 can replace code-managed records with published CMS revisions while retaining route identities and publication checks.
+
+## Phase 4.9 presentation boundaries
+
+The service and city guides in apps/core/guides.py extend the existing page registry. Shared templates render the guide, question, related links and estimate CTA. Published listings use the approved collection. Phase 4.10 adds a separate local draft listing. An empty collection links to the checklist. Internal editorial files are excluded from Docker builds. Future CMS imports must retain the review and publication boundary.
+
+The trust module validates approved review sets and eligible videos before rendering. Selected five-star sets require a full profile URL and an explicit selection label. Provider-supplied overall rating and count are independent of selected entries. Phase 11 must verify permitted API access, filtering, storage, cache duration, attribution and profile links. The current implementation does not request or store provider data.
+
+The development preview is mounted only with DEBUG on the local URL configuration and requires loopback access. It uses a labelled sample and an illustration. The production URL configuration remains health-only. Only approved, current, indexable equivalents receive self-canonicals and reciprocal alternates. External demo pages suppress both signals.
+
+## Phase 4.10 development content
+
+The shared landing template reads service and city guidance from apps/core/landing.py. The local editorial registry maps five known slugs to Markdown drafts. The reader renders plain paragraphs, headings and lists with Django escaping. Related links use named localized routes. A request cannot choose a filesystem path. The draft listing and homepage are separate from approved publication. The development homepage, blog and draft articles use noindex and omit canonical and alternate links. The external URL configuration cannot enable the local preview. Production remains health-only.
+
+## Phase 4.11 article localization
+
+English documents stay at docs/editorial/<slug>.md. The fa, pa and zh-hans subdirectories contain body-only Markdown using the same slug. The reader validates the draft and locale before opening a file. It omits the English source title and internal note. Gettext supplies the page title, summary and navigation. Only known internal destinations become links through Django URL reversing. Other link labels remain text. Shared templates escape all content. A missing localized file triggers a labelled English body with its own direction. Docker copies the drafts and excludes BRIEFS.md.

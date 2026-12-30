@@ -1,0 +1,52 @@
+{% load i18n %}
+<section class="page-section editorial split">
+  <div>
+    <h2>{% translate "Planning your move" %}</h2>
+    <p>{{ landing.1 }}</p><p>{{ landing.2 }}</p>
+    {% for example in examples %}<p>{{ example }}</p>{% endfor %}
+    <a class="btn" href="{% url 'quote' %}">{% translate "Get My Free Quote" %} ↗</a>
+  </div>
+  <aside>
+    <h3>{% translate "Before moving day" %}</h3>
+    <p>{{ landing.3 }}</p>
+    <a href="{% url 'checklist' %}">{% translate "Moving checklist" %} ↗</a>
+  </aside>
+</section>
+<section class="page-section editorial split">
+  <div>
+    <h2>{% translate "Moving day" %}</h2>
+    <p>{{ landing.4 }}</p>
+    {% if page.parent == "areas" %}
+    <h3>{% translate "What happens when the vehicle arrives?" %}</h3>
+    <p>{% translate "Meet the team at the agreed entrance and walk through anything that has changed. A piece of furniture may have been sold, a room might still be in use or the loading point may have moved. Let everyone know before the first item is carried out. At the other end, confirm the room names and where you want the largest pieces placed." %}</p>
+    {% endif %}
+    {% if local_question %}
+    <details><summary>{{ local_question.0 }}</summary><p>{{ local_question.1 }}</p></details>
+    <details><summary>{% translate "What if my moving date changes?" %}</summary>
+      <p>{% translate "Send the new date and any revised building access windows. Ask for availability and the estimate to be confirmed again." %}</p>
+    </details>
+    <details><summary>{% translate "Can I start before I have both addresses?" %}</summary>
+      <p>{% translate "Yes. Start with the area, the kind of property and the date you have in mind. Once you know the destination, update the plan with the access details and any changes to the inventory. The estimate and availability need to be confirmed separately." %}</p>
+    </details>
+    {% endif %}
+  </div>
+  <div>
+    <h2>{% translate "Pricing" %}</h2>
+    <p>{{ landing.5 }}</p>
+    <a href="{% url 'pricing' %}">{% translate "What affects the cost of your move?" %} ↗</a>
+  </div>
+</section>
+<section class="page-section editorial split">
+  <div>
+    <h2>{% translate "What to include in your estimate request" %}</h2>
+    <p>{% translate "Start with the stops, even if the exact addresses are still changing. Say whether you are moving within Metro Vancouver, elsewhere in British Columbia or between provinces. A second pickup, a storage stop or a delivery to a relative can change the order of the work. List the stops in the order you expect to visit them and mark any with a fixed time." %}</p>
+    <p>{% translate "Give us a working inventory rather than trying to count every small object. For example, a bedroom might have a bed, a dresser, two side tables and a few boxes. If a wardrobe is staying behind, leave it off the list. If the contents of a locker are coming with you, add them separately so they are not missed." %}</p>
+    <p>{% translate "Tell us which parts of the work you want to handle yourself. You might pack most rooms and ask for help with glassware, or arrange a separate collection for unwanted furniture. When you compare estimates, check that each one includes the same tasks, materials and number of stops. Ask for clarification if an item is missing." %}</p>
+  </div>
+  <div>
+    <h2>{% translate "How to coordinate access" %}</h2>
+    <p>{% translate "On each end of the move, picture the path from the vehicle to the room. A parking spot near the main entrance may still leave a long walk to the service elevator. If the loading door is around the corner, ask who can open it and where the team can wait without blocking a shared passage." %}</p>
+    <p>{% translate "If you are working with a property manager, ask what needs to be arranged in advance. Check the time available for loading, whether an elevator is shared and how to get help if a door is locked. Use an agreed private channel for sensitive information. A public estimate request only needs a description of the access conditions." %}</p>
+    <p>{% translate "Before the team arrives, decide who will answer questions at each address. If you are handling both ends yourself, allow time to travel between them. If a friend or colleague will receive the load, share a simple room plan and agree on how to reach you when a piece needs a different position." %}</p>
+  </div>
+</section>

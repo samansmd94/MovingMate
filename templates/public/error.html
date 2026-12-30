@@ -1,0 +1,25 @@
+{% load i18n static %}
+{% get_current_language as code %}{% get_current_language_bidi as rtl %}
+<!doctype html>
+<html lang="{{ code }}" dir="{% if rtl %}rtl{% else %}ltr{% endif %}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>{{ status }} | MoveMate</title>
+  <link rel="stylesheet" href="{% static 'css/foundation.css' %}?v=phase4-1">
+</head>
+<body>
+<main class="wrap narrow">
+  <section>
+    <p class="brand" dir="ltr">Move<span>Mate</span></p>
+    <p class="eyebrow">{{ status }}</p>
+    <h1>{{ message }}</h1>
+    <div class="actions">
+      <a class="btn" href="{% url 'home' %}">{% translate "Back to home" %}</a>
+      <a href="{% url 'contact' %}">{% translate "Contact" %}</a>
+    </div>
+  </section>
+</main>
+</body>
+</html>

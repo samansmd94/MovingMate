@@ -1,5 +1,5 @@
 from django.conf import settings
-from django.http import HttpResponseBadRequest, HttpResponseRedirect
+from django.http import Http404, HttpResponseBadRequest, HttpResponseRedirect
 from django.middleware.locale import LocaleMiddleware
 from django.shortcuts import render
 from django.urls import reverse
@@ -9,9 +9,23 @@ from django.utils.translation import gettext, gettext_noop
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_POST, require_safe
 
+from .editorial import DRAFT_PAGES, local_preview
+from .pages import CITY_LIST, SERVICES_LIST
+from .pages import PAGES as EDITORIAL_PAGES
 from .publication import available, published
 
-PAGES = ("home", "quote", "confirmation")
+PAGES = ("home", "quote", "confirmation", *EDITORIAL_PAGES)
+INDEXABLE = {"home", *EDITORIAL_PAGES} - {"privacy", "terms", "blog", "reviews"}
+
+
+def page_url(page):
+    if page in DRAFT_PAGES:
+        return reverse("article", args=[DRAFT_PAGES[page].slug])
+    if page in EDITORIAL_PAGES and EDITORIAL_PAGES[page].slug:
+        return reverse(page.split("_", 1)[0], args=[EDITORIAL_PAGES[page].slug])
+    return reverse(page)
+
+
 LANGUAGES = {
     "en": gettext_noop("English"),
     "fa": gettext_noop("Persian"),
@@ -51,6 +65,14 @@ class PublicLocaleMiddleware(LocaleMiddleware):
 
     def process_view(self, request, view, args, kwargs):
         page = request.resolver_match.url_name
+        if page in {"city", "service", "article"}:
+            page = f"{page}_{kwargs['slug']}"
+            if page in DRAFT_PAGES and local_preview(request):
+                request.public_page = page
+                request.choose_language = False
+                return None
+            if page not in EDITORIAL_PAGES:
+                raise Http404
         if page == "legacy_quote" and request.method == "POST":
             page = "quote"
         if page not in PAGES:
@@ -59,7 +81,9 @@ class PublicLocaleMiddleware(LocaleMiddleware):
         if not available(code, page):
             with translation.override("en"):
                 response = render(
-                    request, "translation_unavailable.html", {"page": page}
+                    request,
+                    "translation_unavailable.html",
+                    {"english_url": page_url(page)},
                 )
             response["Content-Language"] = "en"
             response["X-Robots-Tag"] = "noindex, nofollow"
@@ -70,8 +94,10 @@ class PublicLocaleMiddleware(LocaleMiddleware):
 
     def process_response(self, request, response):
         if getattr(request, "public_page", None):
-            if request.public_page != "home" or not published(
-                request.LANGUAGE_CODE, "home"
+            if (
+                (request.public_page == "home" and local_preview(request))
+                or request.public_page not in INDEXABLE
+                or not published(request.LANGUAGE_CODE, request.public_page)
             ):
                 response["X-Robots-Tag"] = "noindex, nofollow"
             patch_vary_headers(response, ["Cookie"])
@@ -108,10 +134,11 @@ def select_language(request):
         # Dismissal keeps the page language, regardless of the highlighted radio.
         code = request.POST.get("current", "en")
     page = request.POST.get("page")
-    if code not in LANGUAGES or page not in PAGES or not available(code, page):
+    draft = page in DRAFT_PAGES and local_preview(request)
+    if code not in LANGUAGES or not (draft or page in PAGES and available(code, page)):
         return HttpResponseBadRequest()
     with translation.override(code):
-        response = HttpResponseRedirect(reverse(page))
+        response = HttpResponseRedirect(page_url(page))
     return remember(response, code)
 
 
@@ -121,17 +148,28 @@ def public_context(request):
         return {}
     options = []
     alternates = []
+    preview = local_preview(request)
+    indexable = page in INDEXABLE and not (page == "home" and preview)
     for code, name in LANGUAGES.items():
         with translation.override(code):
-            option = {"code": code, "label": gettext(name), "url": reverse(page)}
-            if available(code, page):
+            option = {"code": code, "label": gettext(name), "url": page_url(page)}
+            if page in DRAFT_PAGES or available(code, page):
                 options.append(option)
-            if page == "home" and published(code, page):
+            if (
+                indexable
+                and published(code, page)
+                and not request.META.get("MOVEMATE_EXTERNAL_DEMO")
+            ):
                 alternates.append(option)
     return {
+        "local_preview": preview,
+        "footer_services": SERVICES_LIST,
+        "footer_cities": CITY_LIST,
         "languages": options,
         "alternates": alternates,
-        "canonical": request.build_absolute_uri(reverse(page))
-        if page == "home" and published(request.LANGUAGE_CODE, page)
+        "canonical": request.build_absolute_uri(page_url(page))
+        if indexable
+        and published(request.LANGUAGE_CODE, page)
+        and not request.META.get("MOVEMATE_EXTERNAL_DEMO")
         else "",
     }

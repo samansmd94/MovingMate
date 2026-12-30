@@ -1,0 +1,47 @@
+# Moving guides for Metro Vancouver
+
+All 15 briefs and five attached English drafts are AI-assisted editorial drafts awaiting owner and human review. Keep them out of published listings, indexing signals and sitemaps. Phase 4.10 permits five labelled development previews with localized card text and English bodies. Phase 4.11 adds the three localized body files per article. The proposed title doubles as the metadata title, with MoveMate as the suffix. Each final sentence in the description column is a suggested meta description. Use only rights-cleared original visuals with consent and no private details. Check the linked public pages for consistency, confirm operational facts with the owner and verify place-specific rules directly with the relevant building or authority before publication. No search volume is implied.
+
+| Working title and proposed slug | Audience, intent and candidate phrases | Questions and proposed headings | Practical contribution and suggested description | Related routes, verification and authentic visual |
+|---|---|---|---|---|
+| Vancouver moving checklist by handover date · [vancouver-moving-checklist](vancouver-moving-checklist.md) | Local renters and owners planning backwards. Vancouver moving checklist, key handover | When should I start? What if keys arrive late? Dates → access → final walk-through | Build a checklist around two handovers and a backup plan. | Residential moving, Vancouver, checklist. Verify access with managers. Blank two-date planner |
+| What changes a Vancouver moving estimate? · [vancouver-moving-costs](vancouver-moving-costs.md) | Households comparing estimates. Vancouver moving costs, moving estimate | Why do estimates differ? What is included? Inventory → access → comparison | Compare the same move across estimates using a scope worksheet. | Pricing, residential, Burnaby. Confirm scope with owner. Redacted sample worksheet |
+| Understanding hourly moving rates · hourly-moving-rates | Customers comparing billing methods. Hourly moving rates, travel time | When does time start? How are pauses handled? Clock → inclusions → questions | Ask about billing units, travel and waiting before comparing hourly offers. | Pricing, commercial, Surrey. Verify actual billing terms before examples. Blank timeline |
+| Packing fragile belongings · [packing-fragile-items](packing-fragile-items.md) | Self-packers protecting household items. Fragile packing, glassware | Which box? How much padding? Materials → layers → test | Pack a box of everyday dishes and check it before sealing. | Packing, specialty, Richmond. Check manufacturer guidance. Original box cross-section |
+| Packing supplies by room · packing-supplies | First-time movers preparing materials. Moving supplies, boxes | What do I need? What can I reuse? Sort → gather → replenish | Start with one room and adapt the supply list to what you actually use. | Packing, residential, Coquitlam. Check materials and reuse condition. Supplies flat lay |
+| Apartment and condo moving preparation · [apartment-condo-moving](apartment-condo-moving.md) | Building residents planning access. Apartment move, condo elevator booking | Who has access? What fits? Managers → measurements → loading | Plan the route from the unit to the vehicle at both buildings. | Residential, Vancouver and Burnaby. Verify building policies. Empty lift door |
+| Moving into a Vancouver condo · vancouver-condo-arrival | New condo residents planning arrival. Vancouver condo handover, move-in | Who meets the crew? What comes upstairs first? Keys → room plan → first night | Make a destination-only arrival plan for keys, access and essentials. | Residential, Vancouver. Confirm strata procedures. Anonymous room sketch |
+| Moving mistakes and fixes · moving-mistakes | Busy households troubleshooting. Moving mistakes, last-minute packing | Which errors matter? What can I fix today? Missing labels → blocked access → recovery | Spot five planning gaps and fix the ones that could delay your move. | Packing, Surrey, checklist. Verify operational examples. Corrected box labels |
+| Planning an office relocation · office-relocation-plan | Office coordinators organizing teams. Office relocation plan, business move | Who owns each task? Where does equipment go? Inventory → assignments → handover | Assign every department a destination and a contact before moving day. | Commercial, Richmond. Confirm IT and building procedures. Blank department plan |
+| Keeping work moving during relocation · office-move-continuity | Managers planning service continuity. Office move disruption, reopening | What must run first? What if a system fails? Priorities → test → recovery | Sequence workstations by reopening priority and plan a fallback. | Commercial, Vancouver. Check IT and business continuity advice. Test workstation |
+| Moving from BC to Alberta · bc-to-alberta-moving | Interprovincial households comparing dates. BC to Alberta movers, travel planning | How do dates align? What changes at destination? Handover → travel → arrival | Connect your two handovers with a separate household travel plan. | Long distance, storage, Coquitlam. Check provincial sources for any administrative details. Original route sketch |
+| Preparing for a long-distance move · [long-distance-preparation](long-distance-preparation.md) | Households coordinating delivery. Long-distance moving checklist, inventory | What travels with me? Who receives the load? Inventory → travel → handover | Build a shared inventory and an arrival plan for a move between cities. | Long distance, North Vancouver. Confirm handling and timing terms. Numbered cartons |
+| Moving in Vancouver rain · rainy-day-moving | Local movers preparing for wet conditions. Vancouver rainy move, wet boxes | Where can we stage? How do we keep floors clear? Forecast → shelter → arrival | Plan a dry staging area and a clear route between vehicle and home. | Packing, West Vancouver. Check current forecasts and surface care. Covered entrance |
+| Preparing large furniture · large-furniture-preparation | Customers checking fit. Moving large furniture, narrow stairs | Will it turn? Can it come apart? Measure → compare → discuss | Record dimensions and turns before asking about handling large pieces. | Specialty, Burnaby. Check manufacturer instructions and crew assessment. Measuring tape on a chair |
+| Choosing a moving company · choosing-a-mover | Prospective customers comparing providers. Reliable movers Vancouver, estimate questions | What should be in writing? How do I verify a claim? Scope → evidence → decision | Compare written terms, contact details and unanswered questions before booking. | Pricing, residential, Vancouver. Verify consumer guidance and provider credentials. Unbranded comparison sheet |
+
+The [content strategy](../CONTENT_SEO_STRATEGY.md) records research sources. Editorial approval requires fact-checking, permissions, a reviewed English source revision and separate translation reviews. Phase 8 can import approved records through its publication workflow.
+
+## Phase 4.11 reuse backlog
+
+Retain these former homepage passages for future editorial review. Compare with existing guides before reuse.
+
+### What kind of move are you planning?
+
+For a home move, start with the rooms you use every day. If you have a young child, you might want the bed and a few familiar things ready before the rest of the house. If you work from home, a desk and a chair may be the first pieces you need. Tell us what matters most at the new address so we can talk through the order of the move with you.
+
+A business move starts with the people who need to keep working. Ask each department what has to be in place when the doors open again. A reception team may need its counter and supplies first, while another team needs access to a shared printer. Share a floor plan and the name of the person coordinating the move at each location.
+
+If you are moving farther away, tell us when you expect to arrive and when someone can open the new property. These times can be different. A gap between them may mean you need to discuss temporary storage or have someone meet the load for you. Ask about the options before making your travel arrangements.
+
+### Choose where you need a hand
+
+You can start with one room. Perhaps you have packed the books and clothes but would like help with the dishes, or you have a large table that needs a careful look before it goes down the stairs. Describe the items and the work you want to do yourself. We can then discuss the packing materials and handling arrangements that make sense for your move.
+
+Before you put everything into boxes, set aside the things that will stay behind. If you are downsizing, you may want to arrange removal for an old cabinet or discuss storage for seasonal items. Ask about these separately so you can see how each choice affects your plan and your estimate.
+
+### Start with what you know
+
+You do not need to count every box before getting in touch. Start with the size of your home or office, the areas you are moving between and a date that works for you. If you are waiting for keys or an elevator reservation, say so. That helps us identify what still needs to be arranged.
+
+A short description of the route can be as useful as a list of furniture. Tell us if the loading area is around the corner, if there are steps before the elevator or if another person needs to open a gate. For a local move, check both addresses even when they are only a few streets apart.

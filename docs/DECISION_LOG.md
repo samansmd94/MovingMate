@@ -70,3 +70,29 @@ Use the current page language for dismissal. The English root remains the defaul
 ## Phase 3 acceptance decision
 
 On December 28, 2026, the owner accepted Phase 3 and corrective milestone 3.8 for local development after 24/24 acceptance checks and 5/5 corrective retests passed with no observations. Technical verification recorded 56 Django and three motion test passes. The [glossary](TRANSLATION_GLOSSARY.md) remains the contextual terminology reference. Persian terminology approval leaves all three catalogs in draft status until qualified review. Production security, performance, deployment and provider gates remain open. Phase 4 awaits separate authorization.
+
+## Phase 4 public website decisions
+
+Use stable English slugs in each locale and retain the accepted cinematic scene. Card titles open details while quote links remain direct. City chips open local guidance. The contact page uses the quote workflow until verified channels are configured. The checklist uses browser-only checkboxes and native printing. Prices, reviews and articles start empty. Legal drafts and empty editorial pages use noindex. These engineering choices await owner review. Production remains health-only.
+
+## Phase 4.9 decisions
+
+The owner accepted 30/30 original Phase 4 checks, including English and Persian print previews. The additional content work preserves the existing routes, cinematic design, quote flow and English staff interface. Use service-specific questions, local access guidance and a short planning sequence. The original Phase 4.9 decision suppressed unavailable reviews and videos and linked to the checklist. Phase 4.10 supersedes that decision for local development only.
+
+Use a development-only loopback preview for fictional examples. Use native video controls, local assets and deferred loading. Exclude the external demo from canonical and alternate signals. Defer structured data, live Google reviews, analytics and indexing until their later gates. No new dependency or migration was needed.
+
+## Phase 4.10 decisions
+
+The owner rejected Phase 4.9 at 6/20. Use the existing English drafts as the single source for the local reading view. Show three homepage articles and five listing cards. Translate interface text and summaries through gettext. Mark body text as English until reviewed localized articles exist. Use three neutral review layouts with empty aggregates and three illustrated video positions. Disable the profile and playback actions until eligible data exists.
+
+Keep the local preview separate from the published collection. The native server requires loopback. The loopback-bound Compose service explicitly opts in for private bridge traffic with a local host. No forwarded address is used. Retain the original external and production restrictions. Record rendered counts as editorial guidance and defer any live provider or publication decision.
+
+## Phase 4.11 decisions
+
+Phase 4.10 owner review passed 21/24 with three pending and zero failures. Remove both educational sections from the homepage and retain the passages in the editorial backlog. Store translated bodies by locale and stable slug. Keep interface text in gettext and use a labelled English fallback only for missing files. Keep every body in draft status. Use shared logical padding and the existing locale fonts. Explicitly select testing settings for container tests.
+
+## Phase 4 local acceptance decision
+
+December 30, 2026. The owner accepted Phase 4 and the final corrected states of 4.9, 4.10 and 4.11. Preserve the initial rejection and interim results alongside the [final acceptance](ACCEPTANCE_CRITERIA.md#phase-4-final-owner-acceptance). The 7/7 retest resolved the three pending checks. Keep translated articles and catalogs in draft status until qualified review and publication approval.
+
+Retain the separate application and testing roles. Use explicit testing settings for PostgreSQL regressions. Record the three missing staticfiles warnings without suppressing them. Verify collection and WhiteNoise delivery at deployment. Git closure is pending owner execution on `feature/phase-4-public-website`. Phase 5 awaits separate authorization.

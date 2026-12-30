@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Local component preview | MoveMate{% endblock %}
+{% block page_class %}public-page{% endblock %}
+{% block body %}
+<div class="wrap">
+  <h1>Local component preview</h1>
+  <p>Fictional review and illustration only. No customer data or provider connection.</p>
+  {% include "public/reviews.html" %}
+  {% include "public/videos.html" %}
+  <section class="page-section"><h2>Empty state</h2>
+  {% include "public/reviews.html" with reviews=None %}
+  </section>
+</div>
+{% endblock %}
