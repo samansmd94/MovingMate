@@ -1,4 +1,4 @@
-{% extends "base.html" %}{% load i18n %}
+{% extends "base.html" %}{% load i18n static %}
 {% block title %}{% translate "Request a free moving quote | MoveMate" %}{% endblock %}
 {% block description %}{% translate "Request a free moving quote from MoveMate." %}{% endblock %}
 {% block body %}
@@ -6,25 +6,40 @@
 <p class="eyebrow">{% if request.META.MOVEMATE_EXTERNAL_DEMO %}{% translate "MoveMate client demo" %}{% else %}{% translate "MoveMate local demo" %}{% endif %}</p>
 <h1>{% translate "Get a free quote" %}</h1>
 <p>{% translate "Use fictional details for this demo. Fields marked optional can wait until later." %}</p>
-<form id="quote-form" method="post" action="{% url 'quote' %}" novalidate class="panel grid gap-5 md:grid-cols-2">
+<form id="quote-form" method="post" action="{% url 'quote' %}" {% if photos_enabled %}enctype="multipart/form-data"{% endif %} novalidate class="panel grid gap-5 md:grid-cols-2">
 {% csrf_token %}
-{% if form.errors %}<input type="hidden" name="validated" value="1"><div class="wide errors" role="alert">{% translate "Please review the highlighted fields." %} {{ form.non_field_errors }}</div>{% endif %}
+<input type="hidden" name="submission_key" value="{{ submission_key }}">
+<h2 class="wide">{% translate "Contact information" %}</h2>
+{% if form.errors %}<input type="hidden" name="validated" value="1"><div class="wide errors" role="alert" tabindex="-1" autofocus>{% translate "Please review the highlighted fields." %} {{ form.non_field_errors }}
+{% for field in form %}{% if field.errors %}<a href="#{{ field.id_for_label }}">{{ field.label }}</a> {% endif %}{% endfor %}</div>{% endif %}
 {% for field in form %}
+{% if field.name == 'moving_date' %}<h2 class="wide">{% translate "Moving information" %}</h2>{% endif %}
 {% if field.name == 'acknowledge' %}
+{% if photos_enabled %}
+<div class="wide">
+<label for="photos">{% translate "Photos" %}<small>{% translate "Optional" %}</small></label>
+<p id="photo-help">{% translate "Choose up to 10 JPEG, PNG or WebP photos, up to 5 MB each. HEIC is not supported." %}</p>
+<p>{% translate "Photos help staff assess the items you want to move. Avoid personal documents." %}</p>
+{% if reselect %}<p role="alert">{% translate "Please select your photos again." %}</p>{% endif %}
+<input type="file" id="photos" name="photos" aria-describedby="photo-help" accept="image/jpeg,image/png,image/webp" multiple>
+<p role="status" id="photo-count"></p><ul id="photo-list" data-remove="{% translate 'Remove' %}"></ul>
+</div>
+{% endif %}
 <div class="wide">
 <p id="privacy"><strong><a href="{% url 'privacy' %}">{% translate "Demo privacy notice" %}</a></strong> · {% translate "Your details are stored in the demo database for review. No marketing signup or automatic emails. Use sample information only." %}</p>
-<label class="consent">{{ field }} {{ field.label }}</label>{{ field.errors }}
+<label class="consent" for="{{ field.id_for_label }}">{{ field }} {{ field.label }}</label>{{ field.errors }}
 </div>
 {% else %}
 <div {% if field.name == 'moving_details' %}class="wide"{% endif %}>
 <label for="{{ field.id_for_label }}">{{ field.label }}<small>{% if field.field.required %}{% translate "Required" %}{% else %}{% translate "Optional" %}{% endif %}</small></label>
 {{ field }}
-{% if field.name == 'moving_date' %}<small>{% translate "Choose today or a future date in Vancouver." %}</small>{% endif %}
+{% if field.name == 'moving_date' %}<small id="date-help">{% translate "Choose today or a future date in Vancouver." %}</small>{% endif %}
 {{ field.errors }}
 </div>
 {% endif %}
 {% endfor %}
-<button class="btn wide">{% translate "Submit quote request" %} ↗</button>
+<button class="btn wide" data-busy="{% translate 'Submitting…' %}">{% translate "Submit quote request" %} ↗</button>
 </form>
+<script type="module" src="{% static 'quote.js' %}"></script>
 </section>
 {% endblock %}

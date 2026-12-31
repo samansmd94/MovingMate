@@ -1360,3 +1360,63 @@ msgstr "ਸੂਬਾ ਬਦਲਣ ਨਾਲ ਸੰਪਰਕ ਦਾ ਸਮਾਂ 
 
 msgid "For an extra stop, check whether you need to bring keys, reserve an elevator or arrange access with a third person. Include the stop in the itinerary even if you are collecting only one piece."
 msgstr "ਵਾਧੂ ਫੇਰੇ ਲਈ ਵੇਖੋ ਕਿ ਚਾਬੀ, ਲਿਫਟ ਦੀ ਬੁਕਿੰਗ ਜਾਂ ਕਿਸੇ ਹੋਰ ਨਾਲ ਤਾਲਮੇਲ ਚਾਹੀਦਾ ਹੈ। ਇੱਕ ਚੀਜ਼ ਲਈ ਵੀ ਇਹ ਥਾਂ ਯੋਜਨਾ ਵਿੱਚ ਲਿਖੋ।"
+
+msgid "Contact information"
+msgstr "ਸੰਪਰਕ ਜਾਣਕਾਰੀ"
+
+msgid "Moving information"
+msgstr "ਸ਼ਿਫਟਿੰਗ ਦੀ ਜਾਣਕਾਰੀ"
+
+msgid "Photos"
+msgstr "ਤਸਵੀਰਾਂ"
+
+msgid "Choose up to 10 JPEG, PNG or WebP photos, up to 5 MB each. HEIC is not supported."
+msgstr "JPEG, PNG ਜਾਂ WebP ਵਿੱਚ ਵੱਧ ਤੋਂ ਵੱਧ 10 ਤਸਵੀਰਾਂ ਚੁਣੋ। ਹਰ ਤਸਵੀਰ 5 MB ਤੱਕ ਹੋਵੇ। HEIC ਨਹੀਂ ਚੱਲਦਾ।"
+
+msgid "Photos help staff assess the items you want to move. Avoid personal documents."
+msgstr "ਤਸਵੀਰਾਂ ਨਾਲ ਟੀਮ ਨੂੰ ਸਮਾਨ ਦਾ ਅੰਦਾਜ਼ਾ ਲਾਉਣ ਵਿੱਚ ਮਦਦ ਮਿਲਦੀ ਹੈ। ਨਿੱਜੀ ਕਾਗਜ਼ਾਂ ਦੀਆਂ ਤਸਵੀਰਾਂ ਨਾ ਭੇਜੋ।"
+
+msgid "Please select your photos again."
+msgstr "ਕਿਰਪਾ ਕਰਕੇ ਤਸਵੀਰਾਂ ਮੁੜ ਚੁਣੋ।"
+
+msgid "Remove"
+msgstr "ਹਟਾਓ"
+
+msgid "Submitting…"
+msgstr "ਭੇਜ ਰਹੇ ਹਾਂ…"
+
+msgid "Remove control characters from the name."
+msgstr "ਨਾਂ ਵਿੱਚੋਂ ਕੰਟਰੋਲ ਅੱਖਰ ਹਟਾਓ।"
+
+msgid "The request is too large. Select fewer photos."
+msgstr "ਬੇਨਤੀ ਦਾ ਆਕਾਰ ਵੱਡਾ ਹੈ। ਘੱਟ ਤਸਵੀਰਾਂ ਚੁਣੋ।"
+
+msgid "Too many attempts. Please try again later."
+msgstr "ਬਹੁਤ ਵਾਰ ਕੋਸ਼ਿਸ਼ ਕੀਤੀ ਹੈ। ਕੁਝ ਸਮੇਂ ਬਾਅਦ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
+
+msgid "Select up to 10 photos and try again."
+msgstr "ਵੱਧ ਤੋਂ ਵੱਧ 10 ਤਸਵੀਰਾਂ ਚੁਣ ਕੇ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
+
+msgid "Each photo must be between 1 byte and 5 MB."
+msgstr "ਹਰ ਤਸਵੀਰ ਦਾ ਆਕਾਰ 1 ਬਾਈਟ ਤੋਂ 5 MB ਤੱਕ ਹੋਵੇ।"
+
+msgid "The photo could not be read."
+msgstr "ਤਸਵੀਰ ਪੜ੍ਹੀ ਨਹੀਂ ਜਾ ਸਕੀ।"
+
+msgid "Use photos up to 24 megapixels and 8192 pixels per side."
+msgstr "ਤਸਵੀਰ ਵੱਧ ਤੋਂ ਵੱਧ 24 ਮੈਗਾਪਿਕਸਲ ਅਤੇ ਹਰ ਪਾਸੇ 8192 ਪਿਕਸਲ ਤੱਕ ਹੋਵੇ।"
+
+msgid "Animated photos are not supported."
+msgstr "ਐਨੀਮੇਟਿਡ ਤਸਵੀਰਾਂ ਮਨਜ਼ੂਰ ਨਹੀਂ ਹਨ।"
+
+msgid "Choose a smaller photo."
+msgstr "ਛੋਟੀ ਤਸਵੀਰ ਚੁਣੋ।"
+
+msgid "Use a valid JPEG, PNG or WebP photo."
+msgstr "ਸਹੀ JPEG, PNG ਜਾਂ WebP ਤਸਵੀਰ ਚੁਣੋ।"
+
+msgid "This form has expired or was already used. Review your details to start a new request."
+msgstr "ਇਸ ਫਾਰਮ ਦੀ ਮਿਆਦ ਮੁੱਕ ਗਈ ਹੈ ਜਾਂ ਇਹ ਪਹਿਲਾਂ ਵਰਤਿਆ ਗਿਆ ਹੈ। ਨਵੀਂ ਬੇਨਤੀ ਲਈ ਵੇਰਵੇ ਜਾਂਚੋ।"
+
+msgid "The proposed retention period is 12 months for quotes and 90 days for photos and future chat history. Local staff can access optional photos for 90 days. Automated deletion is not active. The external demo does not accept photos."
+msgstr "ਅੰਦਾਜ਼ੇ ਦੀਆਂ ਬੇਨਤੀਆਂ ਲਈ 12 ਮਹੀਨੇ ਅਤੇ ਤਸਵੀਰਾਂ ਤੇ ਭਵਿੱਖ ਦੀ ਚੈਟ ਲਈ 90 ਦਿਨ ਦੀ ਮਿਆਦ ਸੁਝਾਈ ਗਈ ਹੈ। ਸਥਾਨਕ ਟੀਮ 90 ਦਿਨ ਤੱਕ ਤਸਵੀਰਾਂ ਵੇਖ ਸਕਦੀ ਹੈ। ਆਪਣੇ ਆਪ ਮਿਟਾਉਣਾ ਚਾਲੂ ਨਹੀਂ ਹੈ। ਬਾਹਰੀ ਡੈਮੋ ਤਸਵੀਰਾਂ ਨਹੀਂ ਲੈਂਦਾ।"

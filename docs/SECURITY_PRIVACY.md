@@ -39,3 +39,13 @@ Development drafts and neutral placeholders require DEBUG and the local URL conf
 ## Phase 4.11 checks
 
 Tests rejected unknown slugs, traversal attempts, unsupported locales and nonlocal requests. The reader escaped HTML and withheld unsafe link destinations. The private bridge opt-in still requires development settings, DEBUG, a local host and an eligible peer. External and production routing exclude drafts. The bootstrap script declares NOCREATEDB for the application role and CREATEDB for movemate_test. Both are non-superusers without CREATEROLE. Verify the running cluster separately.
+
+## Phase 5 photos and privacy
+
+Local development accepts up to ten JPEG, PNG or WebP images. Each original is 1–5,000,000 bytes, up to 50,000,000 bytes combined. The multipart limit is 51,000,000 bytes, including overhead. Django uses temporary file uploads and a separate 64 KiB non-file limit. The process-local multipart limit is 30 attempts per hour. This shared limit needs distributed abuse controls before release.
+
+Pillow checks the actual format and frames, verifies and decodes each image independently, rejects dimensions above 8192 per side or 24 million pixels and preserves its decompression protections. Orientation is corrected and the result is flattened onto white, resized within 2400 × 2400 and encoded as a fresh JPEG up to 5 MB. No original filename, EXIF, location data or comment is persisted. Re-encoding does not replace malware scanning.
+
+Private storage uses owner-only directories and files, UUID names, exclusive creation and no-follow descriptor-relative access. Staff downloads require an authenticated active staff member, matching quote and attachment, unexpired metadata and a matching regular file. Responses are private, no-store, nosniff downloads. External demo rejects multipart requests and retains its existing shared limit. Production remains health-only.
+
+The quote deadline uses 12 calendar months in Vancouver. Photo access expires after 90 days. Both periods are settings. No automatic deletion is enabled. Reconciliation defaults to reporting missing references, unreferenced JPEGs older than 24 hours and expired submission keys. The explicit local --apply option deletes only those orphans and expired keys. A PostgreSQL advisory lock excludes active photo submissions. Referenced photos and quotes require a separately approved purge process with legal-hold checks and recoverable storage deletion.

@@ -94,7 +94,8 @@ def test_fresh_home_and_dismissal(client, code):
 def test_quote_switch_and_submit(code):
     client = Client(enforce_csrf_checks=True)
     path = f"/{code}/quote/"
-    token = client.get(path).cookies["csrftoken"].value
+    page = client.get(path)
+    token = page.cookies["csrftoken"].value
     data = {
         "full_name": "Fictional Customer",
         "email": "fictional@example.test",
@@ -105,6 +106,7 @@ def test_quote_switch_and_submit(code):
         "moving_details": "Two boxes",
         "acknowledge": "on",
         "csrfmiddlewaretoken": token,
+        "submission_key": page.context["submission_key"],
     }
     switched = client.post(path, {**data, "language": code})
     assert switched.status_code == 200 and not QuoteRequest.objects.exists()

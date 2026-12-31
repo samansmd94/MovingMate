@@ -157,3 +157,22 @@ All seven final corrective checks passed.
 7. Expanded pages had no mobile clipping or horizontal overflow.
 
 The owner-local Docker and PostgreSQL checks passed. The [technical record](PROJECT_STATUS.md#phase-4-closure) covers 111 Django passes, three non-blocking staticfiles warnings, three motion passes and 20 successful localized article routes. Git closure awaits the owner. Phase 5 requires separate authorization.
+
+## Phase 5 owner review
+
+1. Check the single-page form in all four languages and at phone width. Switch languages mid-form and verify text preservation and photo reselection.
+2. Submit fictional details with and without photos. Try invalid dates, phone numbers, unsupported files and oversized attachments.
+3. Check confirmation and the staff reference, details, photo download and status change. Repeat a submission with the same form key and check that only one lead exists.
+4. Verify the container checks in README, including the private volume after recreation. Confirm the public homepage, carousel and external restrictions remain intact.
+
+The owner passed 29/29 checks with zero failures and zero pending. Container verification passed. The original review raised one staff ordering observation.
+
+## Phase 5.10 focused owner retest
+
+1. Confirm every New quote precedes every Contacted quote in the unfiltered list.
+2. Submit a fictional quote and confirm it appears first among New requests.
+3. Mark it Contacted and reopen the list. Confirm it follows all remaining New requests and sits in the Contacted group according to its original submission time.
+
+**December 31, 2026 — 3/3 PASS.** The owner confirmed all three behaviors above. The ordering observation is resolved. There were zero failures, zero pending checks and no additional observations.
+
+The combined result is **32/32** across the original and corrective reviews. The nine implementation milestones and Phase 5.10 are accepted for local development. The [final verification record](PROJECT_STATUS.md#phase-5-closure) distinguishes the 133 native PostgreSQL passes from the earlier 132 Docker passes and three warnings. Git closure remains pending. Phase 6 requires separate authorization.

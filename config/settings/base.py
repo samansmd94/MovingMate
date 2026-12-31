@@ -13,6 +13,7 @@ INSTALLED_APPS = [
     "rest_framework",
     "apps.core.apps.CoreConfig",
     "apps.quotes.apps.QuotesConfig",
+    "apps.notifications",
     "apps.dashboard",
     "apps.accounts.apps.AccountsConfig",
 ]
@@ -21,6 +22,7 @@ MIDDLEWARE = [
     "django.contrib.sessions.middleware.SessionMiddleware",
     "apps.core.localization.PublicLocaleMiddleware",
     "django.middleware.common.CommonMiddleware",
+    "apps.quotes.limits.UploadBoundary",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
@@ -75,5 +77,13 @@ STATIC_URL = "/static/"
 STATICFILES_DIRS = [BASE_DIR / "static"]
 STATIC_ROOT = BASE_DIR / "staticfiles"
 MEDIA_ROOT = BASE_DIR / "private-media"
+QUOTE_PHOTOS_ENABLED = False
+QUOTE_RETENTION_MONTHS = 12
+PHOTO_RETENTION_DAYS = 90
+QUOTE_UPLOADS_PER_HOUR = 30
+FILE_UPLOAD_HANDLERS = ["django.core.files.uploadhandler.TemporaryFileUploadHandler"]
+DATA_UPLOAD_MAX_MEMORY_SIZE = 64 * 1024
+DATA_UPLOAD_MAX_NUMBER_FILES = 10
+DATA_UPLOAD_MAX_NUMBER_FIELDS = 20
 EMAIL_BACKEND = "django.core.mail.backends.dummy.EmailBackend"
 PAID_INTEGRATIONS_ENABLED = False

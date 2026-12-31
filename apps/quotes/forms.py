@@ -1,3 +1,5 @@
+import unicodedata
+
 import phonenumbers
 from django import forms
 from django.core.validators import RegexValidator
@@ -66,11 +68,14 @@ class QuoteForm(forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        self.fields["acknowledge"].widget.attrs["aria-describedby"] = "privacy"
+        self.fields["moving_date"].widget.attrs["aria-describedby"] = "date-help"
         for field in self.fields.values():
             if field.required:
                 field.error_messages["required"] = _("This field is required.")
         for name in (
             "full_name",
+            "email",
             "pickup_address",
             "dropoff_address",
             "moving_details",
@@ -84,6 +89,16 @@ class QuoteForm(forms.ModelForm):
             "Enter a valid email address."
         )
         self.fields["moving_date"].error_messages["invalid"] = _("Enter a valid date.")
+
+    def clean_full_name(self):
+        name = self.cleaned_data["full_name"]
+        if any(unicodedata.category(char) == "Cc" for char in name):
+            raise forms.ValidationError(_("Remove control characters from the name."))
+        return name
+
+    def clean_email(self):
+        local, domain = self.cleaned_data["email"].rsplit("@", 1)
+        return f"{local}@{domain.lower()}"
 
     def clean_phone(self):
         phone = self.cleaned_data["phone"]

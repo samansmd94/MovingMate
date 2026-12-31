@@ -32,6 +32,7 @@ def test_quote_confirmation(client):
     response = client.post(
         "/quote/",
         {
+            "submission_key": client.get("/en/quote/").context["submission_key"],
             "full_name": "Demo Customer",
             "email": "demo@example.test",
             "phone": "604-555-0100",
@@ -52,6 +53,7 @@ def test_staff_workflow(client, django_user_model):
     client.post(
         "/quote/",
         {
+            "submission_key": client.get("/en/quote/").context["submission_key"],
             "full_name": "Demo Customer",
             "email": "demo@example.test",
             "phone": "604-555-0100",

@@ -20,7 +20,7 @@ RUN python manage.py compilemessages -l fa -l pa -l zh_Hans
 COPY --from=assets /build/static/css/foundation.css ./static/css/foundation.css
 COPY --from=assets /build/static/motion/ ./static/motion/
 RUN useradd --system --uid 10001 --create-home movemate \
-    && install -d -m 0700 -o movemate /tmp/movemate-tool-cache
+    && install -d -m 0700 -o movemate /tmp/movemate-tool-cache /app/private-media
 ENV RUFF_CACHE_DIR=/tmp/movemate-tool-cache/ruff \
     PYTEST_ADDOPTS="-o cache_dir=/tmp/movemate-tool-cache/pytest"
 USER movemate

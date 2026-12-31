@@ -14,3 +14,7 @@ Keep secrets server-side. Validate enabled providers at startup or through expli
 Google Places review coverage and Business Profile API access must be verified before depending on eligible five-star results. If the authorized source cannot support the requested experience, propose keeping the empty state or linking to the verified profile for owner approval.
 
 - [Google Places display policies](https://developers.google.com/maps/documentation/places/web-service/policies)
+
+## Phase 5 boundaries
+
+Manual address fields remain independent of provider credentials. Future Places suggestions must preserve manual input and require explicit activation. Phase 6 can consume pending customer and staff intents by quote ID and kind. Recipient resolution, retries and dispatch remain separate. No live integrations are active.

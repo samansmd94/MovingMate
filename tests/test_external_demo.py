@@ -68,6 +68,15 @@ def test_missing_secret(monkeypatch, key):
 
 def test_restricted_routes(demo, settings):
     assert not settings.DEBUG and not settings.PAID_INTEGRATIONS_ENABLED
+    assert not settings.QUOTE_PHOTOS_ENABLED
+    assert b'name="photos"' not in demo.get("/en/quote/").content
+    assert demo.post("/en/quote/", {"photos": "sample"}).status_code == 415
+    assert (
+        demo.get(
+            "/staff/00000000-0000-0000-0000-000000000000/photos/00000000-0000-0000-0000-000000000000/"
+        ).status_code
+        == 404
+    )
     assert settings.CSRF_TRUSTED_ORIGINS == [f"https://{HOST}"]
     for path in ("/staff/", "/staff/login/", "/staff/logout/", "/admin/"):
         assert demo.get(path).status_code == 404
@@ -98,7 +107,8 @@ def test_restricted_routes(demo, settings):
 
 @pytest.mark.django_db
 def test_demo_quote_and_limit(demo):
-    token = demo.get("/en/quote/").cookies["csrftoken"]
+    page = demo.get("/en/quote/")
+    token = page.cookies["csrftoken"]
     assert token["secure"]
     data = {
         "full_name": "Demo Customer",
@@ -107,6 +117,7 @@ def test_demo_quote_and_limit(demo):
         "moving_date": timezone.localdate() + timedelta(days=14),
         "acknowledge": "on",
         "csrfmiddlewaretoken": token.value,
+        "submission_key": page.context["submission_key"],
     }
 
     def submit(origin, path="/quote/"):

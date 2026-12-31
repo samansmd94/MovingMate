@@ -1,4 +1,5 @@
 from os import environ
+from tempfile import TemporaryDirectory
 from uuid import uuid4
 
 from django.core.exceptions import ImproperlyConfigured
@@ -31,6 +32,9 @@ DATABASES = {
 }
 
 ROOT_URLCONF = "config.demo_urls"
+QUOTE_PHOTOS_ENABLED = True
+_test_media = TemporaryDirectory(prefix="movemate-test-")
+MEDIA_ROOT = _test_media.name
 LANGUAGE_COOKIE_SECURE = False
 ALLOW_TRANSLATION_DRAFTS = True
 

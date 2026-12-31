@@ -17,6 +17,7 @@ static/motion/
 .phase49-evidence/
 .phase410-evidence/
 .phase411-evidence/
+.phase5-evidence/
 *.mo
 staticfiles/
 private-media/

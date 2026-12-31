@@ -25,3 +25,11 @@ Use atomic transactions for quote creation, content approval, status changes wit
 ## Phase 3 quote locale
 
 Migration quotes.0003_submission_language adds a seven-character submission_language with an English default. Existing quotes retain their internal UUIDs, customer references, details, statuses and timestamps. Successful submissions store the active locale for future notifications. Switching languages creates no quote. The confirmation lookup stays session-bound and the staff interface remains English.
+
+## Phase 5 additive schema
+
+quotes.0004_submission_quoteattachment creates Submission and QuoteAttachment. notifications.0001_initial depends on it and creates NotificationIntent. No historical quote is rewritten or assigned new consent, files or intents. New submissions record demo-v2 and the acknowledgement time. The existing UUID, MM reference collision logic and status constraints remain in place.
+
+Submission has a keyed SHA-256 digest as primary key, a keyed payload digest, an indexed expiry and one unique quote FK with cascade. The signed form token expires 24 hours after issue. The stored key expires 24 hours after acceptance. A fresh form permits an independent request. The digest includes normalized fields, locale and ordered original image hashes. Filename and declared MIME type are ignored. Reusing an accepted key with a different valid payload yields 409.
+
+Attachment UUIDs and private storage UUIDs are independent. The storage key is unique. The quote FK is indexed and protects the quote from deletion while attachments remain. Size and JPEG type have database checks. Creation and indexed expiry support later retention. Notification intents have an indexed quote FK with cascade, a unique quote/kind pair, a kind check and a state/creation index. Customer locale follows the submission. Staff uses English.

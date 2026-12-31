@@ -88,3 +88,7 @@ docker compose down
 ```
 
 On first initialization, expect the packaged hook to be sourced and the database to become healthy. Expect all 18 tests to pass, pytest and Ruff to report no cache permission diagnostics, and HTTP health to return `{"status":"ok"}`. The final command retains the new volume for regular development.
+
+## Phase 5 private storage
+
+Compose mounts private_photos at /app/private-media. The image prepares the directory for the non-root movemate account with mode 0700. Keep it outside static collection and all public routes. Verify ownership and persistence after recreating only the web service. The test profile uses an isolated temporary directory. Phase 14 must enforce the multipart cap at the proxy, validate shared private storage, monitor disk and decoder resource use, and verify static delivery. Never expose the development profile publicly.

@@ -238,7 +238,7 @@ PAGES.update(
                     "A cookie remembers your language for 365 days. Your session links the confirmation page to your request. The reference alone cannot open a confirmation."
                 ),
                 _(
-                    "The proposed retention period is 12 months for quotes and 90 days for future photos and chat history. Automated deletion is not active. Photo uploads and chat are not available."
+                    "The proposed retention period is 12 months for quotes and 90 days for photos and future chat history. Local staff can access optional photos for 90 days. Automated deletion is not active. The external demo does not accept photos."
                 ),
             ),
         ),

@@ -18,7 +18,7 @@ Open decisions include MFA package selection, final provider contracts, competit
 - Published source revisions trigger translation staleness assessment. Unpublished edits leave public snapshots intact. Defer public stale-content and SEO policy to Phase 3.
 - Audit orchestration must preserve dependency direction from presentation to domain.
 - Approved provisional retention is 12 months for quotes and 90 days each for chats and photos. The 30-day backup expiration remains proposed. Destructive production retention requires business and privacy approval.
-- For Phase 5, the proposed file cap is 5,000,000 bytes per photo and ten photos. The aggregate cap remains pending.
+- For Phase 5, the proposed file cap is 5,000,000 bytes per photo and ten photos. The aggregate cap was pending at this decision. Phase 5 subsequently set 50,000,000 bytes of original photos and 51,000,000 bytes for the multipart request.
 
 ### Phase 1.1 decisions
 
@@ -96,3 +96,11 @@ Phase 4.10 owner review passed 21/24 with three pending and zero failures. Remov
 December 30, 2026. The owner accepted Phase 4 and the final corrected states of 4.9, 4.10 and 4.11. Preserve the initial rejection and interim results alongside the [final acceptance](ACCEPTANCE_CRITERIA.md#phase-4-final-owner-acceptance). The 7/7 retest resolved the three pending checks. Keep translated articles and catalogs in draft status until qualified review and publication approval.
 
 Retain the separate application and testing roles. Use explicit testing settings for PostgreSQL regressions. Record the three missing staticfiles warnings without suppressing them. Verify collection and WhiteNoise delivery at deployment. Git closure is pending owner execution on `feature/phase-4-public-website`. Phase 5 awaits separate authorization.
+
+## Phase 5 decisions
+
+Use Pillow 13.0.0 for raster verification and metadata-free re-encoding. Existing dependencies lacked image decoders. Track security updates. Use a one-day signed form key, ordered content fingerprints, a browser-session scope and PostgreSQL advisory locks. Keep image staging separate from durable storage. The new private volume is development-only. Require explicit review before destructive retention jobs. The external profile remains photo-free and staff-free.
+
+## Phase 5.10 staff ordering
+
+Keep priority local to the staff dashboard. The existing creation-time and primary-key ordering across both statuses allowed newer Contacted requests to precede New requests. Use an explicit status rank, then descending creation time and descending primary key for ties. Apply this order before limiting results. The owner passed 29/29 Phase 5 checks and reported one ordering observation. The owner accepted the correction on December 31, 2026 with 3/3 checks passed and no further observations. The exact third-row placement was never independently reproduced. The combined 32/32 result completes local Phase 5 acceptance. Git closure awaits the owner. Phase 6 requires separate authorization.

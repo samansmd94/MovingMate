@@ -1,6 +1,6 @@
 # Project status
 
-Phase 0 and its handover were accepted. See [Phase 4 closure](#phase-4-closure) for the current checkpoint and the [production roadmap review](#production-roadmap-review) for the longer plan. The earlier sections record historical verification results.
+Phase 0 and its handover were accepted. See [Phase 5 closure](#phase-5-closure) for the current checkpoint and the [production roadmap review](#production-roadmap-review) for the longer plan. The earlier sections record historical verification results.
 
 ## Foundation
 
@@ -225,3 +225,53 @@ The owner verified these privileges on the running database. No privilege change
 Publication requires qualified human translation and editorial review, verified company contact and operating details, approved pricing and legal copy, and explicit release approval. Reviews require genuine provider data and verified Google Business Profile integration. Customer videos require consent, captions and transcripts. No provider activation or paid service is authorized.
 
 Remaining work includes advanced quotes and notifications, staff MFA and operational security, Phase 8 CMS integration, production SEO, indexing and structured data, accessibility and performance verification, deployment and static delivery. Local acceptance covers the development website.
+
+## Phase 5 verification
+
+December 30, 2026. Started from clean main at 34b1426, matching origin/main. The sandbox denied creation of the feature branch lock. Changes remain unstaged. At that checkpoint, Phase 5 was partially complete pending Docker verification and owner acceptance. Phase 6 requires separate authorization.
+
+The audit, multilingual form, private storage, image processing, submission service, notification intents, staff integration and security checks are implemented. PostgreSQL 17.12 applied both migrations. A field-by-field comparison preserved all eight historical quotes. The new tables were empty after migration. The existing movemate role has no CREATEDB, SUPERUSER or CREATEROLE. movemate_test has CREATEDB only among these privileges.
+
+The focused quote and external tests passed 32/32. The first full run had 131 passes and one outdated installed-app assertion. After adding notifications to the expected set, the explicit testing-settings suite passed 132/132 in 2.95 seconds. Three motion tests passed. Django checks, migration consistency, migration application, Ruff, frontend build, locked installation, gettext and whitespace checks passed. npm reported an HTTP proxy warning and gettext reported missing human reviewer metadata. A private reconciliation dry run reported zero missing files, orphans and expired keys.
+
+Browser checks covered English at 1440 × 900, Punjabi at 768 × 1024, Chinese at 390 × 844 and Persian at 320 × 740. The sampled forms had no horizontal overflow. Keyboard navigation, selection and removal, validation, language switching and a Persian fictional confirmation worked. The homepage displayed its canvas and seven service cards. Six captures are in .phase5-evidence/. Staff retrieval was tested through Django rather than the browser.
+
+Compose configuration passed. Docker socket permission denied blocked image, container health and volume recreation verification. The local external-demo tests used the isolated test database. No public tunnel, paid service or live provider was used.
+
+## Phase 5.10 staff ordering retest
+
+December 31, 2026. The owner passed 29/29 Phase 5 checks with zero failures and zero pending checks. At the original review, one observation remained open. A new fictional quote appeared in the third dashboard row. The owner requested a focused ordering retest. Phase 6 requires separate authorization.
+
+### Owner-local Phase 5 verification
+
+Docker built both images in 46.3 seconds across 36/36 steps. PostgreSQL and web were healthy. Django reported zero issues, migration consistency showed no changes and all quote and notification migrations applied. The owner ran `docker compose exec web pytest --ds=config.settings.testing -q --tb=short` with 132 passes and three warnings in 4.14 seconds. The warnings concerned the absent /app/staticfiles/ directory in external-demo middleware tests. They remain non-blocking locally. Production still requires static collection and WhiteNoise delivery checks. The earlier native run passed 132 tests without warnings and the motion suite passed 3/3.
+
+The owner verified that movemate lacks CREATEDB, SUPERUSER and CREATEROLE. movemate_test has CREATEDB only among these privileges. The movingmate_private_photos volume was mounted at /app/private-media with movemate ownership and mode 0700. The recreated web container became healthy in 13.9 seconds and the same private image remained downloadable. The reconciliation dry run found zero missing files, orphans and expired keys at that time. The observed NotificationIntent count was two. External expenditure was CAD $0.
+
+### Correction and verification
+
+The staff list relied on the model's descending created_at and primary key order across both statuses. It had no status priority. The template iterates the queryset directly. The status update preserves created_at. The new staff-only ORM order ranks New before Contacted, then sorts each group by original created_at descending and primary key descending. It runs before the 50-row limit and retains status filters and attachment counts. No migration or record update is required.
+
+Django checks, targeted Ruff lint and format checks and Git whitespace checks passed. Compiling the dashboard query with the PostgreSQL backend confirmed CASE, descending created_at and id, then LIMIT 50. The focused database-independent tests passed 23 with 12 deselected. The four selected staff and confirmation tests stopped during setup with one warning because PostgreSQL refused connections at 127.0.0.1:55432. At that checkpoint, the new priority regression and full 133-test suite required a running database. The earlier owner-local results above predate this correction.
+
+Production still requires MFA, approved retention and privacy procedures, distributed rate limits, deployment and static delivery verification. Notification dispatch and retries remain future work.
+
+## Phase 5 closure
+
+December 31, 2026. All nine implementation milestones and the Phase 5.10 correction are complete and owner-accepted for local development. The original 29/29 review and 3/3 corrective retest give **32/32 passed**, zero failures, zero pending and no remaining observations. No Phase 5 implementation blockers remain. Git closure awaits owner execution. Phase 6 requires separate authorization.
+
+The dashboard inherited QuoteRequest ordering by descending creation time and primary key across both statuses. It lacked status priority. The precise third-row placement was never independently reproduced. The accepted database query ranks New before Contacted, then orders by original submission time descending and primary key descending for ties. It applies the 50-row limit afterward. No migration or historical record changes were necessary.
+
+### Final owner-local evidence
+
+PostgreSQL became healthy in 5.6 seconds on loopback 127.0.0.1:55432. The owner ran `uv run --locked --env-file .env pytest --ds=config.settings.testing -q --tb=short`. The corrected native PostgreSQL suite passed **133 tests in 3.32 seconds**, with zero failures, skips or reported warnings.
+
+The incremental web build completed 28/28 steps in 7.6 seconds and finished in 7.7 seconds overall. The web container became healthy in 10.6 seconds. Dependency and frontend layers were reused. The PostgreSQL image was unchanged.
+
+The earlier 132-test Docker run, three staticfiles warnings, 3/3 motion result and private attachment persistence check belong to the pre-correction baseline above. The owner ran the corrected suite natively. Motion and persistence checks were not repeated. The earlier migration preserved eight quotes field for field. Additional external expenditure was CAD $0.
+
+### Production requirements
+
+Phase 6 owns notification delivery, asynchronous workers, retries and recovery. Phase 7 owns staff MFA, expanded filtering, pagination and dashboard operations. The current list shows at most 50 requests. Production requires distributed abuse protection, operational security checks, deployment verification, static collection and WhiteNoise delivery.
+
+Scheduled retention, physical deletion, legal holds and backup deletion procedures remain unfinished. JPEG, PNG and WebP are supported. HEIC is unsupported. Re-encoding does not provide comprehensive malware scanning. Qualified reviewers must approve translations and editorial content. Business details, pricing, legal copy, reviews and customer media require verification and approval before publication.

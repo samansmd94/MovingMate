@@ -1,6 +1,6 @@
 # MoveMate
 
-MoveMate is a Django website for moving services in Metro Vancouver, BC, Alberta and across Canadian provinces. The local demo includes a cinematic homepage, a quote workflow and an English staff dashboard. The owner accepted Phase 3 and milestone 3.8 for local development on December 28, 2026. The owner accepted Phase 4 for local development on December 30, 2026. Git closure awaits owner execution. Phase 5 requires separate authorization. The Persian, Punjabi and Simplified Chinese catalogs remain drafts.
+MoveMate is a Django website for moving services in Metro Vancouver, BC, Alberta and across Canadian provinces. The local demo includes a cinematic homepage, a quote workflow and an English staff dashboard. The owner accepted Phase 3 and milestone 3.8 for local development on December 28, 2026. The owner accepted Phase 4 for local development on December 30, 2026. Phase 4 Git closure is recorded at 34b1426. The owner accepted Phase 5 for local development on December 31, 2026. All 32 checks passed across the original and corrective reviews. Git closure awaits owner execution. Phase 6 requires separate authorization. The Persian, Punjabi and Simplified Chinese catalogs remain drafts.
 
 ## Project documents
 
@@ -127,7 +127,7 @@ uv run --locked --env-file .env pytest --ds=config.settings.testing -q --tb=shor
 node --test tests/motion.test.mjs
 ```
 
-Each catalog contains 445 translated entries including one plural entry. All three await qualified linguistic review. See the [terminology glossary](docs/TRANSLATION_GLOSSARY.md) and [owner acceptance record](docs/ACCEPTANCE_CRITERIA.md#phase-38-owner-retest) for the 24/24 final result and 5/5 corrective retest.
+Each catalog contains 465 translated entries including one plural entry. All three await qualified linguistic review. See the [terminology glossary](docs/TRANSLATION_GLOSSARY.md) and [owner acceptance record](docs/ACCEPTANCE_CRITERIA.md#phase-38-owner-retest) for the 24/24 final result and 5/5 corrective retest.
 
 ## Phase 4 public website
 
@@ -146,3 +146,23 @@ Use the startup commands above with development settings and DEBUG enabled. Open
 For a container check, run `docker compose up -d --build --wait web db` and `docker compose exec web pytest --ds=config.settings.testing -q --tb=short`. Compose binds the web port to loopback and explicitly enables development previews through a private bridge. Use the native server or Compose on port 8000, one at a time. See the [owner results](docs/ACCEPTANCE_CRITERIA.md#phase-4-final-owner-acceptance) and [verification record](docs/PROJECT_STATUS.md#phase-4-closure).
 
 The owner verified both healthy containers, 111 passing Django tests and all 20 localized article routes. Three external-demo middleware tests warned about the absent `/app/staticfiles/` directory. Production still requires static collection and WhiteNoise delivery checks. The local drafts and placeholders require publication approval before release.
+
+## Phase 5 local quote verification
+
+The following commands cover initial Phase 5 setup. Use the existing local environment and the updated lockfile. Start the regular development services, apply the two additive migrations and run the suite explicitly under testing settings.
+
+```sh
+docker compose up -d --build --wait web db
+docker compose exec web python manage.py migrate --noinput
+docker compose exec web python manage.py check
+docker compose exec web python manage.py makemigrations --check --dry-run
+docker compose exec web python manage.py migrate --check
+docker compose exec web pytest --ds=config.settings.testing -q --tb=short
+docker compose exec web python manage.py reconcile_photos
+```
+
+Open /en/quote/ or the corresponding fa, pa or zh-hans form. Use fictional details and synthetic images. The local staff view offers protected downloads. To verify volume persistence, download a fictional attachment, run `docker compose up -d --force-recreate --no-deps --wait web` and download it again. Keep the existing volumes. Native development uses the same startup commands above with `uv sync --locked` and a private-media directory outside the static tree. See [Phase 5 closure](docs/PROJECT_STATUS.md#phase-5-closure).
+
+### Phase 5.10 staff ordering
+
+With the existing PostgreSQL container running, use `uv run --locked --env-file .env pytest --ds=config.settings.testing -q --tb=short tests/test_phase5.py::test_staff_quote_priority_and_contacted_chronology`. For the containerized site, run `docker compose build web` followed by `docker compose up -d --no-deps --wait web` because the image copies the source. The owner passed the [focused retest](docs/ACCEPTANCE_CRITERIA.md#phase-510-focused-owner-retest) and the final native PostgreSQL suite passed 133 tests. The earlier Docker run passed 132 tests with three staticfiles warnings.

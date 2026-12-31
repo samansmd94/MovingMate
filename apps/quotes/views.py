@@ -1,3 +1,8 @@
+from secrets import token_hex
+
+from django.conf import settings
+from django.core import signing
+from django.core.exceptions import ValidationError
 from django.db import DatabaseError
 from django.http import HttpResponseBadRequest
 from django.shortcuts import redirect, render
@@ -9,33 +14,78 @@ from apps.core.localization import remember
 
 from .forms import QuoteForm
 from .models import QuoteRequest
+from .submission import Conflict, issue_key, submit, verify_key
 
 
 @never_cache
 @require_http_methods(["GET", "POST"])
 def quote(request):
-    form = QuoteForm(request.POST if request.method == "POST" else None)
-    if request.method == "POST" and "language" in request.POST:
-        # A switch renders the posted values directly. No draft is persisted.
+    status = 200
+    posted = request.method == "POST"
+    switching = posted and "language" in request.POST
+    scope = request.COOKIES.get("quote_scope")
+    token = request.POST.get("submission_key") if posted else None
+    files = request.FILES.getlist("photos")
+    if request.FILES and (
+        not settings.QUOTE_PHOTOS_ENABLED or set(request.FILES) != {"photos"}
+    ):
+        return HttpResponseBadRequest()
+    form = QuoteForm(request.POST if posted else None)
+    if switching:
         if request.POST.get("language") != request.LANGUAGE_CODE:
             return HttpResponseBadRequest()
         if "validated" not in request.POST:
             form = QuoteForm(
                 initial={name: request.POST.get(name) for name in form.fields}
             )
-        return remember(
-            render(request, "quote.html", {"form": form}), request.LANGUAGE_CODE
-        )
-    if request.method == "POST" and form.is_valid():
-        form.instance.submission_language = request.LANGUAGE_CODE
+    elif posted and form.is_valid():
         try:
-            lead = form.save()
-        except DatabaseError:
+            key = verify_key(token, scope)
+            data = {field: form.cleaned_data[field] for field in form.Meta.fields}
+            lead = submit(data, files, request.LANGUAGE_CODE, key)
+        except (Conflict, signing.BadSignature):
+            token = None
+            status = 409
+            form.add_error(
+                None,
+                _(
+                    "This form has expired or was already used. Review your details to start a new request."
+                ),
+            )
+        except ValidationError as error:
+            form.add_error(None, error)
+            status = 400
+        except (DatabaseError, OSError):
             form.add_error(None, _("We couldn’t save your request. Please try again."))
+            status = 503
         else:
             request.session["quote_reference"] = str(lead.reference)
             return redirect("confirmation")
-    return render(request, "quote.html", {"form": form})
+    if not scope or len(scope) != 64:
+        scope = token_hex(32)
+        token = None
+    if form.is_bound and form.errors:
+        for name in form.errors:
+            if name in form.fields:
+                attrs = form.fields[name].widget.attrs
+                attrs["aria-describedby"] = (
+                    f"{attrs.get('aria-describedby', '')} id_{name}_error".strip()
+                )
+    context = {
+        "form": form,
+        "submission_key": token or issue_key(scope),
+        "photos_enabled": settings.QUOTE_PHOTOS_ENABLED,
+        "reselect": bool(files),
+    }
+    response = render(request, "quote.html", context, status=status)
+    response.set_cookie(
+        "quote_scope",
+        scope,
+        httponly=True,
+        secure=settings.SESSION_COOKIE_SECURE,
+        samesite="Lax",
+    )
+    return remember(response, request.LANGUAGE_CODE) if switching else response
 
 
 @never_cache

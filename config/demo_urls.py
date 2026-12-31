@@ -3,7 +3,7 @@ from django.contrib.auth.views import LoginView, LogoutView
 from django.urls import path, reverse_lazy
 
 from apps.core.preview import preview
-from apps.dashboard.views import StaffLoginForm, dashboard, detail
+from apps.dashboard.views import StaffLoginForm, attachment, dashboard, detail
 from config.public_urls import public_patterns
 from config.urls import urlpatterns as foundation
 
@@ -25,6 +25,9 @@ urlpatterns = [
     ),
     path("staff/", dashboard, name="dashboard"),
     path("staff/<uuid:reference>/", detail, name="lead_detail"),
+    path(
+        "staff/<uuid:reference>/photos/<uuid:photo_id>/", attachment, name="lead_photo"
+    ),
     *public_patterns,
 ]
 

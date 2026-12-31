@@ -1,6 +1,8 @@
+from calendar import monthrange
 from secrets import choice
 from uuid import uuid4
 
+from django.conf import settings
 from django.db import IntegrityError, models, router, transaction
 from django.utils import timezone
 
@@ -65,6 +67,16 @@ class QuoteRequest(models.Model):
                     raise
                 self.customer_reference = generate_customer_reference()
 
+    @property
+    def retention_deadline(self):
+        created = timezone.localtime(self.created_at)
+        year, month = divmod(created.month - 1 + settings.QUOTE_RETENTION_MONTHS, 12)
+        year += created.year
+        month += 1
+        return created.replace(
+            year=year, month=month, day=min(created.day, monthrange(year, month)[1])
+        )
+
     def change_status(self, status):
         if self.status != status:
             self.status = status
@@ -72,3 +84,35 @@ class QuoteRequest(models.Model):
                 timezone.now() if status == self.Status.CONTACTED else None
             )
             self.save(update_fields=["status", "contacted_at", "updated_at"])
+
+
+class QuoteAttachment(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid4, editable=False)
+    quote = models.ForeignKey(
+        QuoteRequest, on_delete=models.PROTECT, related_name="attachments"
+    )
+    storage_key = models.UUIDField(default=uuid4, unique=True, editable=False)
+    media_type = models.CharField(max_length=20, default="image/jpeg")
+    size = models.PositiveIntegerField()
+    created_at = models.DateTimeField(auto_now_add=True)
+    expires_at = models.DateTimeField(db_index=True)
+
+    class Meta:
+        constraints = [
+            models.CheckConstraint(
+                condition=models.Q(size__gt=0, size__lte=5_000_000),
+                name="photo_bounded_size",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(media_type="image/jpeg"), name="photo_sanitized_type"
+            ),
+        ]
+
+
+class Submission(models.Model):
+    key = models.CharField(max_length=64, primary_key=True)
+    fingerprint = models.CharField(max_length=64)
+    quote = models.OneToOneField(
+        QuoteRequest, on_delete=models.CASCADE, related_name="submission"
+    )
+    expires_at = models.DateTimeField(db_index=True)

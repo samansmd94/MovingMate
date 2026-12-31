@@ -57,3 +57,11 @@ The shared landing template reads service and city guidance from apps/core/landi
 ## Phase 4.11 article localization
 
 English documents stay at docs/editorial/<slug>.md. The fa, pa and zh-hans subdirectories contain body-only Markdown using the same slug. The reader validates the draft and locale before opening a file. It omits the English source title and internal note. Gettext supplies the page title, summary and navigation. Only known internal destinations become links through Django URL reversing. Other link labels remain text. Shared templates escape all content. A missing localized file triggers a labelled English body with its own direction. Docker copies the drafts and excludes BRIEFS.md.
+
+## Phase 5 quote boundary
+
+The quote view handles locale switches, validation and confirmation. A switch posts the unfinished fields directly to the target locale and requires file reselection. The form remains usable without JavaScript. The browser enhancement displays selected names as text, allows removal and disables repeated clicks. The session-bound confirmation exposes the short reference only.
+
+The shared submission service accepts validated fields and files. Decode and stage photos before opening a durable transaction. Serialize equivalent requests with a PostgreSQL transaction advisory lock, then check the unique submission key. Persist the quote, key, attachment metadata and two pending intents together. Final private writes precede commit. Failed writes and rollbacks trigger compensation. An ambiguous commit leaves files for reconciliation. The future chatbot can call this service after explicit confirmation and its own authorization checks.
+
+The notifications app references quotes by foreign key. Its writer persists logical intents only. Phase 6 owns dispatch, retries and recovery. No provider, email or worker runs in Phase 5.

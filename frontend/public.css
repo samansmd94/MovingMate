@@ -111,3 +111,12 @@ header [aria-current=page] { color: var(--green); text-decoration: underline; te
   .reading { font-size: 1rem; padding-inline: 1.125rem; padding-block: 1.375rem }
   .article-grid article { padding-inline: 1.125rem; padding-block: 1.375rem }
 }
+
+#quote-form > * { min-width: 0; overflow-wrap: anywhere }
+#quote-form h2 { font-size: 1.4rem; margin-block: .4rem 0 }
+#quote-form .errors a { text-decoration: underline; margin-inline-end: .75rem }
+#quote-form :focus-visible { outline: 3px solid var(--green); outline-offset: 3px }
+#photo-list li { display: flex; align-items: center; justify-content: space-between; gap: 1rem }
+#photo-list button { color: var(--green); text-decoration: underline; min-height: 44px }
+#photos { margin-block: .75rem }
+#quote-form button:disabled { cursor: progress }

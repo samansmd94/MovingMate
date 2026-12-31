@@ -1360,3 +1360,63 @@ msgstr "با تغییر استان ممکن است ساعت تماس هم تغی
 
 msgid "For an extra stop, check whether you need to bring keys, reserve an elevator or arrange access with a third person. Include the stop in the itinerary even if you are collecting only one piece."
 msgstr "برای توقف اضافه بررسی کنید آیا کلید، رزرو آسانسور یا هماهنگی با شخص دیگری لازم است. حتی برای یک وسیله هم توقف را در برنامه بنویسید."
+
+msgid "Contact information"
+msgstr "اطلاعات تماس"
+
+msgid "Moving information"
+msgstr "اطلاعات اسباب‌کشی"
+
+msgid "Photos"
+msgstr "عکس‌ها"
+
+msgid "Choose up to 10 JPEG, PNG or WebP photos, up to 5 MB each. HEIC is not supported."
+msgstr "حداکثر ۱۰ عکس با فرمت JPEG، PNG یا WebP انتخاب کنید. حجم هر عکس حداکثر ۵ مگابایت است. فرمت HEIC پشتیبانی نمی‌شود."
+
+msgid "Photos help staff assess the items you want to move. Avoid personal documents."
+msgstr "عکس‌ها به تیم کمک می‌کنند وسایل شما را بررسی کند. از مدارک شخصی عکس نفرستید."
+
+msgid "Please select your photos again."
+msgstr "لطفاً عکس‌ها را دوباره انتخاب کنید."
+
+msgid "Remove"
+msgstr "حذف"
+
+msgid "Submitting…"
+msgstr "در حال ارسال…"
+
+msgid "Remove control characters from the name."
+msgstr "کاراکترهای کنترلی را از نام حذف کنید."
+
+msgid "The request is too large. Select fewer photos."
+msgstr "حجم درخواست زیاد است. عکس‌های کمتری انتخاب کنید."
+
+msgid "Too many attempts. Please try again later."
+msgstr "تعداد تلاش‌ها زیاد است. لطفاً بعداً دوباره امتحان کنید."
+
+msgid "Select up to 10 photos and try again."
+msgstr "حداکثر ۱۰ عکس انتخاب کنید و دوباره تلاش کنید."
+
+msgid "Each photo must be between 1 byte and 5 MB."
+msgstr "حجم هر عکس باید بین ۱ بایت و ۵ مگابایت باشد."
+
+msgid "The photo could not be read."
+msgstr "خواندن عکس ممکن نبود."
+
+msgid "Use photos up to 24 megapixels and 8192 pixels per side."
+msgstr "عکس باید حداکثر ۲۴ مگاپیکسل باشد و هر ضلع آن از ۸۱۹۲ پیکسل بیشتر نباشد."
+
+msgid "Animated photos are not supported."
+msgstr "عکس متحرک پشتیبانی نمی‌شود."
+
+msgid "Choose a smaller photo."
+msgstr "عکس کوچک‌تری انتخاب کنید."
+
+msgid "Use a valid JPEG, PNG or WebP photo."
+msgstr "یک عکس معتبر با فرمت JPEG، PNG یا WebP انتخاب کنید."
+
+msgid "This form has expired or was already used. Review your details to start a new request."
+msgstr "اعتبار این فرم تمام شده یا قبلاً استفاده شده است. برای درخواست جدید اطلاعات را بررسی کنید."
+
+msgid "The proposed retention period is 12 months for quotes and 90 days for photos and future chat history. Local staff can access optional photos for 90 days. Automated deletion is not active. The external demo does not accept photos."
+msgstr "مدت پیشنهادی نگهداری درخواست‌های استیمیت ۱۲ ماه و عکس‌ها و تاریخچه گفت‌وگوی آینده ۹۰ روز است. کارکنان نسخه محلی تا ۹۰ روز به عکس‌های اختیاری دسترسی دارند. حذف خودکار فعال نیست. نسخه نمایشی خارجی عکس نمی‌پذیرد."

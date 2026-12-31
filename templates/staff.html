@@ -14,9 +14,12 @@
 <p>Moving {{ lead.moving_date|date:"F j, Y" }}</p>
 <p>Pickup · {{ lead.pickup_address|default:"To be arranged" }}</p>
 <p>Destination · {{ lead.dropoff_address|default:"To be arranged" }}</p>
-<p>{{ lead.moving_details|linebreaksbr }}</p>
+<p>{{ lead.moving_details|default:"No additional details"|linebreaksbr }}</p>
 </div>
 <div class="panel"><h3>Request status</h3><p class="break-all">{{ lead.customer_reference }}</p>
+<p>Language · {{ lead.submission_language }}</p>
+<h3>Available photos</h3>
+{% for photo in photos %}<p><a href="{% url 'lead_photo' lead.reference photo.pk %}">Download photo {{ forloop.counter }} · {{ photo.size|filesizeformat }}</a></p>{% empty %}<p>No available photos</p>{% endfor %}
 <p>Received {{ lead.created_at|date:"M j, Y, g:i A" }} Pacific</p>
 <form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn">Save status</button></form></div>
 </div>
@@ -33,7 +36,7 @@
 <a class="panel grid gap-2 md:grid-cols-3 break-words" href="{% url 'lead_detail' item.reference %}">
 <div><strong>{{ item.full_name }}</strong><br>{{ item.email }}<br>{{ item.phone }}</div>
 <div>Moving {{ item.moving_date|date:"M j, Y" }}<br>Received {{ item.created_at|date:"M j, Y" }}</div>
-<div><b>{{ item.get_status_display }} ↗</b><br><small class="break-all">{{ item.customer_reference }}</small></div>
+<div><b>{{ item.get_status_display }} ↗ · {{ item.photo_count }} photos</b><br><small class="break-all">{{ item.customer_reference }}</small></div>
 </a>
 {% empty %}<p>No matching requests yet.</p>{% endfor %}
 </div>

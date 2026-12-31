@@ -1359,3 +1359,63 @@ msgstr "跨省搬家时，可联系时间也可能发生变化。请在每个进
 
 msgid "For an extra stop, check whether you need to bring keys, reserve an elevator or arrange access with a third person. Include the stop in the itinerary even if you are collecting only one piece."
 msgstr "增加停靠点时，确认是否需要带钥匙、预约电梯或与第三方协调进出。即使只取一件物品，也要把该地点写进行程。"
+
+msgid "Contact information"
+msgstr "联系信息"
+
+msgid "Moving information"
+msgstr "搬家信息"
+
+msgid "Photos"
+msgstr "照片"
+
+msgid "Choose up to 10 JPEG, PNG or WebP photos, up to 5 MB each. HEIC is not supported."
+msgstr "最多选择10张 JPEG、PNG 或 WebP 照片，每张不超过5 MB。暂不支持 HEIC。"
+
+msgid "Photos help staff assess the items you want to move. Avoid personal documents."
+msgstr "照片有助于工作人员了解需要搬运的物品。请勿上传个人证件。"
+
+msgid "Please select your photos again."
+msgstr "请重新选择照片。"
+
+msgid "Remove"
+msgstr "移除"
+
+msgid "Submitting…"
+msgstr "正在提交…"
+
+msgid "Remove control characters from the name."
+msgstr "请删除姓名中的控制字符。"
+
+msgid "The request is too large. Select fewer photos."
+msgstr "请求过大，请减少照片数量。"
+
+msgid "Too many attempts. Please try again later."
+msgstr "尝试次数过多，请稍后再试。"
+
+msgid "Select up to 10 photos and try again."
+msgstr "最多选择10张照片，然后重试。"
+
+msgid "Each photo must be between 1 byte and 5 MB."
+msgstr "每张照片大小须在1字节至5 MB之间。"
+
+msgid "The photo could not be read."
+msgstr "无法读取照片。"
+
+msgid "Use photos up to 24 megapixels and 8192 pixels per side."
+msgstr "照片不得超过2400万像素，任一边不得超过8192像素。"
+
+msgid "Animated photos are not supported."
+msgstr "不支持动态照片。"
+
+msgid "Choose a smaller photo."
+msgstr "请选择较小的照片。"
+
+msgid "Use a valid JPEG, PNG or WebP photo."
+msgstr "请选择有效的 JPEG、PNG 或 WebP 照片。"
+
+msgid "This form has expired or was already used. Review your details to start a new request."
+msgstr "此表单已过期或已使用。请核对信息后发起新请求。"
+
+msgid "The proposed retention period is 12 months for quotes and 90 days for photos and future chat history. Local staff can access optional photos for 90 days. Automated deletion is not active. The external demo does not accept photos."
+msgstr "建议报价请求保留12个月，照片及将来的聊天记录保留90天。本地员工可在90天内查看选传照片。自动删除尚未启用。外部演示不接受照片。"

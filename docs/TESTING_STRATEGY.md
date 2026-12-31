@@ -23,3 +23,7 @@ Verify the initialization lifecycle through the isolated Compose project in the 
 ### Phase 1.2 container tooling checks
 
 Verify the normal container pytest and Ruff commands without extra cache arguments. The image sets Ruff's cache path through RUFF_CACHE_DIR and pytest's through PYTEST_ADDOPTS. The application directory should be non-writable for the runtime user and the private temporary cache directory should be writable. A native check using equivalent temporary paths demonstrates tool configuration only. Container execution against the new PostgreSQL volume is required for final acceptance.
+
+## Phase 5 regression
+
+Use `docker compose exec web pytest --ds=config.settings.testing -q --tb=short` or the explicit native equivalent. The separate test role creates a temporary PostgreSQL database. The suite checks localized forms, file boundaries, sanitization, rollback, concurrent retries, staff access, expiry and reconciliation. Use synthetic fixtures only. The owner-local container check must include a web recreation and a repeated download.

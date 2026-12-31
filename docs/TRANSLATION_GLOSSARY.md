@@ -34,3 +34,7 @@ Keep the approved Persian estimate wording. Use the equivalent of an estimate fo
 ## Phase 4.11 editorial drafts
 
 The localized bodies use the approved Persian estimate terminology, Gurmukhi Punjabi and Simplified Chinese. Keep the 15 translated files and all 445 interface messages per catalog in draft status until qualified reviewers approve them. Check each local body against its English source after edits.
+
+## Phase 5
+
+The three catalogs contain 465 draft entries each. Keep the approved Persian estimate wording. Photo selection and reselection, input errors, privacy wording and retry messages require qualified review before publication.
