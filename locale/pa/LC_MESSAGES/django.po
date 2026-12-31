@@ -1420,3 +1420,19 @@ msgstr "ਇਸ ਫਾਰਮ ਦੀ ਮਿਆਦ ਮੁੱਕ ਗਈ ਹੈ ਜ�
 
 msgid "The proposed retention period is 12 months for quotes and 90 days for photos and future chat history. Local staff can access optional photos for 90 days. Automated deletion is not active. The external demo does not accept photos."
 msgstr "ਅੰਦਾਜ਼ੇ ਦੀਆਂ ਬੇਨਤੀਆਂ ਲਈ 12 ਮਹੀਨੇ ਅਤੇ ਤਸਵੀਰਾਂ ਤੇ ਭਵਿੱਖ ਦੀ ਚੈਟ ਲਈ 90 ਦਿਨ ਦੀ ਮਿਆਦ ਸੁਝਾਈ ਗਈ ਹੈ। ਸਥਾਨਕ ਟੀਮ 90 ਦਿਨ ਤੱਕ ਤਸਵੀਰਾਂ ਵੇਖ ਸਕਦੀ ਹੈ। ਆਪਣੇ ਆਪ ਮਿਟਾਉਣਾ ਚਾਲੂ ਨਹੀਂ ਹੈ। ਬਾਹਰੀ ਡੈਮੋ ਤਸਵੀਰਾਂ ਨਹੀਂ ਲੈਂਦਾ।"
+
+msgid "MoveMate received your estimate request"
+msgstr "MoveMate ਨੂੰ ਤੁਹਾਡੀ ਅੰਦਾਜ਼ੇ ਦੀ ਬੇਨਤੀ ਮਿਲ ਗਈ ਹੈ"
+
+#, python-format
+msgid "Hello %(customer)s,"
+msgstr "ਸਤ ਸ੍ਰੀ ਅਕਾਲ %(customer)s,"
+
+msgid "We received your estimate request."
+msgstr "ਸਾਨੂੰ ਤੁਹਾਡੀ ਅੰਦਾਜ਼ੇ ਦੀ ਬੇਨਤੀ ਮਿਲ ਗਈ ਹੈ।"
+
+msgid "Our team will review your details and contact you to discuss the move."
+msgstr "ਸਾਡੀ ਟੀਮ ਵੇਰਵੇ ਵੇਖ ਕੇ ਸ਼ਿਫਟਿੰਗ ਬਾਰੇ ਗੱਲ ਕਰਨ ਲਈ ਤੁਹਾਡੇ ਨਾਲ ਸੰਪਰਕ ਕਰੇਗੀ।"
+
+msgid "Your request does not reserve a date or confirm a price."
+msgstr "ਇਸ ਬੇਨਤੀ ਨਾਲ ਤਾਰੀਖ ਬੁੱਕ ਨਹੀਂ ਹੁੰਦੀ ਅਤੇ ਕੀਮਤ ਪੱਕੀ ਨਹੀਂ ਹੁੰਦੀ।"

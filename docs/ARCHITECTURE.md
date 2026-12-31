@@ -65,3 +65,9 @@ The quote view handles locale switches, validation and confirmation. A switch po
 The shared submission service accepts validated fields and files. Decode and stage photos before opening a durable transaction. Serialize equivalent requests with a PostgreSQL transaction advisory lock, then check the unique submission key. Persist the quote, key, attachment metadata and two pending intents together. Final private writes precede commit. Failed writes and rollbacks trigger compensation. An ambiguous commit leaves files for reconciliation. The future chatbot can call this service after explicit confirmation and its own authorization checks.
 
 The notifications app references quotes by foreign key. Its writer persists logical intents only. Phase 6 owns dispatch, retries and recovery. No provider, email or worker runs in Phase 5.
+
+## Sprint 1 operations
+
+The quote transaction still saves the quote, attachment metadata and exactly two intents together. No broker call occurs in the HTTP request. One Celery Beat scheduler sends an argument-free sweep every 15 seconds. Workers read committed work from PostgreSQL, acquire short row locks with SKIP LOCKED and release them before rendering or contacting SMTP. A lost task costs a polling interval. Redis holds transient tasks and shared authentication counters.
+
+The dashboard consumes the notification service and records audit actions through accounts. All staff data uses the same MFA guard. Search and exports use POST to keep customer identifiers out of URLs. The query ranks New before Contacted, then original submission time and primary key descending before pagination. Aggregates, existence checks and related-object prefetches avoid a query per row. The default page size is 25.

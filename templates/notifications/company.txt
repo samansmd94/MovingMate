@@ -1,0 +1,8 @@
+MoveMate · New estimate request
+Reference: {{ reference }}
+Received: {{ submitted|date:"Y-m-d H:i T" }}
+Customer: {{ name }}
+Phone: {{ phone }}
+Preferred moving date: {{ moving_date|date:"Y-m-d" }}
+Submission language: {{ locale }}
+{% if dashboard %}Staff dashboard: {{ dashboard }}{% endif %}

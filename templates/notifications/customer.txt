@@ -1,0 +1,10 @@
+{% load i18n %}MoveMate
+{% blocktranslate with customer=name %}Hello {{ customer }},{% endblocktranslate %}
+
+{% translate "We received your estimate request." %}
+{% translate "Quote reference" %}: {{ reference }}
+{% translate "Preferred moving date" %}: {{ moving_date|date:"DATE_FORMAT" }}
+
+{% translate "Our team will review your details and contact you to discuss the move." %}
+{% translate "Your request does not reserve a date or confirm a price." %}
+{% if contact %}{{ contact }}{% endif %}

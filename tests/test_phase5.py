@@ -47,8 +47,8 @@ def payload(client):
 
 
 @pytest.mark.django_db
-def test_staff_quote_priority_and_contacted_chronology(client, django_user_model):
-    client.force_login(django_user_model.objects.create_user("staff", is_staff=True))
+def test_staff_quote_priority_and_contacted_chronology(client, staff_login):
+    staff_login()
     now = timezone.now()
     fields = data()
     del fields["acknowledge"]
@@ -324,7 +324,9 @@ def test_compensation(client, settings, tmp_path, monkeypatch, stage):
 
 
 @pytest.mark.django_db(transaction=True)
-def test_staff_and_lifecycle(client, settings, tmp_path, django_user_model):
+def test_staff_and_lifecycle(
+    client, settings, tmp_path, django_user_model, staff_login
+):
     settings.MEDIA_ROOT = tmp_path / "private"
     settings.PHOTO_RETENTION_DAYS = 20
     client.post("/en/quote/", {**payload(client), "photos": image()})
@@ -334,7 +336,7 @@ def test_staff_and_lifecycle(client, settings, tmp_path, django_user_model):
     assert client.get(path).status_code == 302
     client.force_login(django_user_model.objects.create_user("viewer"))
     assert client.get(path).status_code == 403
-    client.force_login(django_user_model.objects.create_user("staff", is_staff=True))
+    staff_login()
     assert (
         client.get(path.replace(str(item.quote.reference), str(uuid4()))).status_code
         == 404

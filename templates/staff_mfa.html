@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Staff verification | MoveMate{% endblock %}
+{% block body %}
+<section class="wrap narrow panel">
+{% if codes %}
+<h2>Save your recovery codes</h2>
+<p>Store these codes securely. Each works once and will only be shown here.</p>
+<ul>{% for code in codes %}<li><code>{{ code }}</code></li>{% endfor %}</ul>
+<a class="btn" href="{% url 'dashboard' %}">Continue to requests</a>
+{% else %}
+<h2>Staff verification</h2>
+{% if qr %}
+<p>Scan this QR code in your authenticator app or enter the setup key.</p>
+<img width="220" height="220" alt="Authenticator enrollment QR code" src="data:image/png;base64,{{ qr }}">
+<p class="break-all"><code>{{ setup_key }}</code></p>
+{% endif %}
+<form method="post">{% csrf_token %}
+{% if error %}<p role="alert">{{ error }}</p>{% endif %}
+<label for="code">Authenticator code{% if not qr %} or recovery code{% endif %}</label>
+<input id="code" name="code" autocomplete="one-time-code" required maxlength="20">
+<button class="btn">Verify</button>
+</form>
+{% endif %}
+</section>
+{% endblock %}

@@ -49,7 +49,7 @@ def test_quote_confirmation(client):
 
 
 @pytest.mark.django_db
-def test_staff_workflow(client, django_user_model):
+def test_staff_workflow(client, django_user_model, staff_login):
     client.post(
         "/quote/",
         {
@@ -70,11 +70,8 @@ def test_staff_workflow(client, django_user_model):
     assert client.get("/staff/").status_code == 403
     assert client.post(path, {"status": "CONTACTED"}).status_code == 403
     client.logout()
-    password = "test-only-staff-password"
-    django_user_model.objects.create_user("staff", password=password, is_staff=True)
-    response = client.post(
-        "/staff/login/", {"username": "staff", "password": password}, follow=True
-    )
+    staff_login()
+    response = client.get("/staff/")
     assert response.status_code == 200
     assert b"Demo Customer" in response.content
     assert lead.customer_reference.encode() in response.content

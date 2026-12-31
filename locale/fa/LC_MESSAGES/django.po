@@ -1420,3 +1420,19 @@ msgstr "اعتبار این فرم تمام شده یا قبلاً استفاد�
 
 msgid "The proposed retention period is 12 months for quotes and 90 days for photos and future chat history. Local staff can access optional photos for 90 days. Automated deletion is not active. The external demo does not accept photos."
 msgstr "مدت پیشنهادی نگهداری درخواست‌های استیمیت ۱۲ ماه و عکس‌ها و تاریخچه گفت‌وگوی آینده ۹۰ روز است. کارکنان نسخه محلی تا ۹۰ روز به عکس‌های اختیاری دسترسی دارند. حذف خودکار فعال نیست. نسخه نمایشی خارجی عکس نمی‌پذیرد."
+
+msgid "MoveMate received your estimate request"
+msgstr "درخواست استیمیت شما به MoveMate رسید"
+
+#, python-format
+msgid "Hello %(customer)s,"
+msgstr "سلام %(customer)s،"
+
+msgid "We received your estimate request."
+msgstr "درخواست استیمیت شما را دریافت کردیم."
+
+msgid "Our team will review your details and contact you to discuss the move."
+msgstr "تیم ما اطلاعات شما را بررسی می‌کند و برای هماهنگی اسباب‌کشی با شما تماس می‌گیرد."
+
+msgid "Your request does not reserve a date or confirm a price."
+msgstr "این درخواست به معنی رزرو تاریخ یا تأیید قیمت نیست."

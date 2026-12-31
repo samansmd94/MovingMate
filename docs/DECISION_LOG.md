@@ -103,4 +103,12 @@ Use Pillow 13.0.0 for raster verification and metadata-free re-encoding. Existin
 
 ## Phase 5.10 staff ordering
 
-Keep priority local to the staff dashboard. The existing creation-time and primary-key ordering across both statuses allowed newer Contacted requests to precede New requests. Use an explicit status rank, then descending creation time and descending primary key for ties. Apply this order before limiting results. The owner passed 29/29 Phase 5 checks and reported one ordering observation. The owner accepted the correction on December 31, 2026 with 3/3 checks passed and no further observations. The exact third-row placement was never independently reproduced. The combined 32/32 result completes local Phase 5 acceptance. Git closure awaits the owner. Phase 6 requires separate authorization.
+Keep priority local to the staff dashboard. The existing creation-time and primary-key ordering across both statuses allowed newer Contacted requests to precede New requests. Use an explicit status rank, then descending creation time and descending primary key for ties. Apply this order before limiting results. The owner passed 29/29 Phase 5 checks and reported one ordering observation. The owner accepted the correction on December 31, 2026 with 3/3 checks passed and no further observations. The exact third-row placement was never independently reproduced. The combined 32/32 result completes local Phase 5 acceptance. The owner subsequently completed Git closure at `a28fdce`.
+
+## Sprint 1 decisions
+
+Use periodic database polling to remove broker availability from the quote transaction. Preserve historical intent eligibility by recording the channel at creation. Quarantine uncertain outcomes for human review. Use PyOTP with Fernet, Django password hashing and locally generated QR images to preserve the existing user model without adding registration or admin routes. Use POST for customer search, filtered CSV exports and confirmed notification actions. Require the same verified staff session for each operation.
+
+## Sprint 1.14 closure
+
+The corrected capture-enabled Docker regression with live Redis passed 156/156. The owner accepted 26/26 checks. Record Phases 6 and 7 as technically and functionally complete locally, pending Git closure. Preserve production activation restrictions and require separate authorization for Sprint 2.

@@ -1,8 +1,8 @@
 {% extends "base.html" %}
 {% block title %}Staff sign in | MoveMate{% endblock %}
 {% block body %}
-<section class="wrap narrow"><p class="eyebrow">Local demo · Staff only</p><h2>Sign in</h2>
+<section class="wrap narrow"><p class="eyebrow">MoveMate · Staff only</p><h2>Sign in</h2>
 <form method="post" class="panel">{% csrf_token %}{{ form.as_p }}
-<input type="hidden" name="next" value="{{ next }}">
+
 <button class="btn">Sign in</button></form></section>
 {% endblock %}

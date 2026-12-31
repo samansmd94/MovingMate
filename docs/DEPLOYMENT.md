@@ -8,7 +8,7 @@ Deployment order is staging configuration, migration rehearsal against represent
 
 ## Phase 1 local boundaries
 
-Compose uses only a local development web process and PostgreSQL 17. Production settings do not trust forwarded headers. In Phase 14, configure a controlled proxy that strips inbound forwarding headers and derives scheme information from the verified TLS connection. Configure Django proxy trust only after validating the exact topology. Admin remains unmounted until MFA enforcement is tested in Phase 7.
+Phase 1 Compose used a local development web process and PostgreSQL 17. Production settings do not trust forwarded headers. In Phase 14, configure a controlled proxy that strips inbound forwarding headers and derives scheme information from the verified TLS connection. Configure Django proxy trust only after validating the exact topology. Admin remains unmounted until MFA enforcement is tested in Phase 7.
 
 Keep HSTS subdomain coverage and preload disabled until Phase 14 confirms ownership and HTTPS on every relevant subdomain. Django deployment checks report W005 and W021 in the meantime.
 
@@ -92,3 +92,11 @@ On first initialization, expect the packaged hook to be sourced and the database
 ## Phase 5 private storage
 
 Compose mounts private_photos at /app/private-media. The image prepares the directory for the non-root movemate account with mode 0700. Keep it outside static collection and all public routes. Verify ownership and persistence after recreating only the web service. The test profile uses an isolated temporary directory. Phase 14 must enforce the multipart cap at the proxy, validate shared private storage, monitor disk and decoder resource use, and verify static delivery. Never expose the development profile publicly.
+
+## Sprint 1 local services
+
+Follow [startup](../README.md#sprint-1-startup). Compose uses the non-root app image for web, worker and scheduler. Redis 7 uses loopback port 56379 for native access. Mailpit v1.27 exposes its UI only at 127.0.0.1:8025. SMTP stays on the Compose network. No relay is configured. Preserve the existing database and private media volumes. Use one scheduler.
+
+Set `MOVEMATE_MFA_KEY` in the ignored local environment. `MOVEMATE_CAPTURE` defaults to 0. Use 1 only for fictional submissions. `MOVEMATE_MAX_ATTEMPTS` accepts 1–10 and defaults to 5. `MOVEMATE_STAFF_RECIPIENT` defaults to sales@example.test. `MOVEMATE_STAFF_ORIGIN` controls the optional link. Compose supplies `MOVEMATE_MAIL_HOST=mailpit` and `MOVEMATE_REDIS_URL=redis://redis:6379/0`. Native Redis uses 127.0.0.1:56379.
+
+Inspect `docker compose ps` and `docker compose logs --tail=30 worker scheduler` locally for failures. Check authenticated database readiness, broker ping, Mailpit readiness, worker ping and scheduler state freshness. A healthy process alone cannot prove delivery. Monitor age of eligible work, expired leases and failures. Never publish the development stack. Production rejects local capture and staff activation flags. Live services need separate configuration and approval.

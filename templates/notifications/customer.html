@@ -1,0 +1,14 @@
+{% load i18n %}<!doctype html>
+<html lang="{{ language }}" dir="{% if rtl %}rtl{% else %}ltr{% endif %}">
+<body style="background:#f7f9fc;color:#112b46;font-family:Arial,sans-serif;line-height:1.65">
+<table role="presentation" style="width:100%;max-width:600px;margin:auto;background:white">
+<tr><td style="padding:24px;background:#112b46;color:white;font-size:24px"><strong dir="ltr">Move<span style="color:#52d6ad">Mate</span></strong></td></tr>
+<tr><td style="padding:24px;overflow-wrap:anywhere">
+<p>{% blocktranslate with customer=name %}Hello {{ customer }},{% endblocktranslate %}</p>
+<h1 style="font-size:23px">{% translate "We received your estimate request." %}</h1>
+<p style="background:#eaf9f3;padding:16px">{% translate "Quote reference" %} <b dir="ltr">{{ reference }}</b><br>
+{% translate "Preferred moving date" %} {{ moving_date|date:"DATE_FORMAT" }}</p>
+<p>{% translate "Our team will review your details and contact you to discuss the move." %}</p>
+<p>{% translate "Your request does not reserve a date or confirm a price." %}</p>
+{% if contact %}<p>{{ contact }}</p>{% endif %}
+</td></tr></table></body></html>

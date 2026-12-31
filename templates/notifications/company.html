@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><body style="font-family:Arial,sans-serif;color:#112b46;line-height:1.6">
+<div style="max-width:600px;margin:auto;padding:24px;background:#eaf9f3">
+<h1>MoveMate · New estimate request</h1>
+<p>Reference <strong>{{ reference }}</strong><br>Received {{ submitted|date:"Y-m-d H:i T" }}</p>
+<p>{{ name }}<br>{{ phone }}</p>
+<p>Preferred moving date {{ moving_date|date:"Y-m-d" }}<br>Language {{ locale }}</p>
+{% if dashboard %}<a href="{{ dashboard }}" style="color:#16785d">Open staff dashboard</a>{% endif %}
+</div></body></html>

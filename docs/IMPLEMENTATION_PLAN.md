@@ -34,9 +34,9 @@ The December 28, 2026 review uses main at `97e9dfa`. The [demo acceptance](ACCEP
 | 2 | Partially implemented | Preserve the accepted design, templates, local fonts, motion, fallbacks and form styles. Finish shared primitives, script coverage and accessibility review. Record competitor review or access limits. Carry the locale-specific checks into Phase 3. |
 | 3 | Technically verified and owner-accepted for local development | Routing, preferences, catalogs, RTL, review rules and localized metadata are implemented. The three draft catalogs await qualified review. |
 | 4 | Complete and owner-accepted locally | The public site includes both directories, 14 detail pages, business information, FAQ, checklist, five multilingual blog drafts, legal drafts and localized errors. Legal copy, channels, prices and verified reviews require approval before publication. |
-| 5 | Complete and owner-accepted locally, Git closure pending | The localized form, manual addresses, private photos, idempotency, session confirmation and atomic notification intents are implemented. Staff see New first, then Contacted, newest submission first within each group. Provider activation and production notice approval remain separate. |
-| 6 | Not implemented | Start from Phase 5 committed intents. Add Redis, Celery, scheduling, Mailpit, independent sales and localized customer delivery, retries and database recovery. Live email awaits sender and provider approval. |
-| 7 | Demonstration only | Reuse the staff user, protected local login, counts, status filter, recent list, details and status updates. Add MFA, recovery, rate limits, session expiry, permissions, search, pagination, notes, private downloads, export safeguards, audit and delivery retry. Depends on Phases 5–6. |
+| 5 | Complete and owner-accepted locally, committed at `a28fdce` | The localized form, manual addresses, private photos, idempotency, session confirmation and atomic notification intents are implemented. Staff see New first, then Contacted, newest submission first within each group. Provider activation and production notice approval remain separate. |
+| 6 | Technically and functionally complete locally, Git closure pending | PostgreSQL outbox, scheduled Celery dispatch, Redis, Mailpit, localized customer mail and independent company delivery. Owner verified live capture and outage recovery. Live sender approval remains pending. |
+| 7 | Technically and functionally complete locally, Git closure pending | Password and TOTP, one-time recovery, rate limits, session expiry, protected search, pagination, notes, downloads, CSV, audit and delivery actions. Shared Redis verification passed. |
 | 8 | Not implemented | Build editorial models, media, blog, preview, publication and translation review using Phase 3 rules and Phase 7 access controls. Prioritize editable public content from Phase 4. |
 | 9 | Not implemented | Mock article and translation drafts against Phase 8 revisions. Add limits, usage records and human approval. Live AI requires explicit approval and a budget. |
 | 10 | Not implemented | Use approved multilingual knowledge, isolated conversations, consent, abuse limits, retention and explicit confirmation through the Phase 5 quote service. Depends on Phases 3, 5 and 8. Provider activation is separate. |
@@ -71,4 +71,15 @@ The 27 public content destinations comprise home, quote, two directories, 14 det
 
 ## Phase 4 corrective handoff
 
-The accepted Phase 4 baseline now has expanded guides, new homepage sections, local trust previews, 15 editorial briefs and five unpublished drafts. Phase 4.9 failed at 6/20. Phase 4.10 initially passed 21/24. Phase 4.11 resolved all three pending checks with a 7/7 corrective retest, bringing Phase 4.10 to 24/24. The owner accepted Phase 4 locally on December 30, 2026 after Docker and PostgreSQL verification. Git closure remains owner-local. Phase 5 was subsequently authorized. The owner verified the containers and passed 29/29 checks. The Phase 5.10 ordering retest passed 3/3, bringing combined acceptance to 32/32. All nine milestones are complete. The final native suite passed 133 tests. Phase 5 Git closure remains pending. Phase 6 requires separate authorization. Phase 8 owns CMS publication and media, Phase 11 owns provider verification and Phase 12 owns sitemap and indexing policy.
+The accepted Phase 4 baseline now has expanded guides, new homepage sections, local trust previews, 15 editorial briefs and five unpublished drafts. Phase 4.9 failed at 6/20. Phase 4.10 initially passed 21/24. Phase 4.11 resolved all three pending checks with a 7/7 corrective retest, bringing Phase 4.10 to 24/24. The owner accepted Phase 4 locally on December 30, 2026 after Docker and PostgreSQL verification. Git closure remains owner-local. Phase 5 was subsequently authorized. The owner verified the containers and passed 29/29 checks. The Phase 5.10 ordering retest passed 3/3, bringing combined acceptance to 32/32. All nine milestones are complete. The final native suite passed 133 tests. Phase 5 Git closure was completed at `a28fdce`. Sprint 1 combines Phases 6 and 7. Phase 8 owns CMS publication and media, Phase 11 owns provider verification and Phase 12 owns sitemap and indexing policy.
+
+## Production acceleration
+
+The approximately 14-day launch target depends on release gates and owner approvals. Only Sprint 1 is authorized.
+
+| Sprint | Original phases | Scope and gate |
+|---|---|---|
+| 1 | 6–7 | Business operations. Owner accepted 26/26. Native and Docker PostgreSQL each passed 156/156. Motion passed 3/3. Both phases await Git closure. |
+| 2 | 8–10 | CMS, AI content and chat. Reuse staff permissions and approved content, with providers disabled until authorized. |
+| 3 | 11–13 | Marketing, reviews, SEO, privacy, retention, accessibility, security and performance verification. |
+| 4 | 14–15 | Deployment rehearsal, restore checks and launch only after explicit release approval. |

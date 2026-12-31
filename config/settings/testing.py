@@ -2,6 +2,7 @@ from os import environ
 from tempfile import TemporaryDirectory
 from uuid import uuid4
 
+from cryptography.fernet import Fernet
 from django.core.exceptions import ImproperlyConfigured
 
 from .base import *  # noqa: F403
@@ -39,3 +40,9 @@ LANGUAGE_COOKIE_SECURE = False
 ALLOW_TRANSLATION_DRAFTS = True
 
 CSRF_FAILURE_VIEW = "apps.core.errors.forbidden"
+
+# Ephemeral test-only enrollment key and local email capture.
+STAFF_MFA_KEY = Fernet.generate_key().decode()
+NOTIFICATION_CHANNEL = "test"
+STAFF_RECIPIENT = "sales@example.test"
+STAFF_ORIGIN = "https://staff.example.test"

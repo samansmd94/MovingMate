@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Staff activity | MoveMate{% endblock %}
+{% block body %}
+<section class="wrap"><a href="{% url 'dashboard' %}">← Requests</a>
+<h2>Recent staff activity</h2>
+{% for event in events %}<p>{{ event.created_at|date:"Y-m-d H:i:s T" }} · {{ event.actor.username|default:"Unknown" }} · {{ event.action }}{% if event.target %} · #{{ event.target }}{% endif %}</p>{% empty %}<p>No activity yet.</p>{% endfor %}
+</section>
+{% endblock %}

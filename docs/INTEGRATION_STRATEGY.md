@@ -18,3 +18,13 @@ Google Places review coverage and Business Profile API access must be verified b
 ## Phase 5 boundaries
 
 Manual address fields remain independent of provider credentials. Future Places suggestions must preserve manual input and require explicit activation. Phase 6 can consume pending customer and staff intents by quote ID and kind. Recipient resolution, retries and dispatch remain separate. No live integrations are active.
+
+## Sprint 1 delivery policy
+
+Capture requires development settings, explicit `MOVEMATE_CAPTURE=1`, local SMTP on port 1025 and fictional example.test recipients. The worker uses a five-second transport timeout. Tests use in-memory mail. Production and external demo keep delivery disabled. Historical disabled intents cannot be activated by changing environment settings or using the staff controls.
+
+Customer mail uses the stored language, plain text and HTML with Persian RTL. Company mail is English with limited contact information. Both omit photos and addresses. The dashboard link requires an allowed origin. Verified contact information is optional. The translation drafts require qualified review and source-revision approval before live use. A future live channel requires a separate release, verified sender and recipient, approved content, TLS, credentials and a new activation boundary.
+
+The sweep handles up to ten expired leases and ten eligible sends. Transient refusals or connection refusal schedule a retry after 30 seconds, doubling to a 1,800-second base cap with up to ten seconds of jitter. The default is five attempts per cycle. Permanent refusal and exhaustion stop. An expired 120-second lease, uncertain connection loss or unknown result requires manual review. SMTP acceptance can precede a failed database write. Submission records transport acceptance only. Exactly-once inbox delivery cannot be guaranteed.
+
+Check the capture inbox before retrying uncertain work. A confirmed retry keeps the delivery identity. A confirmed resend of submitted mail creates a new identity. Both retain attempt history and create an audit event. No automatic resend follows successful submission.

@@ -120,3 +120,12 @@ header [aria-current=page] { color: var(--green); text-decoration: underline; te
 #photo-list button { color: var(--green); text-decoration: underline; min-height: 44px }
 #photos { margin-block: .75rem }
 #quote-form button:disabled { cursor: progress }
+
+.staff-section, .staff-filters { margin-block: 1.5rem; overflow-wrap: anywhere }
+.staff-filters { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); align-items: end }
+.staff-filters .actions { grid-column: 1/-1; flex-wrap: wrap }
+.staff-filters button, .staff-section button { min-height: 44px }
+.staff-delivery { border-top: 1px solid #dce5eb; padding-block: 1rem }
+.staff-section a, .staff-filters a { text-decoration: underline }
+.staff-section p { margin-block: .6rem }
+.staff-filters :focus-visible, .staff-section :focus-visible { outline: 3px solid var(--green); outline-offset: 3px }

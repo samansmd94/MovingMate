@@ -33,3 +33,11 @@ quotes.0004_submission_quoteattachment creates Submission and QuoteAttachment. n
 Submission has a keyed SHA-256 digest as primary key, a keyed payload digest, an indexed expiry and one unique quote FK with cascade. The signed form token expires 24 hours after issue. The stored key expires 24 hours after acceptance. A fresh form permits an independent request. The digest includes normalized fields, locale and ordered original image hashes. Filename and declared MIME type are ignored. Reusing an accepted key with a different valid payload yields 409.
 
 Attachment UUIDs and private storage UUIDs are independent. The storage key is unique. The quote FK is indexed and protects the quote from deletion while attachments remain. Size and JPEG type have database checks. Creation and indexed expiry support later retention. Notification intents have an indexed quote FK with cascade, a unique quote/kind pair, a kind check and a state/creation index. Customer locale follows the submission. Staff uses English.
+
+## Sprint 1 additive migrations
+
+- `accounts.0002_auditevent_stafffactor_recoverycode` adds one encrypted factor per user, a generation identifier, the last accepted time step, hashed single-use recovery codes and minimal audit records.
+- `dashboard.0001_initial` adds quote-linked notes with author and creation time. The note index supports chronological retrieval.
+- `notifications.0002_delivery_lifecycle` retains quote/kind uniqueness. It adds channel, delivery identity, state, lease, attempt counters, due and submission times, failure classification and indexed lookup. Attempt numbers are unique per intent. Constraints couple processing to a lease, retry to a due time and submission to an acceptance timestamp.
+
+Historical intents default to disabled with no delivery identity or attempts. The migration creates no retroactive work. Attempts and notes follow the quote. Retention for audit records, backups and physical media requires separate approval.

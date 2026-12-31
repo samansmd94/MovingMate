@@ -1419,3 +1419,19 @@ msgstr "此表单已过期或已使用。请核对信息后发起新请求。"
 
 msgid "The proposed retention period is 12 months for quotes and 90 days for photos and future chat history. Local staff can access optional photos for 90 days. Automated deletion is not active. The external demo does not accept photos."
 msgstr "建议报价请求保留12个月，照片及将来的聊天记录保留90天。本地员工可在90天内查看选传照片。自动删除尚未启用。外部演示不接受照片。"
+
+msgid "MoveMate received your estimate request"
+msgstr "MoveMate 已收到您的报价申请"
+
+#, python-format
+msgid "Hello %(customer)s,"
+msgstr "您好，%(customer)s！"
+
+msgid "We received your estimate request."
+msgstr "我们已收到您的报价申请。"
+
+msgid "Our team will review your details and contact you to discuss the move."
+msgstr "我们的团队会查看您提供的信息，并联系您讨论搬家安排。"
+
+msgid "Your request does not reserve a date or confirm a price."
+msgstr "提交申请不代表已预订日期或确认价格。"

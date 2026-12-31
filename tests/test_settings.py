@@ -22,6 +22,8 @@ def configure_production(monkeypatch):
         "DJANGO_SECRET_KEY": get_random_secret_key(),
         "DJANGO_DEBUG": "0",
         "DJANGO_ALLOWED_HOSTS": "movemate.example",
+        "MOVEMATE_CAPTURE": "0",
+        "MOVEMATE_ENABLE_STAFF": "0",
         "POSTGRES_DB": "config_only",
         "POSTGRES_USER": "config_only",
         "POSTGRES_PASSWORD": "config-check-only",
@@ -31,9 +33,12 @@ def configure_production(monkeypatch):
         monkeypatch.setenv(key, value)
 
 
+@pytest.mark.parametrize("inherited_capture", ["0", "1"])
 def test_production_settings_are_secure_and_provider_credentials_do_not_activate_services(
     monkeypatch,
+    inherited_capture,
 ):
+    monkeypatch.setenv("MOVEMATE_CAPTURE", inherited_capture)
     configure_production(monkeypatch)
     monkeypatch.setenv("OPENAI_API_KEY", "fixture")
     monkeypatch.setenv("GOOGLE_PLACES_API_KEY", "fixture")
@@ -46,6 +51,9 @@ def test_production_settings_are_secure_and_provider_credentials_do_not_activate
     assert production.SECURE_SSL_REDIRECT
     assert not hasattr(production, "SECURE_PROXY_SSL_HEADER")
     assert not production.PAID_INTEGRATIONS_ENABLED
+    assert production.NOTIFICATION_CHANNEL == "disabled"
+    assert "dummy" in production.EMAIL_BACKEND
+    assert production.ROOT_URLCONF == "config.urls"
 
 
 @pytest.mark.parametrize(
@@ -57,6 +65,8 @@ def test_production_settings_are_secure_and_provider_credentials_do_not_activate
         ("DJANGO_ALLOWED_HOSTS", ".movemate.example"),
         ("DJANGO_ALLOWED_HOSTS", "movemate.example:443"),
         ("DJANGO_DEBUG", "1"),
+        ("MOVEMATE_CAPTURE", "1"),
+        ("MOVEMATE_ENABLE_STAFF", "1"),
         ("POSTGRES_PASSWORD", "movemate-local-only"),
         ("POSTGRES_HOST", None),
     ],
@@ -67,9 +77,10 @@ def test_production_rejects_missing_or_unsafe_configuration(monkeypatch, key, va
         monkeypatch.delenv(key)
     else:
         monkeypatch.setenv(key, value)
-    with pytest.raises(
-        ImproperlyConfigured, match=key.split("_")[0] if value is None else None
-    ):
+    expected = key.split("_")[0] if value is None else None
+    if key == "MOVEMATE_CAPTURE":
+        expected = "Local email capture is forbidden in production"
+    with pytest.raises(ImproperlyConfigured, match=expected):
         isolated_settings("production")
 
 

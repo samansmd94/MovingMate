@@ -1,6 +1,6 @@
 # Project status
 
-Phase 0 and its handover were accepted. See [Phase 5 closure](#phase-5-closure) for the current checkpoint and the [production roadmap review](#production-roadmap-review) for the longer plan. The earlier sections record historical verification results.
+Phase 0 and its handover were accepted. See [Sprint 1.14 final verification](#sprint-114-final-verification) for the current checkpoint and the [production roadmap review](#production-roadmap-review) for the longer plan. The earlier sections record historical verification results.
 
 ## Foundation
 
@@ -272,6 +272,40 @@ The earlier 132-test Docker run, three staticfiles warnings, 3/3 motion result a
 
 ### Production requirements
 
-Phase 6 owns notification delivery, asynchronous workers, retries and recovery. Phase 7 owns staff MFA, expanded filtering, pagination and dashboard operations. The current list shows at most 50 requests. Production requires distributed abuse protection, operational security checks, deployment verification, static collection and WhiteNoise delivery.
+Phase 6 owns notification delivery, asynchronous workers, retries and recovery. Phase 7 owns staff MFA, expanded filtering, pagination and dashboard operations. The Phase 5 list showed at most 50 requests. Production requires distributed abuse protection, operational security checks, deployment verification, static collection and WhiteNoise delivery.
 
 Scheduled retention, physical deletion, legal holds and backup deletion procedures remain unfinished. JPEG, PNG and WebP are supported. HEIC is unsupported. Re-encoding does not provide comprehensive malware scanning. Qualified reviewers must approve translations and editorial content. Business details, pricing, legal copy, reviews and customer media require verification and approval before publication.
+
+## Sprint 1 verification
+
+December 31, 2026. Started on clean main at `a28fdce2e44f52db5b8b73beff762e6c576bdf3b`, matching origin/main. Phase 5 is committed and accepted. Sprint 1 covers Phases 6 and 7. At this initial checkpoint, owner acceptance and live infrastructure verification were pending. No paid services or external delivery. Additional cost CAD $0.
+
+- S1.1 reconciled the existing atomic quote workflow and staff model. S1.2 added Compose Redis, Mailpit, Celery worker and scheduler. Configuration validated locally.
+- S1.3–S1.7 implemented durable state, localized acknowledgements, company messages, asynchronous polling, retries and recovery. PostgreSQL locking and in-memory message tests passed.
+- S1.8–S1.10 implemented the paginated dashboard, MFA, recovery, shared rate limiting, protected downloads, CSV and audit. Tests used isolated cache and email backends.
+- S1.11 passed native regression. The Docker socket denied access. Redis, Mailpit and SMTP were unavailable locally. Live worker, scheduler, shared Redis limits, SMTP delivery and container readiness require owner-local checks.
+- S1.12 documents [startup](../README.md#sprint-1-startup), [testing](TESTING_STRATEGY.md#sprint-1-regression) and [owner acceptance](ACCEPTANCE_CRITERIA.md#sprint-1-owner-walkthrough). Sprint 2 awaits authorization.
+
+Three migrations applied on native PostgreSQL. The comparison retained one user, ten quotes, one attachment and four historical intents field for field across existing columns. All four remained disabled with zero attempts. No new historical intents were created.
+
+The initial native suite passed 154 tests in 12.43 seconds and three motion tests in 271.58 ms. Django checks, migration consistency, Ruff, uv lock, frontend build, gettext, Compose configuration and Git whitespace checks passed. Each draft catalog contains 470 translated messages. Gettext flagged missing revision date, translator and team headers. npm warned about the http-proxy environment setting. No human translation approval is implied.
+
+## Sprint 1.13 owner acceptance and technical correction
+
+December 31, 2026. The owner accepted Sprint 1 with [26/26 checks passed](ACCEPTANCE_CRITERIA.md#sprint-1-owner-walkthrough), zero failed, zero pending and zero outstanding functional observations. The owner verified local customer and company delivery in Mailpit, all four languages, separate delivery states and recovery after a Mailpit outage. MFA enrollment, TOTP, recovery, staff access controls, dashboard operations and mobile usability passed. Additional expenditure was CAD $0.
+
+Owner-local dependency synchronization and MFA key setup succeeded. After a transient GHCR metadata timeout, the second Docker build completed 32/32 steps in 30.7 seconds. All six services were healthy. Redis returned PONG and one Celery node replied pong. Django checks, migration consistency, pending migration and tracked whitespace checks passed.
+
+The original Docker run reported 153 passed, one failed and three known staticfiles warnings in 24.05 seconds. The production settings test inherited MOVEMATE_CAPTURE=1 and triggered the intended production rejection. The owner's diagnostic with capture disabled passed in 0.06 seconds. The test helper now sets explicit capture and staff defaults with pytest monkeypatch. The rejection test explicitly enables capture and checks the error. Production settings remain unchanged.
+
+Both inherited capture modes passed 14 settings tests each in 0.03 seconds. The focused live Redis test passed in 2.66 seconds. The final capture-enabled native PostgreSQL run with live Redis passed **156 tests in 14.11 seconds**. Ruff passed for both affected files. The [testing procedure](TESTING_STRATEGY.md#sprint-1-regression) recorded the container rerun pending at that checkpoint. Docker socket access was denied during this session. At that checkpoint, the corrected container run and owner Git closure remained pending. Sprint 2 requires separate authorization.
+
+Production still requires approved email content and sender, managed secrets, private Redis, trusted proxy configuration, distributed public abuse protection, retention and deployment verification. Staff routes remain disabled in production.
+
+## Sprint 1.14 final verification
+
+December 31, 2026. **Sprint 1 is technically verified and owner accepted, ready for Git closure.** The owner rebuilt the web image. All 28 steps finished in 5.1 seconds, with overall build completion in 5.2 seconds. The web container became healthy in 13.9 seconds. Local email capture remained enabled and the live Redis check used `MOVEMATE_TEST_REDIS_URL=redis://redis:6379/0`.
+
+The corrected Docker PostgreSQL regression passed **156/156 in 27.32 seconds**, with zero failures and zero skips. Three previously documented warnings concerned the missing `/app/staticfiles/` directory in external-demo tests. Production static collection and WhiteNoise delivery still require deployment verification.
+
+The final record includes 156/156 native PostgreSQL tests, 3/3 motion tests and 26/26 owner checks with no outstanding observations. Additional expenditure was CAD $0. All Sprint 1 technical gates passed. Original Phases 6 and 7 are technically and functionally complete for local development. Git closure remains pending. Sprint 2 requires separate authorization. Production restrictions and outstanding release requirements remain in effect.

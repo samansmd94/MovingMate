@@ -1,3 +1,5 @@
+from uuid import uuid4
+
 from django.contrib.auth.models import AbstractUser
 from django.contrib.auth.models import UserManager as DjangoUserManager
 from django.core.validators import RegexValidator
@@ -43,3 +45,35 @@ class User(AbstractUser):
     def save(self, *args, **kwargs):
         self.username = self.normalize_username(self.username)
         return super().save(*args, **kwargs)
+
+
+class StaffFactor(models.Model):
+    user = models.OneToOneField(
+        User, on_delete=models.CASCADE, related_name="staff_factor"
+    )
+    encrypted_secret = models.BinaryField()
+    enrolled_at = models.DateTimeField(null=True)
+    last_step = models.BigIntegerField(default=-1)
+    generation = models.UUIDField(default=uuid4)
+
+
+class RecoveryCode(models.Model):
+    factor = models.ForeignKey(
+        StaffFactor, on_delete=models.CASCADE, related_name="codes"
+    )
+    digest = models.CharField(max_length=128)
+    consumed_at = models.DateTimeField(null=True)
+
+
+class AuditEvent(models.Model):
+    actor = models.ForeignKey(User, on_delete=models.SET_NULL, null=True)
+    action = models.CharField(max_length=40)
+    target = models.PositiveBigIntegerField(null=True)
+    created_at = models.DateTimeField(auto_now_add=True, db_index=True)
+
+    class Meta:
+        ordering = ["-created_at", "-pk"]
+
+    @classmethod
+    def record(cls, actor, action, target=None):
+        cls.objects.create(actor=actor, action=action, target=target)

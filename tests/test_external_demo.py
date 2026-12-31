@@ -69,6 +69,9 @@ def test_missing_secret(monkeypatch, key):
 def test_restricted_routes(demo, settings):
     assert not settings.DEBUG and not settings.PAID_INTEGRATIONS_ENABLED
     assert not settings.QUOTE_PHOTOS_ENABLED
+    assert settings.NOTIFICATION_CHANNEL == "disabled"
+    for endpoint in ("/staff/verify/", "/staff/export/", "/staff/audit/"):
+        assert demo.get(endpoint).status_code == 404
     assert b'name="photos"' not in demo.get("/en/quote/").content
     assert demo.post("/en/quote/", {"photos": "sample"}).status_code == 415
     assert (

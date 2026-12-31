@@ -175,4 +175,44 @@ The owner passed 29/29 checks with zero failures and zero pending. Container ver
 
 **December 31, 2026 — 3/3 PASS.** The owner confirmed all three behaviors above. The ordering observation is resolved. There were zero failures, zero pending checks and no additional observations.
 
-The combined result is **32/32** across the original and corrective reviews. The nine implementation milestones and Phase 5.10 are accepted for local development. The [final verification record](PROJECT_STATUS.md#phase-5-closure) distinguishes the 133 native PostgreSQL passes from the earlier 132 Docker passes and three warnings. Git closure remains pending. Phase 6 requires separate authorization.
+The combined result is **32/32** across the original and corrective reviews. The nine implementation milestones and Phase 5.10 are accepted for local development. The [final verification record](PROJECT_STATUS.md#phase-5-closure) distinguishes the 133 native PostgreSQL passes from the earlier 132 Docker passes and three warnings. The owner subsequently completed Git closure at `a28fdce`.
+
+## Sprint 1 owner walkthrough
+
+**December 31, 2026 — 26/26 PASS.** The owner confirmed zero failures, zero pending checks and zero outstanding functional observations. The interactive counter stopped at 25. The owner explicitly confirmed check 26. The accepted walkthrough below records the actual scope.
+
+The local [startup](../README.md#sprint-1-startup) uses fictional records and Mailpit at `http://127.0.0.1:8025/`.
+
+1. Check all six services with `docker compose ps`. Verify `/health/`.
+2. Submit `/en/quote/` once. Verify one confirmation reference and one new request.
+3. Confirm a customer acknowledgement with the same reference, date and no booking promise.
+4. Confirm the English company message at sales@example.test, without photos or addresses.
+5. Repeat with `/fa/quote/`, `/pa/quote/` and `/zh-hans/quote/` using fresh forms. Check the stored language, Persian RTL and both email formats.
+6. Compare the two separate delivery states for each request. Check the reference and attempt count.
+7. Stop Mailpit with `docker compose stop mailpit`, submit another fictional quote and check the retry state. Restart with `docker compose start mailpit`. Verify recovery without duplicate submissions. If uncertain, check Mailpit before any retry.
+8. Sign in at `/staff/login/` with a local staff account. Try an incorrect password first.
+9. Enroll using the QR, enter the current code and store recovery codes privately. Verify the next login requires MFA.
+10. Sign out and use one recovery code. Repeat the login and confirm that the same code fails.
+11. Check a separate browser session for denied dashboard, export and photo access. Verify password-only access remains blocked.
+12. Compare total, New, Contacted, today, seven-day and notification attention counts at `/staff/`.
+13. Search by reference and name. Apply date and status filters, then clear.
+14. Check 25 rows per page with enough fictional records. With fewer, verify the single-page indicator and use the automated multi-page test.
+15. Verify pagination with sufficient records.
+16. Confirm New before Contacted and newest first within each group.
+17. Open a request and compare its contact, move details, language and Pacific timestamp.
+18. Add an internal note and reload.
+19. Mark Contacted and check the saved status and position.
+20. Download the synthetic photo through its protected link.
+21. Inspect attempt history and confirm a deliberate resend.
+22. Export a filtered CSV.
+23. Check relevant actions at `/staff/audit/`.
+24. Check the staff list and details on a narrow viewport.
+25. Verify a separate session cannot access the original confirmation.
+26. Verify the cinematic homepage and public quote experience.
+
+| Area | Passed |
+|---|---:|
+| Infrastructure and notifications | 7/7 |
+| Authentication and security | 4/4 |
+| Staff dashboard | 8/8 |
+| Operations and existing functionality | 6/6 |

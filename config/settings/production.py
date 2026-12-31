@@ -50,3 +50,11 @@ SESSION_COOKIE_HTTPONLY = True
 CSRF_COOKIE_SECURE = True
 SECURE_SSL_REDIRECT = True
 SECURE_HSTS_SECONDS = 31536000
+
+# Staff routes remain unmounted until separate release approval.
+if environ.get("MOVEMATE_CAPTURE") == "1":
+    raise ImproperlyConfigured("Local email capture is forbidden in production.")
+if environ.get("MOVEMATE_ENABLE_STAFF") == "1":
+    raise ImproperlyConfigured(
+        "Production staff activation requires a separate release."
+    )

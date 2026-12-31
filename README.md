@@ -1,6 +1,6 @@
 # MoveMate
 
-MoveMate is a Django website for moving services in Metro Vancouver, BC, Alberta and across Canadian provinces. The local demo includes a cinematic homepage, a quote workflow and an English staff dashboard. The owner accepted Phase 3 and milestone 3.8 for local development on December 28, 2026. The owner accepted Phase 4 for local development on December 30, 2026. Phase 4 Git closure is recorded at 34b1426. The owner accepted Phase 5 for local development on December 31, 2026. All 32 checks passed across the original and corrective reviews. Git closure awaits owner execution. Phase 6 requires separate authorization. The Persian, Punjabi and Simplified Chinese catalogs remain drafts.
+MoveMate is a Django website for moving services in Metro Vancouver, BC, Alberta and across Canadian provinces. The local demo includes a cinematic homepage, a quote workflow and an English staff dashboard. The owner accepted Phase 3 and milestone 3.8 for local development on December 28, 2026. The owner accepted Phase 4 for local development on December 30, 2026. Phase 4 Git closure is recorded at 34b1426. The owner accepted Phase 5 for local development on December 31, 2026. All 32 checks passed across the original and corrective reviews. Phase 5 is committed at `a28fdce`. The owner accepted Sprint 1 on December 31, 2026 with 26/26 checks passed. All six services were healthy. Mailpit delivery, outage recovery, MFA and staff operations passed. The capture-enabled native PostgreSQL suite passed 156 tests with live Redis. The corrected Docker PostgreSQL suite passed 156 tests with live Redis and three documented staticfiles warnings. All three motion tests passed. Phases 6 and 7 are technically and functionally complete for local development. Git closure remains pending. Additional expenditure was CAD $0. Sprint 2 requires separate authorization. See the [verification record](docs/PROJECT_STATUS.md#sprint-114-final-verification) and [owner walkthrough](docs/ACCEPTANCE_CRITERIA.md#sprint-1-owner-walkthrough). The Persian, Punjabi and Simplified Chinese catalogs remain drafts.
 
 ## Project documents
 
@@ -20,6 +20,8 @@ MoveMate is a Django website for moving services in Metro Vancouver, BC, Alberta
 
 ## Local foundation
 
+For the complete operations stack, follow [Sprint 1 startup](#sprint-1-startup).
+
 Prerequisites are Python 3.13, uv, Node 24 LTS with npm, and Docker with the Compose plugin. The Python and npm lockfiles are authoritative. Phase 1 includes a JSON liveness endpoint and the initial accounts migration.
 
 ### Compose startup
@@ -32,7 +34,7 @@ docker compose up -d --wait db
 docker compose run --rm web python manage.py migrate --noinput
 docker compose up -d --wait web
 curl --fail http://127.0.0.1:8000/health/
-docker compose run --rm -e DJANGO_SETTINGS_MODULE=config.settings.testing web pytest
+docker compose run --rm web pytest --ds=config.settings.testing -q --tb=short
 docker compose down
 ```
 
@@ -47,7 +49,7 @@ uv lock --check
 uv sync --locked
 npm ci
 npm run build
-docker compose up -d --wait db
+docker compose up -d --wait db redis
 uv run --locked --env-file .env python manage.py check
 uv run --locked --env-file .env python manage.py migrate --noinput
 uv run --locked --env-file .env python manage.py makemigrations --check --dry-run
@@ -127,7 +129,7 @@ uv run --locked --env-file .env pytest --ds=config.settings.testing -q --tb=shor
 node --test tests/motion.test.mjs
 ```
 
-Each catalog contains 465 translated entries including one plural entry. All three await qualified linguistic review. See the [terminology glossary](docs/TRANSLATION_GLOSSARY.md) and [owner acceptance record](docs/ACCEPTANCE_CRITERIA.md#phase-38-owner-retest) for the 24/24 final result and 5/5 corrective retest.
+Each catalog contains 470 translated entries including one plural entry. All three await qualified linguistic review. See the [terminology glossary](docs/TRANSLATION_GLOSSARY.md) and [owner acceptance record](docs/ACCEPTANCE_CRITERIA.md#phase-38-owner-retest) for the 24/24 final result and 5/5 corrective retest.
 
 ## Phase 4 public website
 
@@ -166,3 +168,45 @@ Open /en/quote/ or the corresponding fa, pa or zh-hans form. Use fictional detai
 ### Phase 5.10 staff ordering
 
 With the existing PostgreSQL container running, use `uv run --locked --env-file .env pytest --ds=config.settings.testing -q --tb=short tests/test_phase5.py::test_staff_quote_priority_and_contacted_chronology`. For the containerized site, run `docker compose build web` followed by `docker compose up -d --no-deps --wait web` because the image copies the source. The owner passed the [focused retest](docs/ACCEPTANCE_CRITERIA.md#phase-510-focused-owner-retest) and the final native PostgreSQL suite passed 133 tests. The earlier Docker run passed 132 tests with three staticfiles warnings.
+
+## Sprint 1 startup
+
+Use the [regression commands](docs/TESTING_STRATEGY.md#sprint-1-regression) for the corrected production settings tests and shared Redis check. The initial Docker regression inherited development capture in a production test. Test isolation now sets the intended flags for each test while preserving the production prohibition. No live providers were activated. Additional expenditure was CAD $0.
+
+Use fictional data only. Keep the existing `.env`, database and private volume. The following setup generates a local MFA key only if absent or empty. Keep an encrypted backup separate from the database. Changing the key without a migration invalidates existing authenticator secrets.
+
+```bash
+umask 077
+cp -n .env.example .env
+uv sync --locked
+uv run --locked python - <<'PY'
+from pathlib import Path
+from cryptography.fernet import Fernet
+path = Path(".env")
+entries = [line.partition("=")[2].strip() for line in path.read_text().splitlines()
+           if line.startswith("MOVEMATE_MFA_KEY=")]
+if len(entries) > 1:
+    raise SystemExit("Resolve duplicate MFA key entries before continuing.")
+if entries and entries[0]:
+    Fernet(entries[0].encode())
+else:
+    key = Fernet.generate_key().decode()
+    if entries:
+        path.write_text(path.read_text().replace("MOVEMATE_MFA_KEY=", "MOVEMATE_MFA_KEY=" + key))
+    else:
+        with path.open("a") as file:
+            file.write("\nMOVEMATE_MFA_KEY=" + key + "\n")
+PY
+export MOVEMATE_CAPTURE=1
+docker compose up -d --wait db redis mailpit
+docker compose build web worker scheduler
+docker compose run --rm --no-deps web python manage.py migrate --noinput
+docker compose up -d --wait --no-build web worker scheduler
+docker compose ps
+```
+
+Use [staff login](http://127.0.0.1:8000/staff/login/), [quote form](http://127.0.0.1:8000/en/quote/) and [Mailpit](http://127.0.0.1:8025/). Existing staff keep their passwords. For a new local account run `docker compose exec web python manage.py create_demo_staff manager` and enter a unique password interactively. Enroll on a trusted device, scan the QR code locally and save the one-time recovery codes in a password manager. See [recovery and security](docs/SECURITY_PRIVACY.md#sprint-1-staff-security).
+
+For daily use export the same capture setting and run `docker compose up -d --wait --no-build`. Stop with `docker compose stop scheduler worker web mailpit redis db`. Rebuild only changed application services after source or dependency edits. Leave capture off for normal development. A quote created with capture off stays disabled.
+
+For native Django, stop the Compose web service and keep the database, Redis, Mailpit, worker and scheduler running. Use the same key and capture setting in both environments. Run `npm run build` for frontend changes, compile the three catalogs after translation edits and start `uv run --locked --env-file .env python manage.py runserver 127.0.0.1:8000`. Native Django uses loopback Redis and PostgreSQL. Only the container worker needs SMTP access.
