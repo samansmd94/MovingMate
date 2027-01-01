@@ -50,5 +50,8 @@ EMAIL_TIMEOUT = 5
 STAFF_RECIPIENT = environ.get("MOVEMATE_STAFF_RECIPIENT", "sales@example.test")
 STAFF_ORIGIN = environ.get("MOVEMATE_STAFF_ORIGIN", "")
 
+ANALYTICS_MODE = "local" if environ.get("MOVEMATE_ANALYTICS") == "local" else "disabled"
+CAMPAIGN_SOURCES = tuple(environ.get("MOVEMATE_CAMPAIGN_SOURCES", "").split(","))
+REVIEW_MODE = "mock" if environ.get("MOVEMATE_REVIEWS") == "mock" else "disabled"
 CMS_ENABLED = True
 EDITORIAL_MOCK_ENABLED = True

@@ -14,7 +14,7 @@ HOST = "sample.trycloudflare.com"
 
 
 @pytest.fixture
-def demo(monkeypatch):
+def demo(monkeypatch, tmp_path):
     monkeypatch.setenv("DEMO_HOSTNAME", HOST)
     monkeypatch.setenv("DJANGO_SECRET_KEY", "a" * 96)
     monkeypatch.setenv("DEMO_DB_PASSWORD", "b" * 64)
@@ -33,6 +33,9 @@ def demo(monkeypatch):
     options = {
         k: v for k, v in vars(config).items() if k.isupper() and k != "DATABASES"
     }
+    # WhiteNoise indexes the collected directory at startup. Use an isolated static root.
+    options["STATIC_ROOT"] = tmp_path / "staticfiles"
+    options["STATIC_ROOT"].mkdir()
     with override_settings(**options):
         yield Client(
             enforce_csrf_checks=True, HTTP_HOST=HOST, HTTP_X_FORWARDED_PROTO="https"

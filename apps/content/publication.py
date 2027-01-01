@@ -21,6 +21,7 @@ class Catalog:
         self.local = local_preview(request)
         self.items = {}
         self.english = {}
+        self.published = {}
         self.eligible = defaultdict(set)
         self.known = set()
         self.imported = False
@@ -38,13 +39,17 @@ class Catalog:
             key = rev.entry.key
             if rev.language == "en":
                 self.english[key] = rev
-            if rev.state == "published":
-                self.eligible[key].add(rev.language)
+            if rev.state == "published" and rev.reviewer_id and rev.approved_at:
+                self.published[key, rev.language] = rev
             self.known.add(key)
             if rev.language == self.language:
                 self.items[key] = rev
         self.known.update(entry.key for entry in Entry.objects.only("kind", "slug"))
         self.imported = "home" in self.known
+        for (key, language), revision in self.published.items():
+            source = self.published.get((key, "en"))
+            if source and (language == "en" or revision.source_id == source.pk):
+                self.eligible[key].add(language)
         for key, rev in list(self.items.items()):
             if rev.source_id and (
                 key not in self.english or rev.source_id != self.english[key].pk
@@ -127,26 +132,53 @@ class Catalog:
     def videos(self):
         from dataclasses import replace
 
-        from apps.core.trust import eligible_video, public_trust
+        from .video import approved_video
 
         if not settings.CMS_ENABLED:
-            return public_trust()["videos"]
+            return []
+        if len(settings.EDITORIAL_VIDEOS) != len(
+            {item.identifier for item in settings.EDITORIAL_VIDEOS}
+        ):
+            return []
         videos = {
-            v.identifier: v for v in settings.EDITORIAL_VIDEOS if eligible_video(v)
+            v.identifier: v for v in settings.EDITORIAL_VIDEOS if approved_video(v)
         }
         result = []
-        for item in self.groups("video"):
+        for revision in self.items.values():
+            if (
+                revision.entry.kind != "video"
+                or revision.state != "published"
+                or not revision.reviewer_id
+            ):
+                continue
+            item = revision.payload
             video = videos.get(item["video_source"])
-            if video and video.caption_language == self.language:
+            if (
+                video
+                and video.caption_language == self.language
+                and video.transcript == item["transcript"]
+            ):
                 result.append(
                     replace(
                         video,
+                        source=reverse(
+                            "video_asset", args=[video.identifier, "source"]
+                        ),
+                        poster=reverse(
+                            "video_asset", args=[video.identifier, "poster"]
+                        ),
+                        captions=reverse(
+                            "video_asset", args=[video.identifier, "captions"]
+                        ),
                         title=item["title"],
                         description=item["summary"],
                         transcript=item["transcript"],
+                        order=item.get("order")
+                        if item.get("order") is not None
+                        else video.order,
                     )
                 )
-        return result
+        return sorted(result, key=lambda video: video.order)
 
     def media(self, key):
         if not key:

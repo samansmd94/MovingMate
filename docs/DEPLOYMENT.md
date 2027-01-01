@@ -112,3 +112,9 @@ The [official Compose workflow](../README.md#start-locally) uses a private one-t
 The init service waits for an authenticated database health check, then runs migrations and the missing-entry import in sequence. A failure blocks the application services. Existing editorial revisions, staff accounts and MFA factors remain intact. A completed init container is expected. On updates, rebuild the application image and let Compose reconcile the dependent services. Avoid partial image builds that leave long-running processes on different revisions.
 
 Keep the original credentials for existing volumes. The bootstrap password is necessary on a fresh database only. The setup script creates credentials without replacing existing files. Local capture accepts fictional addresses only. Production remains fail closed. Never publish a development service or its database.
+
+## Sprint 3 release preparation
+
+Continue using the [official Compose startup](../README.md#start-locally). The local readiness endpoint checks database and cache connectivity. Health remains independent of both. The production URL configuration still mounts health only. Keep private media and credentials outside the build context. Validate the shared image, migrations, local capture and service health before any later release.
+
+For an authorized deployment, supply approved hosts and an HTTPS canonical origin, separate production credentials and private PostgreSQL and Redis connections. Verify TLS termination and trusted proxy handling before adding forwarded headers. Configure non-root Gunicorn behind a bounded reverse proxy. Redact query strings, bodies and private identifiers from access logs. Collect static files into a fresh directory and verify fingerprints, MIME types and compression. Test backup restoration and deletion replay. Monitor worker and scheduler health, outbox lag, storage and retention errors. Keep live services and public routes disabled until release approval.

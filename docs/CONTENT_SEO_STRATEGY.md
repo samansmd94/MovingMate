@@ -86,3 +86,11 @@ The local pages answer questions about the particular move. For example, an offi
 ## Phase 4.11 scope
 
 The counts above describe Phase 4.10. The owner requested shorter homepage copy. The removed sections now live in the editorial backlog. The five draft articles have localized bodies for local review. Keep all draft routes out of sitemaps and indexing signals.
+
+## Sprint 3 search and marketing preparation
+
+Use a verified HTTPS canonical origin that matches an explicit allowed host. Reject localhost, temporary tunnels and unapproved hosts. The public route configuration serves robots.txt and sitemap.xml. Without an eligible origin or with debug enabled, crawlers are disallowed and the sitemap is empty. Use current editorial review and source checks for both canonical and alternate URLs. English is x-default when eligible. Exclude drafts, legal pages, transactions, private data and review placeholders. Organization markup carries the brand and homepage only. There is no review schema.
+
+The seven service and city guides link through their relevant local questions, preparation advice, published articles and estimate actions. Keep genuine service coverage distinct from office locations. Before launch, confirm business details, pricing, service areas and contact links. Configure approved Instagram, Facebook and WhatsApp destinations in the company editor. Leave missing contacts blank.
+
+After separate authorization, verify the Business Profile and Search Console domain ownership. Check robots and sitemap eligibility before submitting the sitemap. Inspect representative localized pages and monitor indexing errors. Confirm directory listings use consistent business details. Publish reviewed guides and consented media, invite genuine feedback and monitor opt-in conversions by approved campaign. Recheck consent and privacy obligations before enabling any external analytics.

@@ -154,7 +154,7 @@ def complete(job, output):
             "seo_description",
         }:
             raise ValidationError("Incomplete article proposal.")
-        payload = validate(entry, output, None)
+        payload = validate(entry, output, None, language)
         if language != "en":
             # A localized proposal requires an English source draft for human review.
             english = MockProvider().generate(

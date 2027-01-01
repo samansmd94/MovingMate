@@ -41,11 +41,26 @@ def test_empty_public_content(client):
     assert client.get("/_preview/trust/").status_code == 404
 
 
-def test_populated_reviews(client, monkeypatch):
+def test_populated_reviews(client, settings):
     batch = trust.ReviewSet(
         (SAMPLE,), True, "https://www.google.com/maps/example", 4.2, 45
     )
-    monkeypatch.setattr(trust, "APPROVED_REVIEWS", batch)
+    settings.REVIEW_MODE = "live"
+    settings.PAID_INTEGRATIONS_ENABLED = True
+    settings.REVIEW_PLACE_ID = "fixture"
+    settings.REVIEW_APPROVED_IDS = {"id"}
+    settings.REVIEW_PROVIDER = lambda _: replace(
+        batch,
+        entries=(
+            replace(
+                SAMPLE,
+                provider="google",
+                approved=True,
+                source_url="https://www.google.com/maps/review",
+                profile_url="https://www.google.com/maps/author",
+            ),
+        ),
+    )
     for path in ("/en/", "/en/reviews/"):
         html = client.get(path).content
         assert b"Selected five-star reviews" in html
@@ -99,12 +114,10 @@ def test_video_rejected(fields):
     assert not trust.eligible_video(replace(VIDEO, **fields))
 
 
-def test_video_deferred(client, monkeypatch):
-    monkeypatch.setattr(trust, "VIDEOS", (VIDEO, replace(VIDEO, published=False)))
+def test_video_deferred(client, settings):
+    settings.EDITORIAL_VIDEOS = (VIDEO, replace(VIDEO, published=False))
     html = client.get("/en/").content
-    assert html.count(b"<video ") == 1
-    assert b'preload="none"' in html and b"autoplay" not in html
-    assert b'kind="captions"' in html and b"Example transcript" in html
+    assert b"<video " not in html and b"Example transcript" not in html
 
 
 def test_preview_is_local_only(client):

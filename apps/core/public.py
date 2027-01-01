@@ -10,6 +10,7 @@ from .editorial import DRAFT_PAGES, render_blocks
 from .guides import SERVICE_GUIDES
 from .landing import CITY_QUESTIONS, LANDINGS, PLANNING_EXAMPLES
 from .pages import NEARBY, PAGES
+from .publication import available
 from .trust import public_trust
 
 
@@ -36,8 +37,14 @@ def public_page(request, slug=None):
                 "articles": [item for item in site.articles if item.slug != slug][:3],
                 "picture": site.media(data.get("media")),
                 "draft": not data or article.draft,
-                "service": site.page(PAGES[f"service_{article.service}"]),
-                "city": site.page(PAGES[f"city_{article.city}"]),
+                "service": site.page(PAGES[f"service_{article.service}"])
+                if site.visible(f"service_{article.service}")
+                and available(code, f"service_{article.service}")
+                else None,
+                "city": site.page(PAGES[f"city_{article.city}"])
+                if site.visible(f"city_{article.city}")
+                and available(code, f"city_{article.city}")
+                else None,
             },
         )
     page = site.page(PAGES[key], key)
@@ -92,8 +99,15 @@ def public_page(request, slug=None):
             else CHECKLIST,
             "timezone": settings.TIME_ZONE,
             "estimates": site.groups("pricing") or company.ESTIMATES_CAD,
-            **public_trust(),
+            **(public_trust(request) if key == "reviews" else {}),
             "parent": PAGES.get(page.parent),
+            "related_articles": [
+                item
+                for item in site.articles
+                if page.slug
+                and not getattr(item, "draft", True)
+                and page.slug in (item.city, item.service)
+            ][:3],
             "services": services,
             "cities": cities,
             "description": data.get("seo_description")

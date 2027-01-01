@@ -47,7 +47,11 @@ class Command(BaseCommand):
                 existing.add(name)
                 if name not in expected and info.st_mtime < cutoff:
                     orphaned.append(name)
-            expired = Submission.objects.filter(expires_at__lte=now)
+            expired = (
+                Submission.objects.filter(expires_at__lte=now, quote__legal_hold=False)
+                .exclude(quote__attachments__legal_hold=True)
+                .exclude(quote__conversation__legal_hold=True)
+            )
             self.stdout.write(
                 f"Missing: {len(expected - existing)}. Orphans: {len(orphaned)}. Expired keys: {expired.count()}."
             )

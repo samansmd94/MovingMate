@@ -16,6 +16,7 @@ SHARED = (
     "templates/public/footer.html",
     "apps/core/editorial.py",
     "apps/core/localization.py",
+    "apps/core/analytics.py",
 )
 SOURCES = {
     "home": (
@@ -54,6 +55,7 @@ SOURCES = {
     "errors": ("apps/core/errors.py", "templates/public/error.html"),
     "quote": ("templates/quote.html", "apps/quotes/forms.py", "apps/quotes/views.py"),
     "confirmation": ("templates/confirmation.html", "apps/quotes/views.py"),
+    "article": ("templates/public/article.html", "apps/core/public.py"),
 }
 
 

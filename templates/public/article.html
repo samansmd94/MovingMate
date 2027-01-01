@@ -21,8 +21,8 @@
   </article>
   <section class="page-section">
     <div class="actions">
-      <a href="{% url 'service' article.service %}">{{ service.title }}</a>
-      <a href="{% url 'city' article.city %}">{{ city.title }}</a>
+      {% if service %}<a href="{% url 'service' article.service %}">{{ service.title }}</a>{% endif %}
+      {% if city %}<a href="{% url 'city' article.city %}">{{ city.title }}</a>{% endif %}
       <a href="{% url 'checklist' %}">{% translate "Moving checklist" %}</a>
       <a class="btn" href="{% url 'quote' %}">{% translate "Get My Free Quote" %} ↗</a>
     </div>

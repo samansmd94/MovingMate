@@ -1,8 +1,16 @@
+from uuid import uuid4
+
 import pytest
 from django.core.cache import cache
 
 from apps.accounts.mfa import authenticator
 from apps.accounts.models import StaffFactor
+
+
+@pytest.fixture(autouse=True)
+def isolate_quote_limits(settings):
+    # Each test has a different counter namespace, even when the peer is loopback.
+    settings.QUOTE_LIMIT_NAMESPACE = uuid4().hex
 
 
 @pytest.fixture

@@ -19,7 +19,7 @@
 <p>{{ lead.moving_details|default:"No additional details"|linebreaksbr }}</p>
 </div>
 <div class="panel"><h3>Request status</h3><p class="break-all">{{ lead.customer_reference }}</p>
-<p>Language · {{ lead.submission_language }} · {{ lead.get_origin_display }}</p>
+<p>Language · {{ lead.submission_language }} · {{ lead.get_origin_display }}{% if lead.campaign_source %} · {{ lead.campaign_source }}{% endif %}</p>
 <h3>Available photos</h3>
 {% for photo in photos %}<p><a href="{% url 'lead_photo' lead.reference photo.pk %}">Download photo {{ forloop.counter }} · {{ photo.size|filesizeformat }}</a></p>{% empty %}<p>No available photos</p>{% endfor %}
 <p>Received {{ lead.created_at|date:"M j, Y, g:i A" }} Pacific</p>

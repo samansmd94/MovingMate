@@ -9,5 +9,5 @@ class Command(BaseCommand):
 
     def handle(self, *args, **kwargs):
         self.stdout.write(
-            f"Expired conversations: {Conversation.objects.filter(expires_at__lte=timezone.now()).count()}"
+            f"Expired conversations: {Conversation.objects.filter(expires_at__lte=timezone.now(), legal_hold=False).exclude(quote__legal_hold=True).count()}"
         )

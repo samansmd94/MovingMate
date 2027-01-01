@@ -21,8 +21,10 @@ INSTALLED_APPS = [
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "apps.core.security.ResponsePolicy",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "apps.core.localization.PublicLocaleMiddleware",
+    "apps.core.analytics.Attribution",
     "django.middleware.common.CommonMiddleware",
     "apps.quotes.limits.UploadBoundary",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -112,7 +114,8 @@ CELERY_BROKER_TRANSPORT_OPTIONS = {"socket_timeout": 5, "socket_connect_timeout"
 CELERY_WORKER_PREFETCH_MULTIPLIER = 1
 CELERY_BEAT_SYNC_EVERY = 1
 CELERY_BEAT_SCHEDULE = {
-    "dispatch-notifications": {"task": "notifications.dispatch", "schedule": 15.0}
+    "daily-retention": {"task": "quotes.retention", "schedule": 86400.0},
+    "dispatch-notifications": {"task": "notifications.dispatch", "schedule": 15.0},
 }
 
 CMS_ENABLED = False
@@ -121,3 +124,16 @@ EDITORIAL_MOCK_ENABLED = False
 EDITORIAL_TIMEOUT = 15
 EDITORIAL_QUEUE = "celery"
 EDITORIAL_VIDEOS = ()
+EDITORIAL_VIDEO_ROOT = BASE_DIR / "private-video"
+
+# Optional local integrations. Provider credentials alone never switch these on.
+REVIEW_MODE = "disabled"
+REVIEW_PLACE_ID = ""
+REVIEW_PROVIDER = None
+REVIEW_APPROVED_IDS = frozenset()
+CANONICAL_ORIGIN = ""
+ANALYTICS_MODE = "disabled"
+CAMPAIGN_SOURCES = ()
+QUOTE_REQUESTS_PER_HOUR = 30
+CHAT_RETENTION_DAYS = 90
+RETENTION_ENABLED = False

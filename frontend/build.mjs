@@ -10,7 +10,7 @@ for (const name of ['three.core.min.js', 'three.module.min.js']) {
 }
 const rounded = await readFile(three + '/examples/jsm/geometries/RoundedBoxGeometry.js', 'utf8')
 modules.set('rounded.js', rounded.replace("'three'", "'./three.module.min.js'"))
-for (const name of ['chat', 'start', 'navigation', 'chapters', 'carousel', 'scene', 'opening', 'timeline', 'models', 'landscape']) {
+for (const name of ['analytics', 'chat', 'start', 'navigation', 'chapters', 'carousel', 'scene', 'opening', 'timeline', 'models', 'landscape']) {
   const code = await readFile('frontend/motion/' + name + '.js', 'utf8')
   modules.set(name + '.js', code
     .replaceAll("'three'", "'./three.module.min.js'")

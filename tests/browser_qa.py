@@ -24,6 +24,9 @@ from config.celery import app
 
 
 def seed_articles():
+    from django.contrib.auth import get_user_model
+
+    reviewer = get_user_model().objects.create_user("qa-reviewer", is_staff=True)
     entry = Entry.objects.create(kind="article", slug="qa-moving-guide")
     source = None
     for language in ("en", "fa", "pa", "zh-hans"):
@@ -40,6 +43,8 @@ def seed_articles():
             payload=payload,
             source=source,
             state="published",
+            reviewer=reviewer,
+            approved_at=timezone.now(),
             seed=True,
         )
         if language == "en":
@@ -81,7 +86,7 @@ def browser_site(settings, transactional_db):
     """Run explicitly with pytest -s. The driver signals completion via a fresh file."""
     stop = Path(os.environ["MOVEMATE_BROWSER_DONE"])
     assert not stop.exists()
-    assert settings.SETTINGS_MODULE == "config.settings.testing"
+    assert os.environ.get("DJANGO_SETTINGS_MODULE") == "config.settings.testing"
     assert re.fullmatch(r"test_movemate_[a-f0-9]{32}", connection.settings_dict["NAME"])
     assert connection.settings_dict["USER"] == "movemate_test"
     assert settings.NOTIFICATION_CHANNEL == "test"
@@ -165,3 +170,48 @@ def test_browser_qa(browser_site, settings, django_user_model, monkeypatch):
     print(
         "Verified MFA, five jobs, four drafts, two quotes and four captured messages."
     )
+
+
+def measure_pages(get_response):
+    """Expose lab results in the disposable page only. No reporting endpoint."""
+
+    def middleware(request):
+        response = get_response(request)
+        if request.path in {"/en/", "/fa/"} and response.status_code == 200:
+            script = Path(__file__).with_name("lab.js").read_bytes()
+            response.content = response.content.replace(
+                b"</head>", b"<script>" + script + b"</script></head>"
+            )
+            response["Content-Length"] = str(len(response.content))
+            policy = response["Content-Security-Policy"]
+            response["Content-Security-Policy"] = policy.replace(
+                "script-src 'self'",
+                "script-src 'self' 'sha256-" + script_hash(script) + "'",
+            )
+        return response
+
+    return middleware
+
+
+def script_hash(script):
+    from base64 import b64encode
+    from hashlib import sha256
+
+    return b64encode(sha256(script).digest()).decode()
+
+
+def test_lab(browser_site, settings):
+    settings.MIDDLEWARE = [f"{__name__}.measure_pages", *settings.MIDDLEWARE]
+    browser_site()
+    assert not QuoteRequest.objects.exists()
+
+
+def test_sprint3_browser(browser_site, settings):
+    from apps.core.models import DailyEvent
+
+    settings.ANALYTICS_MODE = "local"
+    settings.REVIEW_MODE = "mock"
+    settings.CAMPAIGN_SOURCES = ("instagram",)
+    browser_site()
+    assert DailyEvent.objects.filter(event="service_view", source="instagram").exists()
+    assert not QuoteRequest.objects.exists()

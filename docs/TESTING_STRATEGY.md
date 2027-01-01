@@ -138,3 +138,25 @@ MOVEMATE_TEST_REDIS_URL=redis://127.0.0.1:56379/0 .venv/bin/python -m pytest --d
 ```
 
 Use the isolated messenger fixture above for browser checks. Verify English and Persian greetings, the local or other-city question, the optional checklist and a packing follow-up. Check that the latest reply is visible at the bottom and that scrolling back preserves the reading position. The [closure record](PROJECT_STATUS.md#sprint-218-conversation-and-closure) distinguishes the owner’s earlier Docker baseline from the corrected native result.
+
+## Sprint 3 local verification
+
+Use the existing PostgreSQL test role and Redis with a disposable database. Run the focused tests and then one integrated suite after corrections.
+
+```bash
+MOVEMATE_TEST_REDIS_URL=redis://127.0.0.1:56379/0 .venv/bin/python -m pytest --ds=config.settings.testing -q --tb=short tests/test_sprint3.py
+MOVEMATE_TEST_REDIS_URL=redis://127.0.0.1:56379/0 .venv/bin/python -m pytest --ds=config.settings.testing -q --tb=short
+```
+
+The focused Redis test requires the same URL as the integrated run. Use tests/browser_qa.py with the isolated fixture procedure above. Select test_sprint3_browser for opt-in and campaign checks. Select test_lab for timing. Read the data-lab attribute on the HTML element after five seconds. The test-only script samples LCP, layout shifts, interaction durations, transferred bytes and frame intervals. The script is absent from normal application pages.
+
+The analytics endpoint accepts only estimate_click, quote_start, phone_click, contact_click, chat_open, chat_estimate_start, service_view and video_play. The server records quote_success and chat_quote_success after a new quote commits. Test consent withdrawal, form retries, confirmation refresh and duplicate chat confirmations. The browser cannot submit conversion events. No payload includes customer details.
+
+For release verification, repeat dependency auditing with a reachable advisory service and the locked versions. Check the updated image only on an authorized Docker host. No new infrastructure is needed.
+
+```bash
+docker compose up --build -d --wait
+docker compose exec -e MOVEMATE_TEST_REDIS_URL=redis://redis:6379/0 web pytest --ds=config.settings.testing -q --tb=short
+```
+
+See the [Sprint 3 record](PROJECT_STATUS.md#sprint-3-readiness) for lab results and outstanding manual accessibility checks.

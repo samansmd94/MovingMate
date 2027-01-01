@@ -135,3 +135,7 @@ Use Docker Compose as the official local workflow. Generate credentials only for
 ## Sprint 2.18 conversation policy
 
 Use normalized, whole-phrase gettext matches for common exchanges after the unsafe-input check and before knowledge lookup. Keep only the previous session topic for context. A short affirmative reply can accept a checklist offer but never submits an estimate. Resolve destinations through the existing public eligibility checks. Preserve the approved design and distinguish the owner’s 3/3 subjective approval from automated verification. Keep live providers disabled.
+
+## Sprint 3 readiness decisions
+
+Keep delivery, providers and public production routes closed. Use a first-party opt-in counter instead of a third-party tracker. Accept only configured campaign labels. Use approved review IDs and private, fingerprinted video files under the existing editorial workflow. Keep dry-run retention as the default. Preserve the existing motion experience, local startup and external-demo isolation. The [verification record](PROJECT_STATUS.md#sprint-3-readiness) covers outstanding release work.

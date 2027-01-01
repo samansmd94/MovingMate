@@ -77,3 +77,9 @@ The dashboard consumes the notification service and records audit actions throug
 The local CMS imports stable page, service, area, FAQ, checklist, company, homepage and article identities. Run `python manage.py import_content` after migrations. It inserts missing entries and leaves existing revisions intact. The original source files support bootstrap and the restricted demo. The local portal saves separate revisions. Review, approve and publish are distinct staff actions. Publishing an English change invalidates translations tied to earlier sources. Unpublished edits leave the current snapshot intact.
 
 The assistant reads eligible snapshots and uses deterministic topic matching. It cannot invoke arbitrary tools. An explicit review and confirmation use the shared quote validator, idempotency service and transactional outbox. The dashboard identifies the origin.
+
+## Sprint 3 publication and measurement
+
+One request-scoped catalog supplies the public views and SEO eligibility. Reviewed CMS revisions require a current English source. Static interface approvals use the gettext digest registry. Articles also require eligible service and city destinations for indexing. The local preview remains isolated. The external demo excludes staff, analytics and video routes.
+
+Public conversions register after the new quote transaction commits. Replays return the existing quote before registering the callback. The browser can submit only approved interaction names. Redis counters use a keyed digest of the connected peer. The existing application image, initialization order and private volumes remain in place.

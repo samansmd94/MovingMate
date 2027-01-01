@@ -3,7 +3,7 @@
 <section class="wrap page-section reviews">
   <h2>{% translate "What our customers say" as original %}{{ cms.reviews|default:original }}</h2>
   {% if local_preview and not reviews.entries %}
-  <p class="draft-label">{% translate "Development placeholders" %} · {% translate "Google reviews" %}</p>
+  <p class="draft-label">{% if reviews.mock %}{% translate "Mock" %} · {% endif %}{% translate "Development placeholders" %} · {% translate "Google reviews" %}</p>
   <p>{% translate "No reviews or ratings are connected. These cards show where verified feedback will appear." %}</p>
   <div class="actions"><span>{% translate "Overall rating" %} —</span><span>{% translate "Review count" %} —</span></div>
   <div class="trust-grid">
@@ -18,7 +18,7 @@
   </div>
   <button class="btn" disabled>{% translate "View all reviews" %} · {% translate "Google profile unavailable" %}</button>
   {% else %}
-  {% if reviews.selected_five_star %}<p>{% translate "Selected five-star reviews" %}</p>{% endif %}
+  {% if reviews.selected_five_star %}<p>{% translate "Selected five-star reviews in provider order" %} · {% translate "Google Maps" %}</p>{% endif %}
   {% if reviews.overall_rating != None %}<p>{% translate "Overall rating" %} {{ reviews.overall_rating }} / 5</p>{% endif %}
   {% if reviews.count != None %}<p>{% translate "Review count" %} {{ reviews.count }}</p>{% endif %}
   <div class="trust-grid">

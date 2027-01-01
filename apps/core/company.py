@@ -19,7 +19,7 @@ def contact_links(details=None):
     if re.fullmatch(r"\+1[2-9][0-9]{9}", phone):
         yield phone, f"tel:{phone}"
     email = details["email"]
-    if email:
+    if email and not re.search(r"[?&#%\s]", email):
         try:
             validate_email(email)
         except ValidationError:
@@ -32,6 +32,8 @@ def contact_links(details=None):
         ("WhatsApp", "wa.me"),
     ):
         url = details[label.lower()]
+        if re.search(r"[\s\\]", url):
+            continue
         try:
             parts = urlsplit(url)
         except ValueError:
@@ -39,6 +41,10 @@ def contact_links(details=None):
         if (
             parts.scheme == "https"
             and parts.netloc in {domain, f"www.{domain}"}
-            and parts.path.strip("/")
+            and re.fullmatch(r"/[A-Za-z0-9_.-]+/?", parts.path)
+            and not parts.query
+            and not parts.fragment
+            and parts.path.strip("/") not in {".", ".."}
+            and (label != "WhatsApp" or re.fullmatch(r"/1[2-9][0-9]{9}/?", parts.path))
         ):
             yield label, url

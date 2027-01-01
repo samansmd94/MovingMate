@@ -1787,3 +1787,24 @@ msgstr "ਘਰ ਬਦਲਣ ਦੀ ਯੋਜਨਾ ਲਈ ਇਹ ਸੂਚੀ �
 
 msgid "No problem. What else would you like to know?"
 msgstr "ਕੋਈ ਗੱਲ ਨਹੀਂ। ਤੁਸੀਂ ਹੋਰ ਕੀ ਜਾਣਨਾ ਚਾਹੁੰਦੇ ਹੋ?"
+
+msgid "Optional analytics"
+msgstr "ਵਿਕਲਪਿਕ ਅੰਕੜੇ"
+
+msgid "Allow counts of service visits, clicks and completed estimates. A campaign label may be saved with your request. You can change your choice here."
+msgstr "ਸੇਵਾ ਪੰਨਿਆਂ ਦੇ ਦੌਰਿਆਂ, ਕਲਿੱਕਾਂ ਅਤੇ ਪੂਰੀਆਂ ਹੋਈਆਂ ਅੰਦਾਜ਼ੇ ਦੀਆਂ ਬੇਨਤੀਆਂ ਦੀ ਗਿਣਤੀ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ। ਤੁਹਾਡੀ ਬੇਨਤੀ ਨਾਲ ਮੁਹਿੰਮ ਦਾ ਨਾਂ ਸੰਭਾਲਿਆ ਜਾ ਸਕਦਾ ਹੈ। ਤੁਸੀਂ ਇੱਥੇ ਆਪਣੀ ਚੋਣ ਬਦਲ ਸਕਦੇ ਹੋ।"
+
+msgid "Allow analytics"
+msgstr "ਅੰਕੜਿਆਂ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ"
+
+msgid "Decline analytics"
+msgstr "ਅੰਕੜਿਆਂ ਤੋਂ ਇਨਕਾਰ ਕਰੋ"
+
+msgid "Mock"
+msgstr "ਨਮੂਨਾ"
+
+msgid "Google Maps"
+msgstr "ਗੂਗਲ ਮੈਪਸ"
+
+msgid "Selected five-star reviews in provider order"
+msgstr "ਚੁਣੀਆਂ ਪੰਜ ਸਿਤਾਰਿਆਂ ਵਾਲੀਆਂ ਸਮੀਖਿਆਵਾਂ ਗੂਗਲ ਦੇ ਕ੍ਰਮ ਵਿੱਚ"

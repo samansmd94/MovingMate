@@ -8,20 +8,28 @@ from django.http import HttpResponseBadRequest
 from django.shortcuts import redirect, render
 from django.utils.translation import gettext as _
 from django.views.decorators.cache import never_cache
+from django.views.decorators.debug import sensitive_post_parameters
 from django.views.decorators.http import require_http_methods, require_safe
 
+from apps.core import analytics
 from apps.core.localization import remember
 
 from .forms import QuoteForm
+from .limits import limit
 from .models import QuoteRequest
 from .submission import Conflict, issue_key, submit, verify_key
 
 
 @never_cache
+@sensitive_post_parameters()
 @require_http_methods(["GET", "POST"])
 def quote(request):
     status = 200
     posted = request.method == "POST"
+    if posted and not request.META.get("MOVEMATE_EXTERNAL_DEMO"):
+        blocked = limit(request, "submit", settings.QUOTE_REQUESTS_PER_HOUR)
+        if blocked:
+            return blocked
     switching = posted and "language" in request.POST
     scope = request.COOKIES.get("quote_scope")
     token = request.POST.get("submission_key") if posted else None
@@ -42,7 +50,15 @@ def quote(request):
         try:
             key = verify_key(token, scope)
             data = {field: form.cleaned_data[field] for field in form.Meta.fields}
-            lead = submit(data, files, request.LANGUAGE_CODE, key)
+            lead = submit(
+                data,
+                files,
+                request.LANGUAGE_CODE,
+                key,
+                analytics_source=analytics.source(request)
+                if analytics.consent(request)
+                else None,
+            )
         except (Conflict, signing.BadSignature):
             token = None
             status = 409

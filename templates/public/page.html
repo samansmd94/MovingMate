@@ -26,6 +26,16 @@
   {% if picture %}{% include "content/picture.html" %}{% endif %}
   {% if landing %}{% include "public/landing.html" %}{% endif %}
   {% if extra_questions %}<section class="page-section">{% include "questions.html" with questions=extra_questions %}</section>{% endif %}
+  {% if request.public_page == "privacy" and analytics_available %}
+  <section class="page-section">
+    <h2>{% translate "Optional analytics" %}</h2>
+    <p>{% translate "Allow counts of service visits, clicks and completed estimates. A campaign label may be saved with your request. You can change your choice here." %}</p>
+    <form method="post" action="{% url 'analytics_preference' %}">{% csrf_token %}
+      <button class="btn" name="choice" value="yes" aria-pressed="{{ analytics_consent|yesno:'true,false' }}">{% translate "Allow analytics" %}</button>
+      <button name="choice" value="no" aria-pressed="{{ analytics_consent|yesno:'false,true' }}">{% translate "Decline analytics" %}</button>
+    </form>
+  </section>
+  {% endif %}
   {% include "public/business.html" %}
   {% if request.public_page == "blog" %}
     <section class="page-section">
@@ -40,8 +50,7 @@
         <div class="actions">
           <a href="{% url 'pricing' %}">{% translate "Pricing" %}</a>
           <a href="{% url 'areas' %}">{% translate "Service areas" %}</a>
-          <a href="{% url 'city' 'vancouver' %}">{% translate "Vancouver" %}</a>
-          <a href="{% url 'city' 'burnaby' %}">{% translate "Burnaby" %}</a>
+          {% for city in cities %}<a href="{% url 'city' city.slug %}">{{ city.title }}</a>{% endfor %}
           <a href="{% url 'checklist' %}">{% translate "Moving checklist" %}</a>
         </div>
       </div>
@@ -75,6 +84,10 @@
     <div class="chips">{% for item in services %}<a href="{% url 'service' item.slug %}">{{ item.title }}</a>{% endfor %}</div>
   </section>
   {% endif %}
+  {% if related_articles %}<section class="page-section">
+    <h2>{% translate "Latest moving articles" %}</h2>
+    {% for item in related_articles %}<a href="{% url 'article' item.slug %}">{{ item.title }}</a>{% endfor %}
+  </section>{% endif %}
   <section class="page-section"><div class="banner"><h2>{% translate "Where’s next?" %}</h2><a class="btn" href="{% url 'quote' %}">{% translate "Get My Free Quote" as cta %}{{ page.cta|default:cta }} ↗</a></div></section>
 </div>
 {% endblock %}

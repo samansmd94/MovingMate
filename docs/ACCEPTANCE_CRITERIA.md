@@ -280,3 +280,12 @@ Codex verifies the clean build, automatic initialization, image consistency, upd
 ## Sprint 2.18 acceptance
 
 The owner approved the launcher, messenger and Persian presentation, 3/3. The historical 27/30 functional result remains separate from the automated verification of AI checks 21–23. The [final evidence](PROJECT_STATUS.md#sprint-218-conversation-and-closure) records the owner’s successful Compose startup and 187 Docker tests before the greeting correction. The corrected native suite passed 192 tests. No further owner technical checklist is required.
+
+## Sprint 3 owner decisions
+
+- Confirm the business name, contact details, hours, service areas, pricing and verified domain.
+- Approve editorial accuracy, translations, legal notices, analytics consent and retention exceptions with qualified reviewers.
+- Confirm the Google profile, review selection policy, attribution terms and media consent records. Approve captions and transcripts before publication.
+- Decide on marketing channels, campaign labels, provider budgets and activation. Authorize deployment separately.
+
+The [technical record](PROJECT_STATUS.md#sprint-3-readiness) lists automated results and pending release gates. Local checks do not establish legal compliance or WCAG certification.

@@ -7,6 +7,9 @@ services:
       DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Run python3 scripts/setup_local.py first}
       DJANGO_DEBUG: ${DJANGO_DEBUG:-1}
       MOVEMATE_COMPOSE_PREVIEWS: "1"
+      MOVEMATE_ANALYTICS: ${MOVEMATE_ANALYTICS:-disabled}
+      MOVEMATE_REVIEWS: ${MOVEMATE_REVIEWS:-disabled}
+      MOVEMATE_CAMPAIGN_SOURCES: ${MOVEMATE_CAMPAIGN_SOURCES:-}
       MOVEMATE_MFA_KEY: ${MOVEMATE_MFA_KEY:?Set the existing MFA key or initialize a new checkout}
       MOVEMATE_REDIS_URL: redis://redis:6379/0
       MOVEMATE_MAIL_HOST: mailpit

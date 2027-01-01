@@ -1,15 +1,14 @@
-from collections import deque
-from threading import Lock
-from time import monotonic
-
 from django.conf import settings
+from django.core.cache import cache
 from django.core.exceptions import (
     RequestDataTooBig,
     TooManyFieldsSent,
     TooManyFilesSent,
 )
 from django.http import HttpResponse
+from django.utils.crypto import salted_hmac
 from django.utils.translation import gettext as _
+from redis.exceptions import RedisError
 
 MAX_FILES = 10
 MAX_SIZE = 5_000_000
@@ -17,13 +16,29 @@ MAX_TOTAL = 50_000_000
 MAX_BODY = 51_000_000
 
 
+def limit(request, purpose, maximum):
+    peer = request.META.get("REMOTE_ADDR", "")
+    namespace = getattr(settings, "QUOTE_LIMIT_NAMESPACE", "")
+    key = (
+        "quote:"
+        + salted_hmac("quote.rate", f"{namespace}:{purpose}:{peer}").hexdigest()
+    )
+    try:
+        count = 1 if cache.add(key, 1, timeout=3600) else cache.incr(key)
+    except (RedisError, ValueError, OSError):
+        return HttpResponse(
+            _("We couldn’t save your request. Please try again."), status=503
+        )
+    if count > maximum:
+        return HttpResponse(_("Too many attempts. Please try again later."), status=429)
+    return None
+
+
 class UploadBoundary:
     """Bound multipart requests before CSRF middleware reads uploaded bodies."""
 
     def __init__(self, get_response):
         self.get_response = get_response
-        self.lock = Lock()
-        self.attempts = deque()
 
     def __call__(self, request):
         if request.method == "POST" and request.content_type == "multipart/form-data":
@@ -36,15 +51,10 @@ class UploadBoundary:
                 return HttpResponse(
                     _("The request is too large. Select fewer photos."), status=413
                 )
-            with self.lock:
-                now = monotonic()
-                while self.attempts and self.attempts[0] <= now - 3600:
-                    self.attempts.popleft()
-                if len(self.attempts) >= settings.QUOTE_UPLOADS_PER_HOUR:
-                    return HttpResponse(
-                        _("Too many attempts. Please try again later."), status=429
-                    )
-                self.attempts.append(now)
+            if request.path_info.endswith("/quote/"):
+                blocked = limit(request, "upload", settings.QUOTE_UPLOADS_PER_HOUR)
+                if blocked:
+                    return blocked
             try:
                 request.POST
             except (TooManyFilesSent, TooManyFieldsSent, RequestDataTooBig):

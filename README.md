@@ -4,6 +4,8 @@ MoveMate is a four-language Django moving website with a cinematic Three.js jour
 
 The local assistant handles greetings and short follow-ups in all four languages. Try “Hi” followed by “I’m moving next month”. The assistant can offer a checklist or link to a service. Estimates require explicit confirmation.
 
+Sprint 3 adds publication checks, a local analytics option, shared request limits and retention reporting. The [readiness record](docs/PROJECT_STATUS.md#sprint-3-readiness) distinguishes local verification from release gates. Production still exposes only health checks.
+
 ## Start locally
 
 Install Git, Python 3.9 or newer and Docker Desktop with Docker Compose v2. Start Docker Desktop. Python is used once to generate local credentials. Docker builds the frontend and Python environment.
@@ -53,7 +55,7 @@ Sign in at [staff login](http://localhost:8000/staff/login/), enroll your authen
 - **Connection failure** — Check Docker Desktop and `docker compose ps -a`. Use `docker compose logs init web` for startup errors. Ctrl+C stops foreground Compose services, including PostgreSQL. Native Django needs its supporting services running.
 - **Existing database** — Keep the original `.env` and volumes. A new password does not update a database role in an initialized volume. The first setup generates the bootstrap password for a fresh volume.
 
-See [advanced development and QA](docs/TESTING_STRATEGY.md#advanced-development), [deployment boundaries](docs/DEPLOYMENT.md) and [current verification](docs/PROJECT_STATUS.md#sprint-218-conversation-and-closure).
+See [advanced development and QA](docs/TESTING_STRATEGY.md#advanced-development), [deployment boundaries](docs/DEPLOYMENT.md) and [current verification](docs/PROJECT_STATUS.md#sprint-3-readiness).
 
 ## Project documents
 

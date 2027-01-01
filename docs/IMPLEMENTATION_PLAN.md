@@ -83,3 +83,7 @@ The approximately 14-day launch target depends on release gates and owner approv
 | 2 | 8–10 | CMS, mock AI content and chat. Owner acceptance remains pending. |
 | 3 | 11–13 | Marketing, reviews, SEO, privacy, retention, accessibility, security and performance verification. |
 | 4 | 14–15 | Deployment rehearsal, restore checks and launch only after explicit release approval. |
+
+## Sprint 3 and release boundaries
+
+Sprint 2 closed at 91d0cb9. Sprint 3 covers Phases 11–13. The [readiness record](PROJECT_STATUS.md#sprint-3-readiness) tracks verification and the [owner decisions](ACCEPTANCE_CRITERIA.md#sprint-3-owner-decisions) precede release. Sprint 4 covers Phases 14–15 and requires separate authorization. The approved planning target remains CAD 50–100 per month. This is an estimate and no service has been purchased.

@@ -207,7 +207,8 @@ def test_public_destinations(client):
         assert links[0]["url"] == f"/en/{target}/"
 
 
-def test_link_publication_and_escaping(client):
+def test_link_publication_and_escaping(client, django_user_model):
+    reviewer = django_user_model.objects.create_user("reviewer", is_staff=True)
     url = "/fa/chat/"
     client.post(url, {"action": "start", "consent": "yes"})
     entry = Entry.objects.create(kind="article", slug="packing-tips")
@@ -221,6 +222,7 @@ def test_link_publication_and_escaping(client):
         language="en",
         payload=payload,
         state="published",
+        reviewer=reviewer,
         approved_at=timezone.now(),
     )
     translated = Revision.objects.create(
@@ -237,6 +239,12 @@ def test_link_publication_and_escaping(client):
     )
     translated.state = "published"
     translated.save()
+    assert all(
+        "/blog/" not in link["url"] for link in ask("Packing tips").context["links"]
+    )
+    translated.reviewer = reviewer
+    translated.approved_at = timezone.now()
+    translated.save()
     response = ask("Packing tips")
     assert response.context["links"][0]["url"] == "/fa/blog/packing-tips/"
     assert b"&lt;script&gt;" in response.content and b"<script>" not in response.content
@@ -246,6 +254,7 @@ def test_link_publication_and_escaping(client):
         entry=entry,
         language="en",
         payload=payload,
+        reviewer=reviewer,
         state="published",
         approved_at=timezone.now(),
     )

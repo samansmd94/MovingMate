@@ -3,6 +3,8 @@ from os import environ
 from django.core.exceptions import ImproperlyConfigured
 from django.http.request import split_domain_port
 
+from config.origins import valid_origin
+
 from .base import *  # noqa: F403
 
 
@@ -31,6 +33,10 @@ if any(
 ):
     raise ImproperlyConfigured("DJANGO_ALLOWED_HOSTS must contain explicit hostnames.")
 
+CANONICAL_ORIGIN = environ.get("MOVEMATE_CANONICAL_ORIGIN", "").strip()
+if CANONICAL_ORIGIN and not valid_origin(CANONICAL_ORIGIN, ALLOWED_HOSTS):
+    raise ImproperlyConfigured("Use an approved HTTPS canonical origin.")
+
 database_password = required("POSTGRES_PASSWORD")
 if database_password.lower().startswith(("movemate-local", "change-me", "replace-me")):
     raise ImproperlyConfigured("Use separate production PostgreSQL credentials.")
@@ -45,9 +51,15 @@ DATABASES = {
         "PORT": environ.get("POSTGRES_PORT", "5432"),
     }
 }
+SECURE_CONTENT_TYPE_NOSNIFF = True
+SECURE_REFERRER_POLICY = "no-referrer"
+SESSION_COOKIE_SAMESITE = "Lax"
+CSRF_COOKIE_SAMESITE = "Lax"
+LANGUAGE_COOKIE_SECURE = True
 SESSION_COOKIE_SECURE = True
 SESSION_COOKIE_HTTPONLY = True
 CSRF_COOKIE_SECURE = True
+CSRF_COOKIE_HTTPONLY = True
 SECURE_SSL_REDIRECT = True
 SECURE_HSTS_SECONDS = 31536000
 

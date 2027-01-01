@@ -1787,3 +1787,24 @@ msgstr "این چک‌لیست برای برنامه‌ریزی اسباب‌ک�
 
 msgid "No problem. What else would you like to know?"
 msgstr "اشکالی نداره. دیگه چی می‌خواید بدونید؟"
+
+msgid "Optional analytics"
+msgstr "آمار اختیاری"
+
+msgid "Allow counts of service visits, clicks and completed estimates. A campaign label may be saved with your request. You can change your choice here."
+msgstr "اجازه می‌دید بازدید از خدمات، کلیک‌ها و درخواست‌های تکمیل‌شده استیمیت شمارش بشن؟ ممکنه نام کمپین همراه درخواست شما ذخیره بشه. می‌تونید انتخابتون رو اینجا تغییر بدید."
+
+msgid "Allow analytics"
+msgstr "اجازه می‌دم"
+
+msgid "Decline analytics"
+msgstr "اجازه نمی‌دم"
+
+msgid "Mock"
+msgstr "شبیه‌سازی"
+
+msgid "Google Maps"
+msgstr "نقشه‌های گوگل"
+
+msgid "Selected five-star reviews in provider order"
+msgstr "نظرات منتخب پنج‌ستاره به ترتیب نمایش در گوگل"

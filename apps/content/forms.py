@@ -38,7 +38,7 @@ FIELDS = {
     "checklist": "body order",
     "pricing": "service low high body disclaimer order",
     "knowledge": "topic body reference",
-    "video": "summary video_source transcript",
+    "video": "summary video_source transcript order",
 }
 OPTIONAL = {
     "phone",
@@ -65,7 +65,6 @@ FIXED = {
     "topic",
     "reference",
     "media",
-    "video_source",
     "phone",
     "email",
     "instagram",
@@ -166,13 +165,13 @@ class Editor(forms.Form):
                     label=f"{key.title()} (CAD)",
                 )
         if kind == "video":
-            from apps.core.trust import eligible_video
+            from .video import approved_video, files_ready
 
             self.fields["video_source"] = forms.ChoiceField(
                 choices=[
                     (v.identifier, v.title)
                     for v in settings.EDITORIAL_VIDEOS
-                    if eligible_video(v)
+                    if approved_video(v) and files_ready(v)
                 ]
             )
             self.fields[
@@ -203,6 +202,16 @@ class Editor(forms.Form):
             ):
                 self.add_error(
                     key, "Use plain text without markup or executable links."
+                )
+        if self.kind == "video" and data.get("video_source"):
+            video = next(
+                v
+                for v in settings.EDITORIAL_VIDEOS
+                if v.identifier == data["video_source"]
+            )
+            if video.transcript != data.get("transcript"):
+                self.add_error(
+                    "transcript", "Use the approved transcript for this recording."
                 )
         if self.kind == "company" and all(
             k in data for k in ("phone", "email", "instagram", "facebook", "whatsapp")

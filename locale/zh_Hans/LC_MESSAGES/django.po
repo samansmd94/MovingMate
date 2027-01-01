@@ -1786,3 +1786,24 @@ msgstr "这份清单可以帮你规划搬家。"
 
 msgid "No problem. What else would you like to know?"
 msgstr "没问题。你还想了解什么？"
+
+msgid "Optional analytics"
+msgstr "可选统计"
+
+msgid "Allow counts of service visits, clicks and completed estimates. A campaign label may be saved with your request. You can change your choice here."
+msgstr "允许统计服务页面访问量、点击次数和已提交的估价申请。推广活动标签可能会随申请保存。你可以在此更改选择。"
+
+msgid "Allow analytics"
+msgstr "允许统计"
+
+msgid "Decline analytics"
+msgstr "拒绝统计"
+
+msgid "Mock"
+msgstr "模拟"
+
+msgid "Google Maps"
+msgstr "Google 地图"
+
+msgid "Selected five-star reviews in provider order"
+msgstr "精选五星评价，按平台顺序排列"

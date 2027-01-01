@@ -1,3 +1,5 @@
+import re
+
 from django.conf import settings
 from django.http import Http404, HttpResponseBadRequest, HttpResponseRedirect
 from django.middleware.locale import LocaleMiddleware
@@ -10,13 +12,46 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_POST, require_safe
 
 from apps.content.publication import catalog
+from config.origins import valid_origin
 
+from . import analytics
 from .editorial import DRAFT_PAGES, local_preview
 from .pages import PAGES as EDITORIAL_PAGES
 from .publication import available, published
 
 PAGES = ("home", "quote", "confirmation", *EDITORIAL_PAGES)
 INDEXABLE = {"home", *EDITORIAL_PAGES} - {"privacy", "terms", "blog", "reviews"}
+
+
+def canonical_origin(request):
+    origin = settings.CANONICAL_ORIGIN
+    if not origin:
+        if settings.ROOT_URLCONF == "config.demo_urls":
+            return request.build_absolute_uri("/").rstrip("/")
+        return ""
+    return origin if valid_origin(origin, settings.ALLOWED_HOSTS) else ""
+
+
+def indexable(request, site, page, code):
+    if request.META.get("MOVEMATE_EXTERNAL_DEMO") or not canonical_origin(request):
+        return False
+    if settings.DEBUG and settings.CANONICAL_ORIGIN:
+        return False
+    if page == "home" and local_preview(request):
+        return False
+    if page.startswith("article_"):
+        if code not in site.eligible[page] or not published(code, "article"):
+            return False
+        article = site.published[page, code].payload
+        return all(
+            indexable(request, site, f"{kind}_{article[kind]}", code)
+            for kind in ("city", "service")
+        )
+    return (
+        page in INDEXABLE
+        and published(code, page)
+        and (page not in site.known or code in site.eligible[page])
+    )
 
 
 def page_url(page):
@@ -108,26 +143,8 @@ class PublicLocaleMiddleware(LocaleMiddleware):
 
     def process_response(self, request, response):
         if getattr(request, "public_page", None):
-            if (
-                (
-                    request.public_page.startswith("article_")
-                    and request.LANGUAGE_CODE
-                    not in catalog(request).eligible[request.public_page]
-                )
-                or (request.public_page == "home" and local_preview(request))
-                or (
-                    request.public_page not in INDEXABLE
-                    and not request.public_page.startswith("article_")
-                )
-                or (
-                    request.public_page in catalog(request).known
-                    and request.LANGUAGE_CODE
-                    not in catalog(request).eligible[request.public_page]
-                )
-                or (
-                    not request.public_page.startswith("article_")
-                    and not published(request.LANGUAGE_CODE, request.public_page)
-                )
+            if not indexable(
+                request, catalog(request), request.public_page, request.LANGUAGE_CODE
             ):
                 response["X-Robots-Tag"] = "noindex, nofollow"
             patch_vary_headers(response, ["Cookie"])
@@ -150,8 +167,19 @@ def legacy_redirect(request, page):
     url = reverse(page)
     query = request.GET.copy()
     for key in list(query):
-        if key not in {"utm_source", "utm_campaign", "utm_medium", "ref"}:
+        if (
+            key not in {"utm_source", "utm_campaign", "utm_medium", "ref"}
+            or len(query.getlist(key)) != 1
+            or not re.fullmatch(r"[A-Za-z0-9_-]{1,40}", query[key])
+        ):
             del query[key]
+    if analytics.enabled(request):
+        for key in ("utm_campaign", "utm_medium", "ref"):
+            query.pop(key, None)
+        if not analytics.consent(request) or not analytics.campaign_label(
+            query.get("utm_source", "")
+        ):
+            query.pop("utm_source", None)
     query = query.urlencode()
     return HttpResponseRedirect(f"{url}?{query}" if query else url)
 
@@ -182,27 +210,19 @@ def public_context(request):
     alternates = []
     preview = local_preview(request)
     site = catalog(request)
-    indexable = (page in INDEXABLE or page.startswith("article_")) and not (
-        page == "home" and preview
-    )
-    if (
-        page in site.known or page.startswith("article_")
-    ) and request.LANGUAGE_CODE not in site.eligible[page]:
-        indexable = False
+    eligible = indexable(request, site, page, request.LANGUAGE_CODE)
+    origin = canonical_origin(request)
     for code, name in LANGUAGES.items():
         with translation.override(code):
             option = {"code": code, "label": gettext(name), "url": page_url(page)}
             if page.startswith("article_") or available(code, page):
                 options.append(option)
-            if (
-                indexable
-                and (page not in site.known or code in site.eligible[page])
-                and (page.startswith("article_") or published(code, page))
-                and not request.META.get("MOVEMATE_EXTERNAL_DEMO")
-            ):
-                alternates.append(option)
+            if eligible and indexable(request, site, page, code):
+                alternates.append({**option, "absolute": origin + option["url"]})
     return {
         "local_preview": preview,
+        "analytics_available": analytics.enabled(request),
+        "analytics_consent": analytics.consent(request),
         "asset_version": settings.ASSET_VERSION,
         "assistant_enabled": settings.CMS_ENABLED
         and not request.META.get("MOVEMATE_EXTERNAL_DEMO")
@@ -210,9 +230,6 @@ def public_context(request):
         **site.shared(),
         "languages": options,
         "alternates": alternates,
-        "canonical": request.build_absolute_uri(page_url(page))
-        if indexable
-        and (page.startswith("article_") or published(request.LANGUAGE_CODE, page))
-        and not request.META.get("MOVEMATE_EXTERNAL_DEMO")
-        else "",
+        "canonical": origin + page_url(page) if eligible else "",
+        "canonical_origin": origin,
     }

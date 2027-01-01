@@ -47,3 +47,9 @@ Historical intents default to disabled with no delivery identity or attempts. Th
 The additive migrations are `quotes.0005_quoterequest_origin`, `content.0001_initial`, `content.0002_editorial_video` and `chatbot.0001_initial`. Historical quotes default to website. Content entries use unique kind and slug pairs. Revisions link translations to the English source and enforce one published revision per locale. The initial local import created 45 entries and 180 revisions, including 20 article drafts. A second pass added zero records.
 
 Jobs link request UUID, actor, inputs, state and draft result. Conversation records have random session-bound keys, an expiry and an optional quote link. Turns retain topic and source references. Editorial image bytes stay separate from private quote attachments.
+
+## Sprint 3 additive changes
+
+The core initial migration adds DailyEvent with one aggregate row per day, event and approved campaign label. It stores no customer or session identifier. Quote migration 0006 adds the optional campaign label and hold flags for quotes and photos. Chatbot migration 0002 adds the conversation hold flag. Existing rows default to empty attribution and no hold. Review existing legal exceptions before enabling deletion.
+
+Retention skips held records and related records, outstanding transport work and quotes with remaining photos. Cleanup removes eligible relational data in a bounded transaction. Private file removal runs after commit. A storage failure requires orphan reconciliation. Audit events contain a numeric case reference and action, with the legal register kept separately.

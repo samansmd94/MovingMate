@@ -45,7 +45,7 @@ def home(request):
         request,
         "home.html",
         {
-            **public_trust(),
+            **public_trust(request),
             "videos": site.videos(),
             "articles": site.articles[:3],
             "about": site.page(PAGES["about"], "about")

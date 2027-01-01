@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.utils import timezone
@@ -19,11 +20,21 @@ def latest(entry, language):
     return entry.revisions.filter(language=language).first()
 
 
-def validate(entry, data, source):
+def validate(entry, data, source, language):
     form = Editor(entry.kind, data)
     if not form.is_valid():
         raise ValidationError("Invalid editorial fields.")
     payload = form.payload()
+    if entry.kind == "video":
+        video = next(
+            v
+            for v in settings.EDITORIAL_VIDEOS
+            if v.identifier == payload["video_source"]
+        )
+        if video.caption_language != language:
+            raise ValidationError(
+                "The caption language must match the editorial language."
+            )
     if source:
         for key in FIXED & payload.keys():
             if str(payload[key] or "") != str(source.payload.get(key) or ""):
@@ -42,7 +53,7 @@ def save(entry, language, data, actor, previous, source_id=None):
     source = None if language == "en" else source_for(entry)
     if language != "en" and (not source or source.pk != source_id):
         raise ValidationError("Start from the current published English revision.")
-    payload = validate(entry, data, source)
+    payload = validate(entry, data, source, language)
     if (
         current
         and current.state in {"draft", "review", "approved"}
@@ -89,7 +100,7 @@ def transition(revision, action, actor):
         elif action == "publish" and rev.state == "approved" and rev.reviewer_id:
             if rev.source_id and rev.source.state != "published":
                 raise ValidationError("Publish the source first.")
-            validate(entry, rev.payload, rev.source)
+            validate(entry, rev.payload, rev.source, rev.language)
             entry.revisions.filter(language=rev.language, state="published").update(
                 state="retired"
             )

@@ -484,3 +484,116 @@ git add -- \
 Proposed commit message
 
 `feat: implement multilingual CMS, AI editorial workflows and customer chatbot`
+
+## Sprint 3 readiness
+
+January 1, 2027. Sprint 3 started from clean main at 91d0cb957f1c68dfb84f34919eb21956deb52e6c, matching origin/main. Phases 11–13 are implemented for local review. Production stays health-only. No activation, deployment, Git writes or expenditure occurred. Sprint 4 requires separate authorization.
+
+The review boundary supports disabled, local mock and explicitly authorized adapter modes. Only approved, attributed selections can appear. The CMS video workflow validates consent, hashes, captions and transcripts before publication and checks access on every request. The SEO policy uses approved origins and current source revisions. The site offers localized metadata, social cards and relevant service, city and article links. The first-party analytics option is off by default. Shared Redis limits, CSP, readiness checks, scheduled dry runs and audited holds protect the local workflows.
+
+### Verification history
+
+The initial focused suite passed 101 tests. Six new regression tests passed after workspace recovery, followed by four checks covering readiness, holds, article eligibility and chatbot conversion. The first integrated run passed 201 and failed one because a chatbot fixture lacked reviewer metadata. The corrected fixture checks both withheld and approved links. The focused retest passed. The final native PostgreSQL run with live Redis passed **202 tests in 29.07 seconds**, with no failures, skips or warnings. The three previously reported motion tests passed. The external-demo fixture now provides an isolated static directory for WhiteNoise indexing.
+
+An isolated source snapshot installed 29 locked npm packages from the local cache and reproduced asset fingerprint c329b0b5a38f5762. Django checks, migration consistency, isolated migration application, catalog compilation, frontend build, dependency lock, Compose configuration and Ruff passed. Local static collection produced 112 files. Six representative responses matched collected bytes. No owner database was migrated or purged.
+
+### Browser and performance
+
+The isolated browser checked English, Persian, Punjabi and Simplified Chinese at 1440 × 900, 1280 × 720, 768 × 1024, 390 × 844 and 320 × 740. Checks covered WebGL, horizontal overflow, headings, labels, RTL, consent, service tracking, keyboard focus and Chinese validation. A separate reduced-motion JavaScript simulation showed the static poster, all six chapters and keyboard carousel navigation. It did not emulate the OS-level CSS preference. No browser console errors were observed. The first performance fixture truncated its response because it retained the original Content-Length. Correcting the fixture resolved this issue.
+
+| Local lab sample | LCP | CLS | Observed interaction | TTFB | Median frame interval |
+| --- | --- | --- | --- | --- | --- |
+| English desktop, 1440 × 900 | 280 ms | 0.0017 | 32 ms | 117 ms | 17 ms |
+| Persian warm cache, 390 × 844 | 180 ms | 0.0074 | 48 ms | 29 ms | 17 ms |
+
+Desktop transfers were 766,358 bytes of JavaScript, 61,892 bytes of CSS and 73,628 bytes of fonts. The warm mobile sample reused scripts and CSS and transferred 44,680 font bytes. Local Django client medians across five warm requests were 8.3 ms for English home, 13.2 ms for Persian home, 7.6 ms for packing and 10.1 ms for quote. Each used two database queries. One packing chat response used ten queries and took 12.4 ms.
+
+These are local samples. Field INP, Core Web Vitals, physical-device GPU behavior, production caching and load testing remain open. Complete screen-reader, zoom, contrast and device checks before release. The sample video fixtures verified access and file rejection, not playback of real customer media.
+
+### Outstanding release gates
+
+Docker denied socket access and the approval policy blocked escalation. Compose syntax passed. The updated container startup and regression remain unverified. npm audit reported zero vulnerabilities. The locked Python audit received HTTP 403 from OSV and remains open. The [testing procedure](TESTING_STRATEGY.md#sprint-3-local-verification) records the remaining commands. Complete the [owner decisions](ACCEPTANCE_CRITERIA.md#sprint-3-owner-decisions), verified provider setup, legal review, infrastructure hardening and production checks before release.
+
+### Sprint 3 Git handover
+
+The index is empty. The 72 paths below cover 55 modified and 17 untracked files. Use this exact command only after authorization. It excludes generated catalogs, dependencies, secrets, private media and temporary verification files.
+
+```bash
+git add -- \
+  .dockerignore \
+  .gitignore \
+  README.md \
+  apps/chatbot/management/commands/chat_retention.py \
+  apps/chatbot/migrations/0002_conversation_legal_hold.py \
+  apps/chatbot/models.py \
+  apps/chatbot/views.py \
+  apps/content/ai.py \
+  apps/content/forms.py \
+  apps/content/publication.py \
+  apps/content/video.py \
+  apps/content/workflow.py \
+  apps/core/analytics.py \
+  apps/core/company.py \
+  apps/core/content.py \
+  apps/core/localization.py \
+  apps/core/migrations/0001_initial.py \
+  apps/core/migrations/__init__.py \
+  apps/core/models.py \
+  apps/core/public.py \
+  apps/core/publication.py \
+  apps/core/security.py \
+  apps/core/seo.py \
+  apps/core/trust.py \
+  apps/core/views.py \
+  apps/quotes/limits.py \
+  apps/quotes/management/commands/legal_hold.py \
+  apps/quotes/management/commands/reconcile_photos.py \
+  apps/quotes/management/commands/retention.py \
+  apps/quotes/migrations/0006_quoteattachment_legal_hold_and_more.py \
+  apps/quotes/models.py \
+  apps/quotes/retention.py \
+  apps/quotes/submission.py \
+  apps/quotes/tasks.py \
+  apps/quotes/views.py \
+  compose.yaml \
+  config/demo_urls.py \
+  config/origins.py \
+  config/settings/base.py \
+  config/settings/development.py \
+  config/settings/external_demo.py \
+  config/settings/production.py \
+  docs/ACCEPTANCE_CRITERIA.md \
+  docs/ARCHITECTURE.md \
+  docs/CONTENT_SEO_STRATEGY.md \
+  docs/DATABASE_DESIGN.md \
+  docs/DECISION_LOG.md \
+  docs/DEPLOYMENT.md \
+  docs/IMPLEMENTATION_PLAN.md \
+  docs/INTEGRATION_STRATEGY.md \
+  docs/PROJECT_STATUS.md \
+  docs/SECURITY_PRIVACY.md \
+  docs/TESTING_STRATEGY.md \
+  frontend/build.mjs \
+  frontend/motion/analytics.js \
+  locale/fa/LC_MESSAGES/django.po \
+  locale/pa/LC_MESSAGES/django.po \
+  locale/zh_Hans/LC_MESSAGES/django.po \
+  templates/base.html \
+  templates/public/article.html \
+  templates/public/error.html \
+  templates/public/page.html \
+  templates/public/reviews.html \
+  templates/public/videos.html \
+  templates/staff.html \
+  tests/browser_qa.py \
+  tests/conftest.py \
+  tests/lab.js \
+  tests/test_chatbot.py \
+  tests/test_external_demo.py \
+  tests/test_sprint3.py \
+  tests/test_trust.py
+```
+
+Proposed commit message
+
+`feat: prepare MoveMate for production with SEO, marketing and security hardening`

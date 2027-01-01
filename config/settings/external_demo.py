@@ -48,6 +48,7 @@ DATA_UPLOAD_MAX_NUMBER_FILES = 0
 MIDDLEWARE = [
     "config.demo_middleware.DemoBoundary",
     "django.middleware.security.SecurityMiddleware",
+    "apps.core.security.ResponsePolicy",
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "apps.core.localization.PublicLocaleMiddleware",

@@ -16,6 +16,7 @@ from redis.exceptions import RedisError
 from apps.accounts.access import staff_required
 from apps.accounts.models import AuditEvent
 from apps.content.publication import catalog
+from apps.core import analytics
 from apps.quotes.forms import QuoteForm
 from apps.quotes.submission import Conflict, digest, submit
 
@@ -60,6 +61,9 @@ def quote_step(request, chat, action, context):
             chat.language,
             digest("chat.quote", str(chat.key)),
             origin="chatbot",
+            analytics_source=analytics.source(request)
+            if analytics.consent(request)
+            else None,
         )
     except (Conflict, signing.BadSignature):
         form.add_error(None, _("Please review the highlighted fields."))
@@ -86,7 +90,7 @@ def chat(request):
         try:
             if limited(request):
                 return HttpResponse(status=429)
-        except (RedisError, ValueError):
+        except (RedisError, ValueError, OSError):
             return HttpResponse(status=503)
         action = request.POST.get("action")
         if action == "start" and request.POST.get("consent") == "yes":

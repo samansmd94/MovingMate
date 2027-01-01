@@ -32,3 +32,13 @@ Check the capture inbox before retrying uncertain work. A confirmed retry keeps 
 ## Sprint 2 editorial provider
 
 Development selects a deterministic mock. The worker receives only a job ID after commit. A unique request ID protects repeated submissions. The mock supports success, malformed output, timeout and failure. Staff can retry failed jobs. Stale source or target changes prevent late results from replacing newer edits. Generated revisions require human review. Unfamiliar phrases may remain in English. No external provider is contacted, and credentials alone cannot activate one.
+
+## Sprint 3 reviews, media and analytics
+
+Default review mode is disabled. Development can set `MOVEMATE_REVIEWS=mock` for labelled empty layouts. The live boundary requires a verified place ID, a configured adapter, approved IDs and separate activation. Provider results must include attribution, reviewer and source links. Show approved five-star selections in provider order. Only accept overall figures supplied for the whole profile. Failures return an empty state. No review data is cached. The adapter contract is ready for a future provider. Live requests, account setup and billing remain outside this sprint.
+
+Check [Places policies](https://developers.google.com/maps/documentation/places/web-service/policies) and [Place Details](https://developers.google.com/maps/documentation/places/web-service/place-details) before selecting an API. Verify coverage, Google branding, author attribution and applicable terms. A selection cannot establish the overall rating. Never scrape reviews.
+
+The CMS video registry requires a consent reference, acknowledgement, approved asset hashes, matching caption language, a transcript and human publication. An operator places pre-cleared files in private-video outside static storage. The loader checks the file type and fingerprint. Public routes check the current published revision on each request. Withdrawal requires unpublication, revocation and removal from any delivery caches. Do not add real files to Git.
+
+Opt-in local measurement uses `MOVEMATE_ANALYTICS=local` and a comma-separated `MOVEMATE_CAMPAIGN_SOURCES` allowlist. The privacy page offers consent and withdrawal. Only event names reach the same-origin endpoint. The consent cookie lasts 180 days and a permitted campaign label lasts 30 days. Withdrawal clears attribution and stops new measurements. A previously saved lead retains its label under the quote policy. No advertising or third-party scripts are enabled.

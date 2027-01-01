@@ -11,6 +11,7 @@ from django.db import connection, transaction
 from django.utils import timezone
 from django.utils.crypto import constant_time_compare, salted_hmac
 
+from apps.core.analytics import count
 from apps.notifications.models import NotificationIntent
 
 from . import storage
@@ -47,7 +48,7 @@ def digest(purpose, data):
     ).hexdigest()
 
 
-def submit(data, uploads, language, key, *, origin="website"):
+def submit(data, uploads, language, key, *, origin="website", analytics_source=None):
     if uploads and not settings.QUOTE_PHOTOS_ENABLED:
         raise ValueError("Photo uploads disabled")
     check_sizes(uploads)
@@ -56,10 +57,12 @@ def submit(data, uploads, language, key, *, origin="website"):
         fingerprint = digest(
             "payload", [data, language, [photo.digest for photo in photos]]
         )
-        return persist(data, photos, language, key, fingerprint, origin)
+        return persist(
+            data, photos, language, key, fingerprint, origin, analytics_source
+        )
 
 
-def persist(data, photos, language, key, fingerprint, origin):
+def persist(data, photos, language, key, fingerprint, origin, analytics_source=None):
     written = []
     committing = False
     try:
@@ -84,6 +87,7 @@ def persist(data, photos, language, key, fingerprint, origin):
             quote = QuoteRequest.objects.create(
                 **data,
                 origin=origin,
+                campaign_source=analytics_source or "",
                 submission_language=language,
                 acknowledged_at=now,
                 notice_version="demo-v2",
@@ -104,6 +108,9 @@ def persist(data, photos, language, key, fingerprint, origin):
                 written.append(attachment.storage_key)
                 attachment.save(force_insert=True)
             NotificationIntent.enqueue(quote)
+            if analytics_source is not None:
+                event = "chat_quote_success" if origin == "chatbot" else "quote_success"
+                transaction.on_commit(lambda: count(event, analytics_source))
             # A connection loss at COMMIT is ambiguous. Reconciliation checks the database first.
             committing = True
         return quote

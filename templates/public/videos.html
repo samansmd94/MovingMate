@@ -12,9 +12,9 @@
       {% if preview %}
         <details><summary>View illustration</summary><img src="{% static video.poster %}" width="640" height="510" loading="lazy" alt="{{ video.transcript }}"></details>
       {% else %}
-        <video controls playsinline preload="none" poster="{% static video.poster %}" aria-label="{{ video.title }}">
-          <source src="{% static video.source %}">
-          <track kind="captions" src="{% static video.captions %}" srclang="{{ video.caption_language }}" label="{% translate 'Captions' %}" default>
+        <video controls playsinline preload="none" poster="{{ video.poster }}" aria-label="{{ video.title }}">
+          <source src="{{ video.source }}">
+          <track kind="captions" src="{{ video.captions }}" srclang="{{ video.caption_language }}" label="{% translate 'Captions' %}" default>
         </video>
       {% endif %}
       <details><summary>{% translate "Transcript" %}</summary><p>{{ video.transcript }}</p></details>

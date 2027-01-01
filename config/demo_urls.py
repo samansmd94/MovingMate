@@ -5,7 +5,11 @@ from django.urls import path
 from apps.accounts.views import challenge, sign_in, sign_out
 from apps.chatbot import views as chatbot
 from apps.content.urls import urlpatterns as content_patterns
+from apps.content.video import asset
+from apps.core import analytics
 from apps.core.preview import preview
+from apps.core.seo import robots, sitemap
+from apps.core.views import readiness
 from apps.dashboard.views import (
     attachment,
     audit,
@@ -20,7 +24,17 @@ from config.urls import urlpatterns as foundation
 
 urlpatterns = [
     *foundation,
-    *i18n_patterns(path("chat/", chatbot.chat, name="chat")),
+    path("ready/", readiness, name="ready"),
+    path("robots.txt", robots, name="robots"),
+    path("sitemap.xml", sitemap, name="sitemap"),
+    *i18n_patterns(
+        path("chat/", chatbot.chat, name="chat"),
+        path(
+            "analytics/preference/", analytics.preference, name="analytics_preference"
+        ),
+        path("analytics/event/", analytics.event, name="analytics_event"),
+        path("videos/<slug:identifier>/<slug:part>/", asset, name="video_asset"),
+    ),
     path("staff/conversations/", chatbot.conversations, name="conversations"),
     *content_patterns,
     path("staff/login/", sign_in, name="staff_login"),

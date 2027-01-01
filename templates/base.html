@@ -11,9 +11,17 @@
 <link rel="icon" type="image/svg+xml" href="{% static 'favicon.svg' %}?v=movemate-1">
 {% if canonical %}
 <link rel="canonical" href="{{ canonical }}">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:site_name" content="MoveMate">
+<meta property="og:type" content="{% if article %}article{% else %}website{% endif %}">
+{% translate "MoveMate | Moving in Metro Vancouver & beyond" as home_title %}
+{% translate "Plan a home, office or long-distance move with MoveMate. Serving Metro Vancouver, BC, Alberta and interprovincial routes." as home_description %}
+<meta property="og:title" content="{% if article %}{{ article.seo_title|default:article.title }}{% elif page %}{{ page.seo_title|default:page_title }}{% else %}{{ cms.seo_title|default:home_title }}{% endif %}">
+<meta property="og:description" content="{% if article %}{{ article.seo_description|default:article.summary }}{% elif page %}{{ description }}{% else %}{{ cms.seo_description|default:home_description }}{% endif %}">
+<meta name="twitter:card" content="summary">
 {% for item in alternates %}
-<link rel="alternate" hreflang="{{ item.code }}" href="{{ request.scheme }}://{{ request.get_host }}{{ item.url }}">
-{% if item.code == 'en' %}<link rel="alternate" hreflang="x-default" href="{{ request.scheme }}://{{ request.get_host }}{{ item.url }}">{% endif %}
+<link rel="alternate" hreflang="{{ item.code }}" href="{{ item.absolute }}">
+{% if item.code == 'en' %}<link rel="alternate" hreflang="x-default" href="{{ item.absolute }}">{% endif %}
 {% endfor %}
 {% endif %}
 {% block preload %}{% endblock %}
@@ -23,8 +31,8 @@
 <div class="demo-notice bg-[#112B46] text-white text-center px-4 py-2 font-semibold">{% translate "Client demo · Use fictional details only. Do not enter real personal information." %}</div>
 {% endif %}
 <a class="skip" href="#main">{% translate "Skip to content" %}</a>
-<header><div class="wrap bar">
-<a class="brand" dir="ltr" href="{% url 'home' %}"><svg viewBox="0 0 42 40" width="42" aria-hidden="true"><path fill="#52D6AD" d="M1 34 9 6h8l5 13L32 6h9l-8 28h-8l4-15-10 12-5-12-5 15z"/></svg>{% if business.title and business.title != "MoveMate" %}{{ business.title }}{% else %}Move<span>Mate</span>{% endif %}</a>
+<header{% if canonical and request.public_page == "home" %} itemscope itemtype="https://schema.org/Organization"{% endif %}><div class="wrap bar">
+<a class="brand" dir="ltr" href="{% url 'home' %}"{% if canonical and request.public_page == "home" %} itemprop="url" aria-label="MoveMate"{% endif %}>{% if canonical and request.public_page == "home" %}<meta itemprop="name" content="{{ business.title|default:'MoveMate' }}">{% endif %}<svg viewBox="0 0 42 40" width="42" aria-hidden="true"><path fill="#52D6AD" d="M1 34 9 6h8l5 13L32 6h9l-8 28h-8l4-15-10 12-5-12-5 15z"/></svg>{% if business.title and business.title != "MoveMate" %}{{ business.title }}{% else %}Move<span>Mate</span>{% endif %}</a>
 <nav aria-label="{% translate 'Main' %}">{% include "public/nav.html" %}</nav>
 {% include "language.html" %}
 <a class="btn" href="{% url 'quote' %}">{% translate "Get My Free Quote" %}<span aria-hidden="true">↗</span></a>
@@ -54,5 +62,9 @@
 {% include "public/footer.html" %}
 {% if assistant_enabled %}{% include "chatbot/widget.html" %}{% endif %}
 <script type="module" src="{% static 'motion/navigation.js' %}?v={{ asset_version }}"></script>
+{% if analytics_consent %}
+<div hidden id="measurement" data-endpoint="{% url 'analytics_event' %}" data-page="{{ request.public_page }}">{% csrf_token %}</div>
+<script type="module" src="{% static 'motion/analytics.js' %}?v={{ asset_version }}"></script>
+{% endif %}
 {% block scripts %}{% endblock %}
 </body></html>

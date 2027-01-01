@@ -27,6 +27,8 @@ class QuoteRequest(models.Model):
         default="website",
         editable=False,
     )
+    campaign_source = models.CharField(max_length=32, blank=True, editable=False)
+    legal_hold = models.BooleanField(default=False)
     submission_language = models.CharField(max_length=7, default="en", editable=False)
     full_name = models.CharField(max_length=150)
     phone = models.CharField(max_length=32)
@@ -97,6 +99,7 @@ class QuoteAttachment(models.Model):
     quote = models.ForeignKey(
         QuoteRequest, on_delete=models.PROTECT, related_name="attachments"
     )
+    legal_hold = models.BooleanField(default=False)
     storage_key = models.UUIDField(default=uuid4, unique=True, editable=False)
     media_type = models.CharField(max_length=20, default="image/jpeg")
     size = models.PositiveIntegerField()
