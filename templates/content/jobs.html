@@ -1,0 +1,16 @@
+{% extends "content/panel.html" %}
+{% block workspace %}
+<h1>AI editorial workspace</h1>
+<p>Local mock provider. Use fictional topics only. Drafts require human editing and review. Unrecognized phrases may remain in English.</p>
+<div class="editor-grid">
+<form class="panel" method="post">{% csrf_token %}{{ form.as_p }}<button class="btn">Generate draft</button></form>
+<section><h2>Recent jobs</h2>
+{% for job in jobs %}<article class="panel">
+<p>{{ job.operation|title }} · {{ job.inputs.language }} · {% if job.state == "running" %}Processing{% elif job.state == "complete" %}Completed{% else %}{{ job.state|title }}{% endif %} · {{ job.updated_at }}</p>
+{% if job.inputs.topic %}<p>{{ job.inputs.topic }}</p>{% endif %}
+{% if job.failure %}<p role="alert">{{ job.failure }}{% if job.failure == "broker_unavailable" %} · Check Redis and retry this job.{% endif %}</p>
+{% if job.inputs.retries >= 3 or job.failure == "invalid_or_stale" %}<p>Start a new request with current inputs.</p>{% else %}<form method="post" action="{% url 'editorial_retry' job.pk %}">{% csrf_token %}<button class="btn">Retry</button></form>{% endif %}{% endif %}
+{% if job.result %}<a href="{% url 'editor' job.result.entry_id job.result.language %}">Edit draft</a>{% endif %}</article>{% empty %}<p>No jobs yet.</p>{% endfor %}
+{% include "content/pagination.html" with pages=jobs %}
+</section></div>
+{% endblock %}

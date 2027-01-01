@@ -1,9 +1,9 @@
 {% load i18n %}
 <footer>
   <div class="wrap footer-grid">
-    <div><a class="brand" dir="ltr" href="{% url 'home' %}">Move<span>Mate</span></a>
-      <p>{% translate "Your partner in every move." %}</p>
-      <p>{% translate "Metro Vancouver · BC · Alberta" %}</p>
+    <div><a class="brand" dir="ltr" href="{% url 'home' %}">{% if business.title and business.title != "MoveMate" %}{{ business.title }}{% else %}Move<span>Mate</span>{% endif %}</a>
+      <p>{% translate "Your partner in every move." as original %}{{ business.slogan|default:original }}</p>
+      <p>{% translate "Metro Vancouver · BC · Alberta" as original %}{{ business.coverage|default:original }}</p>
     </div>
     <nav aria-label="{% translate 'Services' %}">
       <a class="footer-title" href="{% url 'services' %}">{% translate "Services" %}</a>
@@ -30,7 +30,7 @@
     </nav>
     <div>
       <strong class="footer-title">{% translate "Business hours" %}</strong>
-      <p>{% translate "Daily, 7 AM – 7 PM Pacific" %}</p>
+      <p>{% translate "Daily, 7 AM – 7 PM Pacific" as original %}{{ business.hours|default:original }}</p>
       <a href="{% url 'quote' %}">{% translate "Request a quote" %} ↗</a>
     </div>
   </div>

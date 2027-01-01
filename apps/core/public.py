@@ -2,20 +2,30 @@ from django.conf import settings
 from django.shortcuts import render
 from django.views.decorators.http import require_safe
 
+from apps.content.publication import catalog
+
 from . import company
 from .content import CHECKLIST, FAQ_GROUPS
-from .editorial import DRAFT_PAGES, DRAFTS, local_preview
+from .editorial import DRAFT_PAGES, render_blocks
 from .guides import SERVICE_GUIDES
 from .landing import CITY_QUESTIONS, LANDINGS, PLANNING_EXAMPLES
-from .pages import CITY_LIST, NEARBY, PAGES, PUBLISHED_ARTICLES, SERVICES_LIST
+from .pages import NEARBY, PAGES
 from .trust import public_trust
 
 
 @require_safe
 def public_page(request, slug=None):
-    if request.public_page in DRAFT_PAGES:
-        article = DRAFT_PAGES[request.public_page]
-        code, paragraphs = article.reading(request.LANGUAGE_CODE)
+    site = catalog(request)
+    key = request.public_page
+    data = site.get(key)
+    if key.startswith("article_"):
+        if data:
+            article = next(a for a in site.articles if a.slug == slug)
+            code = request.LANGUAGE_CODE
+            paragraphs = render_blocks(article.body.split("\n\n"))
+        else:
+            article = DRAFT_PAGES[key]
+            code, paragraphs = article.reading(request.LANGUAGE_CODE)
         return render(
             request,
             "public/article.html",
@@ -23,47 +33,75 @@ def public_page(request, slug=None):
                 "article": article,
                 "body_language": code,
                 "paragraphs": paragraphs,
-                "articles": [item for item in DRAFTS if item != article][:3],
-                "service": PAGES[f"service_{article.service}"],
-                "city": PAGES[f"city_{article.city}"],
+                "articles": [item for item in site.articles if item.slug != slug][:3],
+                "picture": site.media(data.get("media")),
+                "draft": not data or article.draft,
+                "service": site.page(PAGES[f"service_{article.service}"]),
+                "city": site.page(PAGES[f"city_{article.city}"]),
             },
         )
-    page = PAGES[request.public_page]
+    page = site.page(PAGES[key], key)
     landing = LANDINGS.get(page.slug)
-    services = SERVICES_LIST
-    cities = CITY_LIST
+    services = site.services
+    cities = site.cities
+    guide = SERVICE_GUIDES.get(page.slug)
+    question = CITY_QUESTIONS.get(page.slug)
+    examples = PLANNING_EXAMPLES.get("cities" if page.parent == "areas" else page.slug)
+    if landing and data:
+        landing = [
+            data["heading"],
+            *data["planning"].split("\n\n", 1),
+            data["before"],
+            data["moving_day"],
+            data["pricing"],
+        ]
+        examples = data["examples"].split("\n\n")
+        if guide:
+            guide = [
+                data["guide_heading"],
+                data["guide"],
+                data["question"],
+                data["answer"],
+            ]
+        else:
+            question = [data["question"], data["answer"]]
     if page.parent == "services":
         services = [item for item in services if item != page][:3]
     if page.parent == "areas":
-        cities = [PAGES[f"city_{name}"] for name in NEARBY[page.slug]]
+        cities = [item for item in cities if item.slug in NEARBY[page.slug]]
     return render(
         request,
         "public/page.html",
         {
             "page": page,
             "landing": landing,
-            "local_question": CITY_QUESTIONS.get(page.slug),
-            "examples": PLANNING_EXAMPLES.get(
-                "cities" if page.parent == "areas" else page.slug
-            ),
-            "guide": SERVICE_GUIDES.get(page.slug),
-            "articles": DRAFTS if local_preview(request) else PUBLISHED_ARTICLES,
-            "faq_groups": FAQ_GROUPS,
-            "checklist": CHECKLIST,
-            "hours": company.HOURS,
-            "coverage": company.COVERAGE,
+            "local_question": question,
+            "examples": examples,
+            "guide": guide,
+            "picture": site.media(data.get("media")),
+            "extra_questions": [
+                (r["title"], r["body"])
+                for r in site.groups("faq")
+                if r.get("related") == page.slug and page.slug
+            ],
+            "faq_groups": site.faq() if site.imported else FAQ_GROUPS,
+            "checklist": [
+                (r["title"], r["body"].splitlines()) for r in site.groups("checklist")
+            ]
+            if site.imported
+            else CHECKLIST,
             "timezone": settings.TIME_ZONE,
-            "channels": list(company.contact_links())
-            if request.public_page == "contact"
-            else (),
-            "estimates": company.ESTIMATES_CAD,
+            "estimates": site.groups("pricing") or company.ESTIMATES_CAD,
             **public_trust(),
             "parent": PAGES.get(page.parent),
             "services": services,
             "cities": cities,
-            "description": page.summary
-            if page.parent == "areas" or not page.body
-            else page.body[0],
+            "description": data.get("seo_description")
+            or (
+                page.summary
+                if page.parent == "areas" or not page.body
+                else page.body[0]
+            ),
             "page_title": landing[0] if landing else page.title,
         },
     )

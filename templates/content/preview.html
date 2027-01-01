@@ -1,0 +1,10 @@
+{% extends "content/panel.html" %}
+{% block workspace %}
+<p>Staff preview · {{ revision.state }} · #{{ revision.pk }}</p>
+<a href="{% url 'editor' revision.entry_id revision.language %}">Return to editor</a>
+<article class="reading" lang="{{ revision.language }}" dir="{% if revision.language == 'fa' %}rtl{% else %}ltr{% endif %}">
+<h1>{{ data.title }}</h1><p>{{ data.summary }}</p>
+{% if paragraphs %}{% include "content/blocks.html" %}{% else %}
+{% for key,value in data.items %}{% if key != "title" and key != "summary" %}<h3>{{ key|title }}</h3><p>{{ value|linebreaksbr }}</p>{% endif %}{% endfor %}{% endif %}
+</article>
+{% endblock %}

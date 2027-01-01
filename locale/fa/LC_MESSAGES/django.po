@@ -1436,3 +1436,354 @@ msgstr "تیم ما اطلاعات شما را بررسی می‌کند و بر�
 
 msgid "Your request does not reserve a date or confirm a price."
 msgstr "این درخواست به معنی رزرو تاریخ یا تأیید قیمت نیست."
+
+msgid "Moving assistant"
+msgstr "دستیار اسباب‌کشی"
+
+msgid "Use fictional details only. We keep conversation topics for 90 days. Enter personal details only in the estimate form."
+msgstr "فقط از اطلاعات فرضی استفاده کنید. موضوع گفت‌وگوها را ۹۰ روز نگه می‌داریم. اطلاعات شخصی را فقط در فرم استیمیت وارد کنید."
+
+msgid "I agree · Start chat"
+msgstr "موافقم، شروع گفت‌وگو"
+
+msgid "View confirmation"
+msgstr "مشاهده تأییدیه"
+
+msgid "Review your details"
+msgstr "بررسی اطلاعات"
+
+msgid "Edit details"
+msgstr "ویرایش اطلاعات"
+
+msgid "Use fictional details only."
+msgstr "فقط از اطلاعات فرضی استفاده کنید."
+
+msgid "Ask about your move"
+msgstr "درباره اسباب‌کشی بپرسید"
+
+msgid "Send"
+msgstr "ارسال"
+
+msgid "Start over"
+msgstr "شروع دوباره"
+
+msgid "Close"
+msgstr "بستن"
+
+msgid "Please try again."
+msgstr "لطفاً دوباره تلاش کنید."
+
+msgid "I’m not sure. You can contact us or request an estimate."
+msgstr "در این مورد مطمئن نیستم. می‌توانید با ما تماس بگیرید یا درخواست استیمیت بدهید."
+
+msgid "Loading…"
+msgstr "در حال بارگذاری…"
+
+msgid "Use the standard quote form to add photos"
+msgstr "برای افزودن عکس از فرم اصلی استیمیت استفاده کنید"
+
+msgid "Need help moving?"
+msgstr "برای اسباب‌کشی کمک می‌خواهید؟"
+
+msgid "MoveMate AI assistant"
+msgstr "دستیار هوش مصنوعی MoveMate"
+
+msgid "Conversation"
+msgstr "گفت‌وگو"
+
+msgid "Try again"
+msgstr "دوباره تلاش کنید"
+
+msgid "Packing"
+msgstr "بسته‌بندی"
+
+msgid "Office"
+msgstr "دفتر"
+
+msgid "Household move"
+msgstr "اسباب‌کشی منزل"
+
+msgid "Storage"
+msgstr "انبار"
+
+msgid "Junk"
+msgstr "وسایل اضافی"
+
+msgid "Piano"
+msgstr "پیانو"
+
+msgid "Long distance"
+msgstr "راه دور"
+
+msgid "Moving costs"
+msgstr "هزینه"
+
+msgid "Estimate"
+msgstr "استیمیت"
+
+msgid "Checklist"
+msgstr "چک‌لیست"
+
+msgid "Photo"
+msgstr "عکس"
+
+msgid "Hi"
+msgstr "سلام"
+
+msgid "Hello"
+msgstr "درود"
+
+msgid "Hey"
+msgstr "سلام رفیق"
+
+msgid "Good morning"
+msgstr "صبح بخیر"
+
+msgid "Good evening"
+msgstr "عصر بخیر"
+
+msgid "Hi there"
+msgstr "سلام به شما"
+
+msgid "Hello there"
+msgstr "سلام و درود"
+
+msgid "Nice to meet you"
+msgstr "از آشنایی با شما خوشحالم"
+
+msgid "Hi, I’m moving next month"
+msgstr "سلام، ماه بعد اسباب‌کشی دارم"
+
+msgid "Hello, I’m moving next month"
+msgstr "سلام، ماه آینده اسباب‌کشی دارم"
+
+msgid "How are you"
+msgstr "حال شما چطوره"
+
+msgid "How’s it going"
+msgstr "چه خبر"
+
+msgid "How are you doing"
+msgstr "خوبی"
+
+msgid "Thanks"
+msgstr "مرسی"
+
+msgid "Thank you"
+msgstr "ممنون"
+
+msgid "Thanks a lot"
+msgstr "خیلی ممنون"
+
+msgid "Thank you so much"
+msgstr "خیلی لطف کردید"
+
+msgid "Many thanks"
+msgstr "سپاس"
+
+msgid "Goodbye"
+msgstr "خداحافظ"
+
+msgid "Bye"
+msgstr "خدانگهدار"
+
+msgid "See you"
+msgstr "می‌بینمتون"
+
+msgid "See you later"
+msgstr "تا بعد"
+
+msgid "Thanks, bye"
+msgstr "ممنون، خداحافظ"
+
+msgid "Who are you"
+msgstr "شما کی هستید"
+
+msgid "What is your name"
+msgstr "اسمتون چیه"
+
+msgid "What can you do"
+msgstr "چه کارهایی می‌تونید انجام بدید"
+
+msgid "What can you help with"
+msgstr "در چه زمینه‌ای می‌تونید کمک کنید"
+
+msgid "What do you do"
+msgstr "کارتون چیه"
+
+msgid "Human"
+msgstr "انسان"
+
+msgid "Talk to a person"
+msgstr "صحبت با یک نفر"
+
+msgid "Can I speak to a human"
+msgstr "می‌تونم با یک نفر صحبت کنم"
+
+msgid "Can I talk to a person"
+msgstr "می‌شه با یکی از همکارانتون صحبت کنم"
+
+msgid "I need a human"
+msgstr "می‌خوام با یک نفر صحبت کنم"
+
+msgid "Talk to an agent"
+msgstr "صحبت با پشتیبانی"
+
+msgid "Speak to someone"
+msgstr "صحبت با تیم"
+
+msgid "Can I speak to someone"
+msgstr "می‌شه با کسی صحبت کنم"
+
+msgid "Can I talk to a human"
+msgstr "می‌تونم با پشتیبانی صحبت کنم"
+
+msgid "I want to talk to a human"
+msgstr "می‌خوام با پشتیبانی صحبت کنم"
+
+msgid "Real person"
+msgstr "آدم واقعی"
+
+msgid "I need help"
+msgstr "کمک لازم دارم"
+
+msgid "Can you help me"
+msgstr "می‌تونید کمکم کنید"
+
+msgid "Help"
+msgstr "کمک"
+
+msgid "I need help moving"
+msgstr "برای اسباب‌کشی کمک می‌خوام"
+
+msgid "I need help with my move"
+msgstr "برای اسباب‌کشی کمک لازم دارم"
+
+msgid "I’m moving"
+msgstr "اسباب‌کشی دارم"
+
+msgid "I’m moving next month"
+msgstr "ماه بعد اسباب‌کشی دارم"
+
+msgid "I’m moving soon"
+msgstr "به‌زودی اسباب‌کشی دارم"
+
+msgid "I am moving next month"
+msgstr "ماه آینده اسباب‌کشی دارم"
+
+msgid "I am moving"
+msgstr "دارم اسباب‌کشی می‌کنم"
+
+msgid "I’m planning a move"
+msgstr "دارم برای اسباب‌کشی برنامه‌ریزی می‌کنم"
+
+msgid "Moving next month"
+msgstr "ماه دیگه اسباب‌کشی دارم"
+
+msgid "I need to move"
+msgstr "باید اسباب‌کشی کنم"
+
+msgid "Local"
+msgstr "محلی"
+
+msgid "Locally"
+msgstr "همین اطراف"
+
+msgid "A local move"
+msgstr "اسباب‌کشی داخل شهر"
+
+msgid "Same city"
+msgstr "همین شهر"
+
+msgid "In town"
+msgstr "داخل شهر"
+
+msgid "Another city"
+msgstr "شهر دیگه"
+
+msgid "Different city"
+msgstr "یه شهر دیگه"
+
+msgid "Out of town"
+msgstr "خارج از شهر"
+
+msgid "To another city"
+msgstr "به شهر دیگه"
+
+msgid "Yes"
+msgstr "بله"
+
+msgid "Yes please"
+msgstr "بله لطفاً"
+
+msgid "Sure"
+msgstr "حتماً"
+
+msgid "Okay"
+msgstr "باشه"
+
+msgid "Please"
+msgstr "لطفاً"
+
+msgid "Yes, thanks"
+msgstr "بله ممنون"
+
+msgid "No"
+msgstr "نه"
+
+msgid "No thanks"
+msgstr "نه ممنون"
+
+msgid "Not now"
+msgstr "فعلاً نه"
+
+msgid "No thank you"
+msgstr "خیر ممنون"
+
+msgid "Tell me more"
+msgstr "بیشتر توضیح بدید"
+
+msgid "More details"
+msgstr "جزئیات بیشتر"
+
+msgid "What about that"
+msgstr "در موردش چی می‌دونید"
+
+msgid "Nice to meet you! How can I help with your move?"
+msgstr "از آشنایی با شما خوشحالم! برای اسباب‌کشی چطور می‌تونم کمکتون کنم؟"
+
+msgid "Hello again! What would you like to know about your move?"
+msgstr "باز هم سلام! درباره اسباب‌کشی چی می‌خواید بدونید؟"
+
+msgid "Hi there! Welcome to MoveMate. How can I help with your move today?"
+msgstr "سلام! به MoveMate خوش اومدید. برای اسباب‌کشی چطور می‌تونم کمکتون کنم؟"
+
+msgid "I’m doing well, thanks for asking! How’s your move going?"
+msgstr "ممنون که پرسیدید، خوبم! کارهای اسباب‌کشی چطور پیش می‌ره؟"
+
+msgid "You’re welcome! I’m happy to help."
+msgstr "خواهش می‌کنم! خوشحالم که تونستم کمک کنم."
+
+msgid "Take care, and best of luck with your move!"
+msgstr "خداحافظ! امیدوارم اسباب‌کشی‌تون به‌خوبی پیش بره."
+
+msgid "I’m MoveMate’s AI assistant. I can help you plan your move, explore services and find information about costs. What would you like to start with?"
+msgstr "من دستیار هوش مصنوعی MoveMate هستم. می‌تونم برای برنامه‌ریزی اسباب‌کشی و آشنایی با خدمات و هزینه‌ها کمکتون کنم. از کجا شروع کنیم؟"
+
+msgid "You can reach the MoveMate team through our contact page."
+msgstr "از صفحه تماس با ما می‌تونید با تیم MoveMate در ارتباط باشید."
+
+msgid "I’d be happy to help you prepare. Are you moving locally or to another city?"
+msgstr "خوشحال می‌شم برای آماده شدن کمکتون کنم. داخل همین شهر اسباب‌کشی می‌کنید یا به شهر دیگه‌ای می‌رید؟"
+
+msgid "For a local move, start with building access and the items you’ll need packed. Would you like a moving checklist?"
+msgstr "برای اسباب‌کشی داخل شهر، اول مسیر ورود به ساختمان و وسایلی رو که باید بسته‌بندی بشن بررسی کنید. چک‌لیست اسباب‌کشی رو می‌خواید؟"
+
+msgid "For a move to another city, start by comparing your move-out and move-in dates. Would you like a moving checklist?"
+msgstr "برای اسباب‌کشی به شهر دیگه، اول تاریخ تخلیه و تحویل خونه جدید رو با هم مقایسه کنید. چک‌لیست اسباب‌کشی رو می‌خواید؟"
+
+msgid "Here’s a checklist to help you plan your move."
+msgstr "این چک‌لیست برای برنامه‌ریزی اسباب‌کشی بهتون کمک می‌کنه."
+
+msgid "No problem. What else would you like to know?"
+msgstr "اشکالی نداره. دیگه چی می‌خواید بدونید؟"

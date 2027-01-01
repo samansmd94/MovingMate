@@ -35,21 +35,30 @@ CITIES = [
 def home(request):
     from django.shortcuts import render
 
-    from .editorial import DRAFTS, local_preview
-    from .pages import CITY_LIST, PAGES, PUBLISHED_ARTICLES, SERVICES_LIST
+    from apps.content.publication import catalog
+
+    from .pages import PAGES
     from .trust import public_trust
 
+    site = catalog(request)
     return render(
         request,
         "home.html",
         {
             **public_trust(),
-            "articles": (DRAFTS if local_preview(request) else PUBLISHED_ARTICLES)[:3],
-            "about": PAGES["about"],
-            "pricing": PAGES["pricing"],
-            "services": SERVICES_LIST,
-            "cities": CITY_LIST,
-            "questions": FAQ_GROUPS[0][1],
+            "videos": site.videos(),
+            "articles": site.articles[:3],
+            "about": site.page(PAGES["about"], "about")
+            if site.visible("about")
+            else None,
+            "pricing": site.page(PAGES["pricing"], "pricing")
+            if site.visible("pricing")
+            else None,
+            "services": site.services,
+            "cities": site.cities,
+            "questions": next(iter(site.faq()), ("", ()))[1]
+            if site.imported
+            else FAQ_GROUPS[0][1],
         },
     )
 

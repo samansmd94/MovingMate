@@ -1435,3 +1435,354 @@ msgstr "我们的团队会查看您提供的信息，并联系您讨论搬家安
 
 msgid "Your request does not reserve a date or confirm a price."
 msgstr "提交申请不代表已预订日期或确认价格。"
+
+msgid "Moving assistant"
+msgstr "搬家助手"
+
+msgid "Use fictional details only. We keep conversation topics for 90 days. Enter personal details only in the estimate form."
+msgstr "请仅使用虚构信息。我们会保留对话主题 90 天。请仅在报价表中填写个人信息。"
+
+msgid "I agree · Start chat"
+msgstr "同意并开始聊天"
+
+msgid "View confirmation"
+msgstr "查看确认信息"
+
+msgid "Review your details"
+msgstr "核对信息"
+
+msgid "Edit details"
+msgstr "修改信息"
+
+msgid "Use fictional details only."
+msgstr "请仅使用虚构信息。"
+
+msgid "Ask about your move"
+msgstr "咨询搬家事宜"
+
+msgid "Send"
+msgstr "发送"
+
+msgid "Start over"
+msgstr "重新开始"
+
+msgid "Close"
+msgstr "关闭"
+
+msgid "Please try again."
+msgstr "请重试。"
+
+msgid "I’m not sure. You can contact us or request an estimate."
+msgstr "我暂时无法确认。您可以联系我们或申请报价。"
+
+msgid "Loading…"
+msgstr "正在加载…"
+
+msgid "Use the standard quote form to add photos"
+msgstr "请使用标准报价表添加照片"
+
+msgid "Need help moving?"
+msgstr "搬家需要帮忙吗？"
+
+msgid "MoveMate AI assistant"
+msgstr "MoveMate 智能助手"
+
+msgid "Conversation"
+msgstr "对话"
+
+msgid "Try again"
+msgstr "重试"
+
+msgid "Packing"
+msgstr "打包"
+
+msgid "Office"
+msgstr "办公室"
+
+msgid "Household move"
+msgstr "搬家"
+
+msgid "Storage"
+msgstr "仓储"
+
+msgid "Junk"
+msgstr "废品"
+
+msgid "Piano"
+msgstr "钢琴"
+
+msgid "Long distance"
+msgstr "长途"
+
+msgid "Moving costs"
+msgstr "费用"
+
+msgid "Estimate"
+msgstr "报价"
+
+msgid "Checklist"
+msgstr "清单"
+
+msgid "Photo"
+msgstr "照片"
+
+msgid "Hi"
+msgstr "你好"
+
+msgid "Hello"
+msgstr "您好"
+
+msgid "Hey"
+msgstr "嗨"
+
+msgid "Good morning"
+msgstr "早上好"
+
+msgid "Good evening"
+msgstr "晚上好"
+
+msgid "Hi there"
+msgstr "哈喽"
+
+msgid "Hello there"
+msgstr "大家好"
+
+msgid "Nice to meet you"
+msgstr "很高兴认识你"
+
+msgid "Hi, I’m moving next month"
+msgstr "你好，我下个月要搬家"
+
+msgid "Hello, I’m moving next month"
+msgstr "您好，我下个月要搬家"
+
+msgid "How are you"
+msgstr "你好吗"
+
+msgid "How’s it going"
+msgstr "最近怎么样"
+
+msgid "How are you doing"
+msgstr "你还好吗"
+
+msgid "Thanks"
+msgstr "谢谢"
+
+msgid "Thank you"
+msgstr "谢谢你"
+
+msgid "Thanks a lot"
+msgstr "多谢"
+
+msgid "Thank you so much"
+msgstr "非常感谢"
+
+msgid "Many thanks"
+msgstr "太感谢了"
+
+msgid "Goodbye"
+msgstr "再见"
+
+msgid "Bye"
+msgstr "拜拜"
+
+msgid "See you"
+msgstr "回见"
+
+msgid "See you later"
+msgstr "下次见"
+
+msgid "Thanks, bye"
+msgstr "谢谢，再见"
+
+msgid "Who are you"
+msgstr "你是谁"
+
+msgid "What is your name"
+msgstr "你叫什么名字"
+
+msgid "What can you do"
+msgstr "你能做什么"
+
+msgid "What can you help with"
+msgstr "你能帮我什么"
+
+msgid "What do you do"
+msgstr "你是做什么的"
+
+msgid "Human"
+msgstr "人工"
+
+msgid "Talk to a person"
+msgstr "找个人聊聊"
+
+msgid "Can I speak to a human"
+msgstr "可以转人工吗"
+
+msgid "Can I talk to a person"
+msgstr "可以和工作人员聊聊吗"
+
+msgid "I need a human"
+msgstr "我要找人工客服"
+
+msgid "Talk to an agent"
+msgstr "联系人工客服"
+
+msgid "Speak to someone"
+msgstr "找工作人员"
+
+msgid "Can I speak to someone"
+msgstr "能和人聊聊吗"
+
+msgid "Can I talk to a human"
+msgstr "能转人工吗"
+
+msgid "I want to talk to a human"
+msgstr "我想转人工"
+
+msgid "Real person"
+msgstr "真人客服"
+
+msgid "I need help"
+msgstr "我需要帮助"
+
+msgid "Can you help me"
+msgstr "能帮我吗"
+
+msgid "Help"
+msgstr "帮帮我"
+
+msgid "I need help moving"
+msgstr "我搬家需要帮忙"
+
+msgid "I need help with my move"
+msgstr "我需要搬家帮忙"
+
+msgid "I’m moving"
+msgstr "我要搬家"
+
+msgid "I’m moving next month"
+msgstr "我下个月要搬家"
+
+msgid "I’m moving soon"
+msgstr "我快搬家了"
+
+msgid "I am moving next month"
+msgstr "我下个月搬家"
+
+msgid "I am moving"
+msgstr "我在搬家"
+
+msgid "I’m planning a move"
+msgstr "我打算搬家"
+
+msgid "Moving next month"
+msgstr "下个月搬家"
+
+msgid "I need to move"
+msgstr "我得搬家"
+
+msgid "Local"
+msgstr "本地"
+
+msgid "Locally"
+msgstr "就在附近"
+
+msgid "A local move"
+msgstr "市内搬家"
+
+msgid "Same city"
+msgstr "同一个城市"
+
+msgid "In town"
+msgstr "市内"
+
+msgid "Another city"
+msgstr "另一个城市"
+
+msgid "Different city"
+msgstr "外地"
+
+msgid "Out of town"
+msgstr "外市"
+
+msgid "To another city"
+msgstr "搬到另一个城市"
+
+msgid "Yes"
+msgstr "是"
+
+msgid "Yes please"
+msgstr "好的"
+
+msgid "Sure"
+msgstr "当然"
+
+msgid "Okay"
+msgstr "好"
+
+msgid "Please"
+msgstr "请给我"
+
+msgid "Yes, thanks"
+msgstr "要，谢谢"
+
+msgid "No"
+msgstr "不用"
+
+msgid "No thanks"
+msgstr "不用了，谢谢"
+
+msgid "Not now"
+msgstr "暂时不用"
+
+msgid "No thank you"
+msgstr "不需要"
+
+msgid "Tell me more"
+msgstr "详细说说"
+
+msgid "More details"
+msgstr "更多详情"
+
+msgid "What about that"
+msgstr "这个呢"
+
+msgid "Nice to meet you! How can I help with your move?"
+msgstr "很高兴认识你！搬家方面有什么需要帮忙的？"
+
+msgid "Hello again! What would you like to know about your move?"
+msgstr "又见面了！你想了解搬家的哪些事？"
+
+msgid "Hi there! Welcome to MoveMate. How can I help with your move today?"
+msgstr "你好！欢迎来到 MoveMate。今天有什么搬家问题需要我帮忙？"
+
+msgid "I’m doing well, thanks for asking! How’s your move going?"
+msgstr "我很好，谢谢关心！搬家准备得怎么样了？"
+
+msgid "You’re welcome! I’m happy to help."
+msgstr "不客气！很高兴能帮上忙。"
+
+msgid "Take care, and best of luck with your move!"
+msgstr "再见，祝你搬家顺利！"
+
+msgid "I’m MoveMate’s AI assistant. I can help you plan your move, explore services and find information about costs. What would you like to start with?"
+msgstr "我是 MoveMate 的 AI 助手。我可以帮你规划搬家、了解服务和查询费用信息。你想先了解什么？"
+
+msgid "You can reach the MoveMate team through our contact page."
+msgstr "你可以通过联系我们页面与 MoveMate 团队联系。"
+
+msgid "I’d be happy to help you prepare. Are you moving locally or to another city?"
+msgstr "我很乐意帮你准备。你是在本地搬家，还是要搬去另一个城市？"
+
+msgid "For a local move, start with building access and the items you’ll need packed. Would you like a moving checklist?"
+msgstr "在本地搬家，可以先确认楼宇出入安排，列出需要打包的物品。要看看搬家清单吗？"
+
+msgid "For a move to another city, start by comparing your move-out and move-in dates. Would you like a moving checklist?"
+msgstr "搬去另一个城市，先核对搬出和入住日期。要看看搬家清单吗？"
+
+msgid "Here’s a checklist to help you plan your move."
+msgstr "这份清单可以帮你规划搬家。"
+
+msgid "No problem. What else would you like to know?"
+msgstr "没问题。你还想了解什么？"

@@ -57,7 +57,7 @@ For the complete native regression use the local PostgreSQL and Redis services.
 MOVEMATE_CAPTURE=1 MOVEMATE_TEST_REDIS_URL=redis://127.0.0.1:56379/0 uv run --locked --env-file .env pytest --ds=config.settings.testing -q --tb=short
 ```
 
-For the corrected container regression, rebuild only web. The image copies the tests. Keep the existing capture-enabled configuration, database and Redis services.
+Historical Sprint 1.13 commands precede the shared application image. Use the current Compose workflow for new runs.
 
 ```bash
 docker compose build web
@@ -66,3 +66,75 @@ docker compose exec -e MOVEMATE_TEST_REDIS_URL=redis://redis:6379/0 web pytest -
 ```
 
 The owner completed this corrected run on December 31, 2026 with capture enabled. Docker PostgreSQL passed 156 tests in 27.32 seconds with zero failures, zero skips and three known warnings about the missing `/app/staticfiles/` directory in external-demo tests. See [Sprint 1.14 final verification](PROJECT_STATUS.md#sprint-114-final-verification) for the build and readiness timings.
+
+## Sprint 2 regression
+
+Use PostgreSQL and the separate test role. Set the test Redis URL to include both live integration tests. The worker uses a unique test queue. No live AI provider or external delivery is involved.
+
+```bash
+MOVEMATE_TEST_REDIS_URL=redis://127.0.0.1:56379/0 uv run --locked --env-file .env pytest --ds=config.settings.testing -q --tb=short
+docker compose exec -e MOVEMATE_TEST_REDIS_URL=redis://redis:6379/0 web pytest --ds=config.settings.testing -q --tb=short
+```
+
+The Sprint 2.13 native suite passed 175 tests. See [Sprint 2 verification](PROJECT_STATUS.md#sprint-2-recovery) and the [30 owner checks](ACCEPTANCE_CRITERIA.md#sprint-2-owner-acceptance).
+
+### Sprint 2.15 correction checks
+
+Run the native command above with Redis enabled. The live editorial test runs an actual Celery worker on an isolated queue using PostgreSQL and authenticated staff requests. The separate dispatch failure test injects a transport error and checks the persisted state and retry limit. The final run passed 183 tests in 30.38 seconds. The focused chatbot and gettext run passed 14 checks in 1.93 seconds. Use the [current Compose setup](../README.md#start-locally) to check running image IDs and repeat the suite locally.
+
+## Sprint 2.16 isolated browser verification
+
+Codex runs the browser checks with local PostgreSQL and Redis, the existing locked environment and compiled frontend. Use the in-app browser with Playwright and viewport support. The opt-in fixture creates a unique PostgreSQL test database, temporary media, separate cookies and a Redis queue. It pre-fills the disposable staff login and TOTP controls only inside the test server. The browser submits the actual forms. No staff credentials are required from the owner. Email uses the in-memory test mailbox.
+
+```bash
+qa_dir=$(mktemp -d)
+export MOVEMATE_BROWSER_DONE="$qa_dir/done"
+.venv/bin/python -m pytest --ds=config.settings.testing -s -q --tb=short tests/browser_qa.py::test_browser_qa
+```
+
+Use the loopback origin printed by the fixture. In the Codex browser runtime, load the function definitions from `tests/browser_qa.mjs` without the ES module export keyword. Pass a fresh temporary tab, the browser viewport capability and that origin to `runBrowserQA`. Use only the test server. When the browser finishes, signal the fixture from the same shell environment or use the exact fresh path recorded at startup.
+
+```bash
+touch "$MOVEMATE_BROWSER_DONE"
+```
+
+The fixture verifies MFA audit history, draft states, retry count, persisted quotes and four captured notifications. For a focused messenger run, select `tests/browser_qa.py::test_messenger` and pass `true` as the fourth driver argument. Use one case and one new completion path per run. The full driver accounts for the 30-request window and waits for the confirmation link before reading a reference. Validate reduced motion using the browser’s rendering controls on a temporary tab, then restore the original setting.
+
+The [Sprint 2.16 record](PROJECT_STATUS.md#sprint-216-autonomous-verification) records the actual browser results. Keep the [subjective review](ACCEPTANCE_CRITERIA.md#sprint-216-subjective-review) separate. The corrected Docker regression and running image comparison need a Docker-capable execution context.
+
+## Advanced development
+
+Docker Compose is the official startup method. Native tools are for development and testing. Use Python 3.13, uv, Node 24, npm and GNU gettext. The checkout must have its own local credentials. Keep PostgreSQL and Redis running. Avoid simultaneous web servers on port 8000.
+
+```bash
+uv sync --locked
+npm ci
+npm run build
+uv run --locked python manage.py compilemessages -l fa -l pa -l zh_Hans --ignore=.venv --ignore=node_modules --ignore=staticfiles
+uv run --locked --env-file .env python manage.py check
+uv run --locked --env-file .env python manage.py makemigrations --check --dry-run
+uv run --locked --env-file .env python manage.py migrate --check
+node --test tests/motion.test.mjs
+```
+
+With the local Compose services running, use a different port for native debugging. The development defaults target PostgreSQL on loopback port 55432 and Redis on 56379. Run `uv run --locked --env-file .env python manage.py runserver 127.0.0.1:8127`. Restart after rebuilding assets so Django reads the new fingerprint. Native Django has no local SMTP endpoint. The Compose worker uses the internal Mailpit service. Keep test and production settings separate.
+
+For a clean source check, archive the committed baseline and copy only intended tracked and untracked source files into a second temporary directory. Exclude local credentials, private media, generated catalogs, compiled assets, dependencies and screenshots. Build independently from lockfiles. Verify generated assets and use separate test databases and queues. When Docker is available, use unique project names, ports and volumes. Check that init, web, worker and scheduler resolve to the same application image and that the init service completed successfully before verifying public routes. A local Docker regression uses the dedicated test role.
+
+```bash
+docker compose exec -e MOVEMATE_TEST_REDIS_URL=redis://redis:6379/0 web pytest --ds=config.settings.testing -q --tb=short
+```
+
+Test updated assets on a fresh page. The launcher and journey entry points, dynamic module imports, Three.js dependencies and CSS should share one fingerprint. The illustrated fallback is expected under reduced motion, unavailable WebGL or rendering failure. Keep real provider activation and production deployment outside this workflow.
+
+## Sprint 2.18 conversational regression
+
+Compile the three catalogs and run focused checks before the native PostgreSQL suite with live Redis.
+
+```bash
+.venv/bin/python manage.py compilemessages -l fa -l pa -l zh_Hans --ignore=.venv --ignore=node_modules --ignore=staticfiles
+.venv/bin/python -m pytest --ds=config.settings.testing -q --tb=short tests/test_chatbot.py tests/test_multilingual.py::test_catalogs
+MOVEMATE_TEST_REDIS_URL=redis://127.0.0.1:56379/0 .venv/bin/python -m pytest --ds=config.settings.testing -q --tb=short
+```
+
+Use the isolated messenger fixture above for browser checks. Verify English and Persian greetings, the local or other-city question, the optional checklist and a packing follow-up. Check that the latest reply is visible at the bottom and that scrolling back preserves the reading position. The [closure record](PROJECT_STATUS.md#sprint-218-conversation-and-closure) distinguishes the owner’s earlier Docker baseline from the corrected native result.

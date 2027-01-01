@@ -1,0 +1,5 @@
+{% for kind, text in paragraphs %}
+    {% if kind == "heading" %}<h2>{{ text }}</h2>
+    {% elif kind == "list" %}<ul>{% for point in text %}<li>{{ point }}</li>{% endfor %}</ul>
+    {% else %}<p>{% for label, link in text %}{% if link %}<a href="{{ link }}">{{ label }}</a>{% else %}{{ label }}{% endif %}{% endfor %}</p>{% endif %}
+    {% endfor %}

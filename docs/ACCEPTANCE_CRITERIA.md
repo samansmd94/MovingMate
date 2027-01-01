@@ -181,7 +181,7 @@ The combined result is **32/32** across the original and corrective reviews. The
 
 **December 31, 2026 — 26/26 PASS.** The owner confirmed zero failures, zero pending checks and zero outstanding functional observations. The interactive counter stopped at 25. The owner explicitly confirmed check 26. The accepted walkthrough below records the actual scope.
 
-The local [startup](../README.md#sprint-1-startup) uses fictional records and Mailpit at `http://127.0.0.1:8025/`.
+The local [startup](../README.md#start-locally) uses fictional records and Mailpit at `http://127.0.0.1:8025/`.
 
 1. Check all six services with `docker compose ps`. Verify `/health/`.
 2. Submit `/en/quote/` once. Verify one confirmation reference and one new request.
@@ -216,3 +216,67 @@ The local [startup](../README.md#sprint-1-startup) uses fictional records and Ma
 | Authentication and security | 4/4 |
 | Staff dashboard | 8/8 |
 | Operations and existing functionality | 6/6 |
+
+## Sprint 2 owner acceptance
+
+**Original review on January 1, 2027.** The owner passed 27 of 30 checks. Checks 21–23 failed. Nothing was pending. Follow [local setup](../README.md#start-locally). Paths below start at http://127.0.0.1:8000. Use only fictional records and local capture at http://127.0.0.1:8025/. Use Demo Customer, 604-555-0142, customer@example.test, January 15, 2027 or a later date, and “Two boxes”. For the article use “Packing for a move”, category Planning, Vancouver and Packing services. For pricing use a clearly labelled fictional test range of CAD 100–200 and a disclaimer that it is a sample. Restore any edited public copy through a new reviewed revision after the walkthrough.
+
+1. Open /staff/login/ in a private window. Confirm anonymous access to /staff/content/ redirects to login.
+2. Enter the existing staff password. Verify the dashboard stays locked until a current authenticator code succeeds.
+3. Open /staff/content/. Check the section filters, pagination, AI, media, conversations and audit links.
+4. Edit the home headline. Save and preview the draft. Check that /en/ still shows the published copy.
+5. Request review, approve and publish the home revision. Confirm the new headline and unchanged cinematic controls.
+6. Edit company hours and slogan. Verify only reviewed details appear at /en/contact/ and in the footer.
+7. Edit a service introduction. Check the preview and published /en/services/packing-services/ page.
+8. Edit Vancouver guidance. Verify publication at /en/service-areas/vancouver/ and working area links.
+9. Create an article with slug demo-packing and preview headings, lists and a /pricing/ link.
+10. Publish the article and check /en/blog/demo-packing/ and the blog listing.
+11. Open revision history. Check reviewer and publication times, then unpublish the article and verify its removal.
+12. Create fictional CAD guidance. Reject a reversed range and confirm approved ranges and disclaimers at /en/pricing/.
+13. Create a categorized FAQ, link it to a service and verify its order at /en/faq/.
+14. Edit a checklist stage and check task order and print preview at /en/moving-checklist/.
+15. Upload a synthetic PNG at /staff/media/. Reject an unsafe upload or missing consent.
+16. Approve the image, attach it to a published article and verify alt text. Check that an unreferenced image stays private.
+17. Check the video editor. Confirm that only pre-cleared references are selectable and placeholders remain when none exist.
+18. Open the Persian translation editor and compare it with the English source. Save a draft and verify the current version stays visible.
+19. Review, approve and publish the translation. Verify the correct language and source revision.
+20. Publish a changed English revision. Verify stale translations are withheld with an explicit English link.
+21. At /staff/ai/ generate a mock article for renters packing boxes in Vancouver. Check the draft, outline and internal link.
+22. Request two mock translations from a published English entry. Inspect the drafts and correct any untranslated phrases.
+23. Confirm AI output needs human review. Try the failure scenario, retry and verify one resulting draft.
+24. Create a knowledge entry with an approved source reference. Check that the assistant uses it only after publication.
+25. Open the assistant from /en/, /fa/, /pa/ and /zh-hans/. Verify language and Persian RTL.
+26. Check desktop, tablet and narrow mobile controls. Open by keyboard, dismiss with Escape and check focus returns.
+27. Read the privacy notice and start chat. Ask about services and an unsupported topic. Check the fallback and /staff/conversations/ history.
+28. Start an estimate. Verify phone, date and consent validation, the photo-form link and editable review before confirmation.
+29. Confirm once and compare the actual reference with /staff/ and the two independent messages in local Mailpit.
+30. Check the existing homepage carousel and /en/quote/. Verify a separate session cannot read the confirmation.
+
+## Sprint 2.15 owner reacceptance
+
+Use the [official startup procedure](../README.md#start-locally) and [existing staff login](http://127.0.0.1:8000/staff/login/). Use fictional topics. Leave generated material in draft. These six historical checks were superseded by Sprint 2.16 browser automation.
+
+1. In [AI editorial](http://127.0.0.1:8000/staff/ai/), choose Success, English, Packing services, Vancouver, Renters, Friendly, 300 words and a new topic such as “Packing a small apartment”. Generate once. Refresh until Completed. Open Edit draft and inspect the article and its revision history.
+2. In [Content](http://127.0.0.1:8000/staff/content/), open a published English entry such as About. Select Persian and Punjabi under Mock translations. Generate drafts. Inspect both results and compare them against the English source. Flag untranslated phrases for review.
+3. In [AI editorial](http://127.0.0.1:8000/staff/ai/), choose Provider failure for a new fictional topic. Check the failed state, then Retry once. Expect a single draft. Verify publication requires review and human approval. A malformed response should require a new request.
+4. Open the [homepage](http://127.0.0.1:8000/en/) at desktop and phone widths. Check the navy and mint launcher, AI disclosure, estimate CTA and playback controls. The conversation opens only on request.
+5. Open the [Persian homepage](http://127.0.0.1:8000/fa/). Start chat after reading the notice. Send several questions with Enter, use Shift+Enter for a line break and inspect RTL bubbles and timestamps. Scroll back, check the composer and open the estimate form. Escape should close the dialog and restore launcher focus.
+6. Ask about packing and North Vancouver on [English](http://127.0.0.1:8000/en/), [Persian](http://127.0.0.1:8000/fa/), [Punjabi](http://127.0.0.1:8000/pa/) and [Simplified Chinese](http://127.0.0.1:8000/zh-hans/) pages. Follow the localized service and city links. Check pricing and photo guidance. Only current published articles should be suggested. Draft articles and arbitrary URLs must stay out of the replies.
+
+
+## Sprint 2.16 subjective review
+
+The [automated verification record](PROJECT_STATUS.md#sprint-216-autonomous-verification) is separate from the historical 27/30 owner result. No technical retest is requested.
+
+1. Does the launcher feel prominent and attractive at desktop and phone sizes?
+2. Does the expanded messenger feel professional, natural and consistent with MoveMate?
+3. Is the Persian wording and presentation suitable for the intended audience?
+
+
+## Sprint 2.17 startup checks
+
+Codex verifies the clean build, automatic initialization, image consistency, updated asset delivery and browser behavior. The [verification record](PROJECT_STATUS.md#sprint-217-startup-verification) distinguishes native results from the outstanding Docker gate. The three subjective questions were pending at that checkpoint.
+
+## Sprint 2.18 acceptance
+
+The owner approved the launcher, messenger and Persian presentation, 3/3. The historical 27/30 functional result remains separate from the automated verification of AI checks 21–23. The [final evidence](PROJECT_STATUS.md#sprint-218-conversation-and-closure) records the owner’s successful Compose startup and 187 Docker tests before the greeting correction. The corrected native suite passed 192 tests. No further owner technical checklist is required.

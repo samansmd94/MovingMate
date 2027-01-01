@@ -8,7 +8,15 @@ def test_foundation_configuration(settings):
     project_apps = {
         app.label for app in apps.get_app_configs() if app.name.startswith("apps.")
     }
-    assert project_apps == {"accounts", "core", "quotes", "dashboard", "notifications"}
+    assert project_apps == {
+        "accounts",
+        "core",
+        "quotes",
+        "dashboard",
+        "notifications",
+        "content",
+        "chatbot",
+    }
     assert settings.AUTH_USER_MODEL == "accounts.User"
     assert get_user_model()._meta.pk.get_internal_type() == "BigAutoField"
     assert settings.LANGUAGE_CODE == "en"

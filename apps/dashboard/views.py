@@ -36,6 +36,7 @@ def dashboard(request):
     today = timezone.localdate()
     counts = QuoteRequest.objects.aggregate(
         total=Count("pk"),
+        chatbot=Count("pk", filter=Q(origin="chatbot")),
         new=Count("pk", filter=Q(status=QuoteRequest.Status.NEW)),
         contacted=Count("pk", filter=Q(status=QuoteRequest.Status.CONTACTED)),
         today=Count("pk", filter=Q(created_at__date=today)),

@@ -59,3 +59,9 @@ A password creates a five-minute challenge. Successful MFA rotates the session. 
 For lost access, use a spare recovery code with the password. If unavailable, a trusted operator verifies identity independently and runs `docker compose exec web python manage.py reset_staff_access manager`. Confirm RESET and enter the replacement password interactively. This revokes old credentials, factors and sessions. Re-enroll immediately. Treat any compromised factor or code as grounds for reset.
 
 Audit records contain action, time, actor when known and an optional numeric target. They exclude note text, credentials, customer details and email bodies. Keep CSV exports private and remove them when no longer needed. Production still requires distributed public abuse controls, audit retention and a security review.
+
+## Sprint 2 safeguards
+
+Staff management, preview, publication and conversation review require the existing MFA guard. POST actions require CSRF. Image uploads require acknowledgement, decoding and re-encoding, then separate staff approval. Public delivery also requires a published reference. Customer videos require pre-cleared local assets, captions, transcript and consent evidence. A staff acknowledgement alone cannot establish consent.
+
+Chat stores topics and source references for a 90-day retention window. It does not retain raw messages. A signed 15-minute review binds the normalized fields to the conversation and language. Explicit confirmation submits the quote once. The existing quote and photo retention rules apply. Run `python manage.py chat_retention` for aggregate counts only. Scheduled deletion, legal holds and backup expiry remain future work.

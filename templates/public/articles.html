@@ -1,6 +1,6 @@
 {% load i18n %}
 {% if articles %}
-  {% if local_preview %}<p class="draft-label">{% translate "Editorial draft · Local preview only" %}</p>{% endif %}
+  {% if local_preview and not request.catalog.known %}<p class="draft-label">{% translate "Editorial draft · Local preview only" %}</p>{% endif %}
   <div class="article-grid">
     {% for item in articles %}
       <article>
@@ -8,7 +8,7 @@
         <p class="eyebrow">{{ item.category }}</p>
         <h3><a href="{% url 'article' item.slug %}">{{ item.title }}</a></h3>
         <p>{{ item.summary }}</p>
-        {% if local_preview %}<a href="{% url 'article' item.slug %}">{% translate "Read the draft" %} ↗</a>{% endif %}
+        {% if item.draft or local_preview and not request.catalog.known %}<a href="{% url 'article' item.slug %}">{% translate "Read the draft" %} ↗</a>{% endif %}
       </article>
     {% endfor %}
   </div>

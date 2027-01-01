@@ -41,3 +41,9 @@ Attachment UUIDs and private storage UUIDs are independent. The storage key is u
 - `notifications.0002_delivery_lifecycle` retains quote/kind uniqueness. It adds channel, delivery identity, state, lease, attempt counters, due and submission times, failure classification and indexed lookup. Attempt numbers are unique per intent. Constraints couple processing to a lease, retry to a due time and submission to an acceptance timestamp.
 
 Historical intents default to disabled with no delivery identity or attempts. The migration creates no retroactive work. Attempts and notes follow the quote. Retention for audit records, backups and physical media requires separate approval.
+
+## Sprint 2
+
+The additive migrations are `quotes.0005_quoterequest_origin`, `content.0001_initial`, `content.0002_editorial_video` and `chatbot.0001_initial`. Historical quotes default to website. Content entries use unique kind and slug pairs. Revisions link translations to the English source and enforce one published revision per locale. The initial local import created 45 entries and 180 revisions, including 20 article drafts. A second pass added zero records.
+
+Jobs link request UUID, actor, inputs, state and draft result. Conversation records have random session-bound keys, an expiry and an optional quote link. Turns retain topic and source references. Editorial image bytes stay separate from private quote attachments.

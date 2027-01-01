@@ -112,3 +112,26 @@ Use periodic database polling to remove broker availability from the quote trans
 ## Sprint 1.14 closure
 
 The corrected capture-enabled Docker regression with live Redis passed 156/156. The owner accepted 26/26 checks. Record Phases 6 and 7 as technically and functionally complete locally, pending Git closure. Preserve production activation restrictions and require separate authorization for Sprint 2.
+
+## Sprint 2 decisions
+
+Keep the existing staff MFA boundary and shared quote service. Use structured editorial fields and allowlisted Markdown links. Restrict seeded article previews to the existing local preview rules. Keep mock output in draft review, customer video references on a pre-cleared list and photo submissions in the website form. Use a typed key for independently named knowledge and editorial records to prevent collisions with public pages.
+
+## Sprint 2.15 dispatch and conversation decisions
+
+Bind content.generate to the configured Celery application. Dispatch a job identifier after commit on the worker’s celery queue. Keep failed dispatches visible and auditable. Allow three explicit retries for recoverable failures. Invalid responses or stale sources require a fresh request. Keep generated revisions in draft until a human reviews them.
+
+Maintain visible chat messages only in the open page. Store the existing topic, source and timestamp records on the server. Resolve public links from known route keys and eligible revisions, limit each answer to three links and escape all message content. Keep draft previews out of recommendations even in development.
+
+## Sprint 2.16 autonomous verification
+
+The permanent policy in AGENTS.md assigns technical verification to Codex. Use isolated browser fixtures for authentication, CMS, mock AI and quote journeys. Keep human approval for subjective design, linguistic quality, business facts, consent, financial commitments and release decisions. Record technical access blockers separately. Use a fresh application asset version after fixing the retry handler so cached JavaScript cannot hide the correction.
+
+
+## Sprint 2.17 startup decision
+
+Use Docker Compose as the official local workflow. Generate credentials only for a new checkout. Use one application image and a successful initialization dependency before starting long-running services. Keep the existing named volumes. Import only missing editorial entries and leave publication decisions to reviewers. Derive the browser asset version from the build so the page and nested modules use matching resources. Separate local working-tree verification from the committed GitHub baseline.
+
+## Sprint 2.18 conversation policy
+
+Use normalized, whole-phrase gettext matches for common exchanges after the unsafe-input check and before knowledge lookup. Keep only the previous session topic for context. A short affirmative reply can accept a checklist offer but never submits an estimate. Resolve destinations through the existing public eligibility checks. Preserve the approved design and distinguish the owner’s 3/3 subjective approval from automated verification. Keep live providers disabled.

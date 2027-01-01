@@ -71,3 +71,9 @@ The notifications app references quotes by foreign key. Its writer persists logi
 The quote transaction still saves the quote, attachment metadata and exactly two intents together. No broker call occurs in the HTTP request. One Celery Beat scheduler sends an argument-free sweep every 15 seconds. Workers read committed work from PostgreSQL, acquire short row locks with SKIP LOCKED and release them before rendering or contacting SMTP. A lost task costs a polling interval. Redis holds transient tasks and shared authentication counters.
 
 The dashboard consumes the notification service and records audit actions through accounts. All staff data uses the same MFA guard. Search and exports use POST to keep customer identifiers out of URLs. The query ranks New before Contacted, then original submission time and primary key descending before pagination. Aggregates, existence checks and related-object prefetches avoid a query per row. The default page size is 25.
+
+## Sprint 2 content and assistance
+
+The local CMS imports stable page, service, area, FAQ, checklist, company, homepage and article identities. Run `python manage.py import_content` after migrations. It inserts missing entries and leaves existing revisions intact. The original source files support bootstrap and the restricted demo. The local portal saves separate revisions. Review, approve and publish are distinct staff actions. Publishing an English change invalidates translations tied to earlier sources. Unpublished edits leave the current snapshot intact.
+
+The assistant reads eligible snapshots and uses deterministic topic matching. It cannot invoke arbitrary tools. An explicit review and confirmation use the shared quote validator, idempotency service and transactional outbox. The dashboard identifies the origin.

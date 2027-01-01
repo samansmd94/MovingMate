@@ -7,7 +7,7 @@
 </section>
 {% elif request.public_page == 'pricing' %}
 <section class="page-section">
-  {% for estimate in estimates %}<p>{{ estimate.label }} · <bdi>CAD {{ estimate.low }}–{{ estimate.high }}</bdi></p>
+  {% for estimate in estimates %}<p>{{ estimate.title|default:estimate.label }} · <bdi>CAD {{ estimate.low }}–{{ estimate.high }}</bdi> {{ estimate.body }} {{ estimate.disclaimer }}</p>
   {% empty %}<h2>{% translate "Request a personal estimate" %}</h2>
   <p>{% translate "We do not have published rates yet. Share your moving details for an estimate tailored to your plans." %}</p>{% endfor %}
   <p>{% translate "An estimate is not a final price or a confirmed booking." %}</p>

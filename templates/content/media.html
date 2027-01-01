@@ -1,0 +1,13 @@
+{% extends "content/panel.html" %}
+{% block workspace %}
+<h1>Media library</h1>
+<form class="panel" method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.as_p }}<button class="btn">Upload for review</button></form>
+{% for asset in assets %}<article class="panel">
+<p>{{ asset.metadata.en.alt }} · {{ asset.metadata.en.caption }}</p>
+{% if asset.approved_at %}Approved by {{ asset.approved_by }}{% else %}
+<form method="post" action="{% url 'media_approve' asset.pk %}">{% csrf_token %}
+<label><input type="checkbox" name="confirm" value="yes" required> I reviewed this media and its permission record.</label>
+<button class="btn">Approve</button></form>{% endif %}
+</article>{% endfor %}
+{% include "content/pagination.html" with pages=assets %}
+{% endblock %}

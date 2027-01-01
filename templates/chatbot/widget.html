@@ -1,0 +1,19 @@
+{% load i18n static %}
+<a class="chat-launch btn" href="{% url 'chat' %}" aria-haspopup="dialog">
+  <svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+    <path d="M5 4h18a3 3 0 0 1 3 3v11a3 3 0 0 1-3 3H12l-7 5v-5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3Z"/>
+    <path d="M8 10h12M8 15h8" stroke-linecap="round"/>
+  </svg>
+  <span>{% translate "Need help moving?" %}<small>{% translate "MoveMate AI assistant" %}</small></span>
+</a>
+<dialog class="chat-dialog workspace" aria-labelledby="chat-title">
+  <div class="chat-header">
+    <span aria-hidden="true" class="chat-avatar">M</span>
+    <h2 id="chat-title">{% translate "MoveMate AI assistant" %}</h2>
+    <button type="button" class="chat-close" aria-label="{% translate 'Close' %}">×</button>
+  </div>
+  <div class="chat-panel" tabindex="-1"></div>
+  <p class="chat-loading" role="status" hidden>{% translate "Loading…" %}</p>
+  <p class="chat-error" hidden role="alert">{% translate "Please try again." %} <button class="chat-retry" type="button">{% translate "Try again" %}</button> · <a href="{% url 'quote' %}">{% translate "Get a free quote" %}</a></p>
+</dialog>
+<script type="module" src="{% static 'motion/chat.js' %}?v={{ asset_version }}"></script>

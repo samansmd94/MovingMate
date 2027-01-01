@@ -1436,3 +1436,354 @@ msgstr "ਸਾਡੀ ਟੀਮ ਵੇਰਵੇ ਵੇਖ ਕੇ ਸ਼ਿਫਟ�
 
 msgid "Your request does not reserve a date or confirm a price."
 msgstr "ਇਸ ਬੇਨਤੀ ਨਾਲ ਤਾਰੀਖ ਬੁੱਕ ਨਹੀਂ ਹੁੰਦੀ ਅਤੇ ਕੀਮਤ ਪੱਕੀ ਨਹੀਂ ਹੁੰਦੀ।"
+
+msgid "Moving assistant"
+msgstr "ਘਰ ਬਦਲਣ ਲਈ ਸਹਾਇਕ"
+
+msgid "Use fictional details only. We keep conversation topics for 90 days. Enter personal details only in the estimate form."
+msgstr "ਸਿਰਫ਼ ਕਾਲਪਨਿਕ ਜਾਣਕਾਰੀ ਵਰਤੋ। ਅਸੀਂ ਗੱਲਬਾਤ ਦੇ ਵਿਸ਼ੇ 90 ਦਿਨਾਂ ਲਈ ਰੱਖਦੇ ਹਾਂ। ਨਿੱਜੀ ਜਾਣਕਾਰੀ ਸਿਰਫ਼ ਅੰਦਾਜ਼ੇ ਦੇ ਫਾਰਮ ਵਿੱਚ ਭਰੋ।"
+
+msgid "I agree · Start chat"
+msgstr "ਮੈਂ ਸਹਿਮਤ ਹਾਂ · ਗੱਲਬਾਤ ਸ਼ੁਰੂ ਕਰੋ"
+
+msgid "View confirmation"
+msgstr "ਪੁਸ਼ਟੀ ਵੇਖੋ"
+
+msgid "Review your details"
+msgstr "ਆਪਣੀ ਜਾਣਕਾਰੀ ਜਾਂਚੋ"
+
+msgid "Edit details"
+msgstr "ਜਾਣਕਾਰੀ ਸੋਧੋ"
+
+msgid "Use fictional details only."
+msgstr "ਸਿਰਫ਼ ਕਾਲਪਨਿਕ ਜਾਣਕਾਰੀ ਵਰਤੋ।"
+
+msgid "Ask about your move"
+msgstr "ਘਰ ਬਦਲਣ ਬਾਰੇ ਪੁੱਛੋ"
+
+msgid "Send"
+msgstr "ਭੇਜੋ"
+
+msgid "Start over"
+msgstr "ਮੁੜ ਸ਼ੁਰੂ ਕਰੋ"
+
+msgid "Close"
+msgstr "ਬੰਦ ਕਰੋ"
+
+msgid "Please try again."
+msgstr "ਕਿਰਪਾ ਕਰਕੇ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
+
+msgid "I’m not sure. You can contact us or request an estimate."
+msgstr "ਮੈਨੂੰ ਪੱਕਾ ਪਤਾ ਨਹੀਂ। ਤੁਸੀਂ ਸਾਡੇ ਨਾਲ ਸੰਪਰਕ ਕਰ ਸਕਦੇ ਹੋ ਜਾਂ ਖਰਚੇ ਦਾ ਅੰਦਾਜ਼ਾ ਮੰਗ ਸਕਦੇ ਹੋ।"
+
+msgid "Loading…"
+msgstr "ਲੋਡ ਹੋ ਰਿਹਾ ਹੈ…"
+
+msgid "Use the standard quote form to add photos"
+msgstr "ਤਸਵੀਰਾਂ ਜੋੜਨ ਲਈ ਮੁੱਖ ਅੰਦਾਜ਼ਾ ਫਾਰਮ ਵਰਤੋ"
+
+msgid "Need help moving?"
+msgstr "ਘਰ ਬਦਲਣ ਵਿੱਚ ਮਦਦ ਚਾਹੀਦੀ ਹੈ?"
+
+msgid "MoveMate AI assistant"
+msgstr "MoveMate ਦਾ ਏਆਈ ਸਹਾਇਕ"
+
+msgid "Conversation"
+msgstr "ਗੱਲਬਾਤ"
+
+msgid "Try again"
+msgstr "ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ"
+
+msgid "Packing"
+msgstr "ਪੈਕਿੰਗ"
+
+msgid "Office"
+msgstr "ਦਫ਼ਤਰ"
+
+msgid "Household move"
+msgstr "ਘਰ ਬਦਲਣਾ"
+
+msgid "Storage"
+msgstr "ਸਟੋਰੇਜ"
+
+msgid "Junk"
+msgstr "ਕਬਾੜ"
+
+msgid "Piano"
+msgstr "ਪਿਆਨੋ"
+
+msgid "Long distance"
+msgstr "ਲੰਮੀ ਦੂਰੀ"
+
+msgid "Moving costs"
+msgstr "ਖਰਚਾ"
+
+msgid "Estimate"
+msgstr "ਅੰਦਾਜ਼ਾ"
+
+msgid "Checklist"
+msgstr "ਚੈੱਕਲਿਸਟ"
+
+msgid "Photo"
+msgstr "ਫੋਟੋ"
+
+msgid "Hi"
+msgstr "ਸਤ ਸ੍ਰੀ ਅਕਾਲ"
+
+msgid "Hello"
+msgstr "ਹੈਲੋ"
+
+msgid "Hey"
+msgstr "ਹੈਲੋ ਜੀ"
+
+msgid "Good morning"
+msgstr "ਸ਼ੁਭ ਸਵੇਰ"
+
+msgid "Good evening"
+msgstr "ਸ਼ੁਭ ਸ਼ਾਮ"
+
+msgid "Hi there"
+msgstr "ਸਤ ਸ੍ਰੀ ਅਕਾਲ ਜੀ"
+
+msgid "Hello there"
+msgstr "ਨਮਸਕਾਰ"
+
+msgid "Nice to meet you"
+msgstr "ਤੁਹਾਨੂੰ ਮਿਲ ਕੇ ਖ਼ੁਸ਼ੀ ਹੋਈ"
+
+msgid "Hi, I’m moving next month"
+msgstr "ਸਤ ਸ੍ਰੀ ਅਕਾਲ, ਮੈਂ ਅਗਲੇ ਮਹੀਨੇ ਘਰ ਬਦਲ ਰਿਹਾ ਹਾਂ"
+
+msgid "Hello, I’m moving next month"
+msgstr "ਹੈਲੋ, ਮੈਂ ਅਗਲੇ ਮਹੀਨੇ ਘਰ ਬਦਲ ਰਹੀ ਹਾਂ"
+
+msgid "How are you"
+msgstr "ਤੁਸੀਂ ਕਿਵੇਂ ਹੋ"
+
+msgid "How’s it going"
+msgstr "ਕੀ ਹਾਲ ਹੈ"
+
+msgid "How are you doing"
+msgstr "ਤੁਹਾਡਾ ਕੀ ਹਾਲ ਹੈ"
+
+msgid "Thanks"
+msgstr "ਧੰਨਵਾਦ"
+
+msgid "Thank you"
+msgstr "ਸ਼ੁਕਰੀਆ"
+
+msgid "Thanks a lot"
+msgstr "ਬਹੁਤ ਧੰਨਵਾਦ"
+
+msgid "Thank you so much"
+msgstr "ਬਹੁਤ ਸ਼ੁਕਰੀਆ"
+
+msgid "Many thanks"
+msgstr "ਦਿਲੋਂ ਧੰਨਵਾਦ"
+
+msgid "Goodbye"
+msgstr "ਅਲਵਿਦਾ"
+
+msgid "Bye"
+msgstr "ਫਿਰ ਮਿਲਾਂਗੇ"
+
+msgid "See you"
+msgstr "ਫਿਰ ਮਿਲਦੇ ਹਾਂ"
+
+msgid "See you later"
+msgstr "ਬਾਅਦ ਵਿੱਚ ਮਿਲਦੇ ਹਾਂ"
+
+msgid "Thanks, bye"
+msgstr "ਧੰਨਵਾਦ, ਅਲਵਿਦਾ"
+
+msgid "Who are you"
+msgstr "ਤੁਸੀਂ ਕੌਣ ਹੋ"
+
+msgid "What is your name"
+msgstr "ਤੁਹਾਡਾ ਨਾਂ ਕੀ ਹੈ"
+
+msgid "What can you do"
+msgstr "ਤੁਸੀਂ ਕੀ ਕਰ ਸਕਦੇ ਹੋ"
+
+msgid "What can you help with"
+msgstr "ਤੁਸੀਂ ਕਿਸ ਕੰਮ ਵਿੱਚ ਮਦਦ ਕਰ ਸਕਦੇ ਹੋ"
+
+msgid "What do you do"
+msgstr "ਤੁਸੀਂ ਕੀ ਕੰਮ ਕਰਦੇ ਹੋ"
+
+msgid "Human"
+msgstr "ਇਨਸਾਨ"
+
+msgid "Talk to a person"
+msgstr "ਕਿਸੇ ਨਾਲ ਗੱਲ ਕਰਨੀ ਹੈ"
+
+msgid "Can I speak to a human"
+msgstr "ਕੀ ਮੈਂ ਕਿਸੇ ਨਾਲ ਗੱਲ ਕਰ ਸਕਦਾ ਹਾਂ"
+
+msgid "Can I talk to a person"
+msgstr "ਕੀ ਮੈਂ ਤੁਹਾਡੀ ਟੀਮ ਨਾਲ ਗੱਲ ਕਰ ਸਕਦਾ ਹਾਂ"
+
+msgid "I need a human"
+msgstr "ਮੈਨੂੰ ਕਿਸੇ ਨਾਲ ਗੱਲ ਕਰਨੀ ਹੈ"
+
+msgid "Talk to an agent"
+msgstr "ਕਿਸੇ ਨੁਮਾਇੰਦੇ ਨਾਲ ਗੱਲ ਕਰਨੀ ਹੈ"
+
+msgid "Speak to someone"
+msgstr "ਟੀਮ ਨਾਲ ਗੱਲ ਕਰਨੀ ਹੈ"
+
+msgid "Can I speak to someone"
+msgstr "ਕੀ ਮੈਂ ਕਿਸੇ ਨਾਲ ਗੱਲ ਕਰ ਸਕਦੀ ਹਾਂ"
+
+msgid "Can I talk to a human"
+msgstr "ਕੀ ਮੈਂ ਕਿਸੇ ਨੁਮਾਇੰਦੇ ਨਾਲ ਗੱਲ ਕਰ ਸਕਦਾ ਹਾਂ"
+
+msgid "I want to talk to a human"
+msgstr "ਮੈਂ ਕਿਸੇ ਨਾਲ ਗੱਲ ਕਰਨੀ ਚਾਹੁੰਦਾ ਹਾਂ"
+
+msgid "Real person"
+msgstr "ਕੋਈ ਬੰਦਾ"
+
+msgid "I need help"
+msgstr "ਮੈਨੂੰ ਮਦਦ ਚਾਹੀਦੀ ਹੈ"
+
+msgid "Can you help me"
+msgstr "ਕੀ ਤੁਸੀਂ ਮੇਰੀ ਮਦਦ ਕਰ ਸਕਦੇ ਹੋ"
+
+msgid "Help"
+msgstr "ਮਦਦ"
+
+msgid "I need help moving"
+msgstr "ਘਰ ਬਦਲਣ ਲਈ ਮਦਦ ਚਾਹੀਦੀ ਹੈ"
+
+msgid "I need help with my move"
+msgstr "ਮੈਨੂੰ ਘਰ ਬਦਲਣ ਵਿੱਚ ਮਦਦ ਚਾਹੀਦੀ ਹੈ"
+
+msgid "I’m moving"
+msgstr "ਮੈਂ ਘਰ ਬਦਲ ਰਿਹਾ ਹਾਂ"
+
+msgid "I’m moving next month"
+msgstr "ਮੈਂ ਅਗਲੇ ਮਹੀਨੇ ਘਰ ਬਦਲ ਰਿਹਾ ਹਾਂ"
+
+msgid "I’m moving soon"
+msgstr "ਮੈਂ ਛੇਤੀ ਹੀ ਘਰ ਬਦਲ ਰਿਹਾ ਹਾਂ"
+
+msgid "I am moving next month"
+msgstr "ਮੈਂ ਅਗਲੇ ਮਹੀਨੇ ਘਰ ਬਦਲ ਰਹੀ ਹਾਂ"
+
+msgid "I am moving"
+msgstr "ਮੈਂ ਘਰ ਬਦਲ ਰਹੀ ਹਾਂ"
+
+msgid "I’m planning a move"
+msgstr "ਮੈਂ ਘਰ ਬਦਲਣ ਦੀ ਯੋਜਨਾ ਬਣਾ ਰਿਹਾ ਹਾਂ"
+
+msgid "Moving next month"
+msgstr "ਅਗਲੇ ਮਹੀਨੇ ਘਰ ਬਦਲਣਾ ਹੈ"
+
+msgid "I need to move"
+msgstr "ਮੈਨੂੰ ਘਰ ਬਦਲਣਾ ਹੈ"
+
+msgid "Local"
+msgstr "ਸਥਾਨਕ"
+
+msgid "Locally"
+msgstr "ਇੱਥੇ ਹੀ"
+
+msgid "A local move"
+msgstr "ਸ਼ਹਿਰ ਦੇ ਅੰਦਰ"
+
+msgid "Same city"
+msgstr "ਇਸੇ ਸ਼ਹਿਰ ਵਿੱਚ"
+
+msgid "In town"
+msgstr "ਸ਼ਹਿਰ ਵਿੱਚ"
+
+msgid "Another city"
+msgstr "ਕਿਸੇ ਹੋਰ ਸ਼ਹਿਰ ਵਿੱਚ"
+
+msgid "Different city"
+msgstr "ਦੂਜੇ ਸ਼ਹਿਰ ਵਿੱਚ"
+
+msgid "Out of town"
+msgstr "ਸ਼ਹਿਰ ਤੋਂ ਬਾਹਰ"
+
+msgid "To another city"
+msgstr "ਕਿਸੇ ਹੋਰ ਸ਼ਹਿਰ ਜਾਣਾ ਹੈ"
+
+msgid "Yes"
+msgstr "ਹਾਂ"
+
+msgid "Yes please"
+msgstr "ਹਾਂ ਜੀ"
+
+msgid "Sure"
+msgstr "ਜ਼ਰੂਰ"
+
+msgid "Okay"
+msgstr "ਠੀਕ ਹੈ"
+
+msgid "Please"
+msgstr "ਕਿਰਪਾ ਕਰਕੇ"
+
+msgid "Yes, thanks"
+msgstr "ਹਾਂ, ਧੰਨਵਾਦ"
+
+msgid "No"
+msgstr "ਨਹੀਂ"
+
+msgid "No thanks"
+msgstr "ਨਹੀਂ, ਧੰਨਵਾਦ"
+
+msgid "Not now"
+msgstr "ਹਾਲੇ ਨਹੀਂ"
+
+msgid "No thank you"
+msgstr "ਨਹੀਂ ਜੀ"
+
+msgid "Tell me more"
+msgstr "ਹੋਰ ਦੱਸੋ"
+
+msgid "More details"
+msgstr "ਹੋਰ ਜਾਣਕਾਰੀ"
+
+msgid "What about that"
+msgstr "ਇਸ ਬਾਰੇ ਕੀ ਦੱਸ ਸਕਦੇ ਹੋ"
+
+msgid "Nice to meet you! How can I help with your move?"
+msgstr "ਤੁਹਾਨੂੰ ਮਿਲ ਕੇ ਖ਼ੁਸ਼ੀ ਹੋਈ! ਘਰ ਬਦਲਣ ਵਿੱਚ ਮੈਂ ਤੁਹਾਡੀ ਕੀ ਮਦਦ ਕਰਾਂ?"
+
+msgid "Hello again! What would you like to know about your move?"
+msgstr "ਫਿਰ ਸਤ ਸ੍ਰੀ ਅਕਾਲ! ਤੁਸੀਂ ਘਰ ਬਦਲਣ ਬਾਰੇ ਕੀ ਜਾਣਨਾ ਚਾਹੁੰਦੇ ਹੋ?"
+
+msgid "Hi there! Welcome to MoveMate. How can I help with your move today?"
+msgstr "ਸਤ ਸ੍ਰੀ ਅਕਾਲ! MoveMate ਵਿੱਚ ਤੁਹਾਡਾ ਸੁਆਗਤ ਹੈ। ਅੱਜ ਘਰ ਬਦਲਣ ਵਿੱਚ ਮੈਂ ਤੁਹਾਡੀ ਕੀ ਮਦਦ ਕਰਾਂ?"
+
+msgid "I’m doing well, thanks for asking! How’s your move going?"
+msgstr "ਮੈਂ ਠੀਕ ਹਾਂ, ਪੁੱਛਣ ਲਈ ਧੰਨਵਾਦ! ਘਰ ਬਦਲਣ ਦੀ ਤਿਆਰੀ ਕਿਵੇਂ ਚੱਲ ਰਹੀ ਹੈ?"
+
+msgid "You’re welcome! I’m happy to help."
+msgstr "ਜੀ ਆਇਆਂ ਨੂੰ! ਮਦਦ ਕਰ ਕੇ ਖ਼ੁਸ਼ੀ ਹੋਈ।"
+
+msgid "Take care, and best of luck with your move!"
+msgstr "ਆਪਣਾ ਖ਼ਿਆਲ ਰੱਖੋ! ਉਮੀਦ ਹੈ ਘਰ ਬਦਲਣ ਦਾ ਕੰਮ ਸੁਖਾਲਾ ਰਹੇਗਾ।"
+
+msgid "I’m MoveMate’s AI assistant. I can help you plan your move, explore services and find information about costs. What would you like to start with?"
+msgstr "ਮੈਂ MoveMate ਦਾ ਏਆਈ ਸਹਾਇਕ ਹਾਂ। ਮੈਂ ਘਰ ਬਦਲਣ ਦੀ ਯੋਜਨਾ ਬਣਾਉਣ ਅਤੇ ਸੇਵਾਵਾਂ ਤੇ ਖ਼ਰਚਿਆਂ ਬਾਰੇ ਜਾਣਕਾਰੀ ਲੱਭਣ ਵਿੱਚ ਮਦਦ ਕਰ ਸਕਦਾ ਹਾਂ। ਕਿੱਥੋਂ ਸ਼ੁਰੂ ਕਰੀਏ?"
+
+msgid "You can reach the MoveMate team through our contact page."
+msgstr "ਤੁਸੀਂ ਸੰਪਰਕ ਪੰਨੇ ਰਾਹੀਂ MoveMate ਦੀ ਟੀਮ ਨਾਲ ਗੱਲ ਕਰ ਸਕਦੇ ਹੋ।"
+
+msgid "I’d be happy to help you prepare. Are you moving locally or to another city?"
+msgstr "ਤਿਆਰੀ ਵਿੱਚ ਮਦਦ ਕਰ ਕੇ ਖ਼ੁਸ਼ੀ ਹੋਵੇਗੀ। ਤੁਸੀਂ ਇਸੇ ਸ਼ਹਿਰ ਵਿੱਚ ਘਰ ਬਦਲ ਰਹੇ ਹੋ ਜਾਂ ਕਿਸੇ ਹੋਰ ਸ਼ਹਿਰ ਜਾ ਰਹੇ ਹੋ?"
+
+msgid "For a local move, start with building access and the items you’ll need packed. Would you like a moving checklist?"
+msgstr "ਇਸੇ ਸ਼ਹਿਰ ਵਿੱਚ ਘਰ ਬਦਲਣ ਲਈ ਪਹਿਲਾਂ ਇਮਾਰਤ ਵਿੱਚ ਆਉਣ-ਜਾਣ ਦਾ ਰਾਹ ਅਤੇ ਪੈਕ ਕਰਨ ਵਾਲਾ ਸਮਾਨ ਵੇਖ ਲਓ। ਕੀ ਤੁਹਾਨੂੰ ਤਿਆਰੀ ਦੀ ਸੂਚੀ ਚਾਹੀਦੀ ਹੈ?"
+
+msgid "For a move to another city, start by comparing your move-out and move-in dates. Would you like a moving checklist?"
+msgstr "ਦੂਜੇ ਸ਼ਹਿਰ ਜਾਣ ਲਈ ਪਹਿਲਾਂ ਪੁਰਾਣਾ ਘਰ ਖ਼ਾਲੀ ਕਰਨ ਅਤੇ ਨਵੇਂ ਘਰ ਵਿੱਚ ਜਾਣ ਦੀਆਂ ਤਾਰੀਖ਼ਾਂ ਮਿਲਾ ਲਓ। ਕੀ ਤੁਹਾਨੂੰ ਤਿਆਰੀ ਦੀ ਸੂਚੀ ਚਾਹੀਦੀ ਹੈ?"
+
+msgid "Here’s a checklist to help you plan your move."
+msgstr "ਘਰ ਬਦਲਣ ਦੀ ਯੋਜਨਾ ਲਈ ਇਹ ਸੂਚੀ ਮਦਦਗਾਰ ਹੋਵੇਗੀ।"
+
+msgid "No problem. What else would you like to know?"
+msgstr "ਕੋਈ ਗੱਲ ਨਹੀਂ। ਤੁਸੀਂ ਹੋਰ ਕੀ ਜਾਣਨਾ ਚਾਹੁੰਦੇ ਹੋ?"

@@ -1,5 +1,5 @@
 {% extends "base.html" %}{% load static i18n %}
-{% block title %}{{ page_title }} | MoveMate{% endblock %}
+{% block title %}{{ page.seo_title|default:page_title }} | {{ business.title|default:"MoveMate" }}{% endblock %}
 {% block description %}{{ description }}{% endblock %}
 {% block page_class %}public-page{% endblock %}
 {% block body %}
@@ -23,7 +23,9 @@
     {% if page.icon %}{% include "public/illustration.html" with item=page %}
     {% elif page.parent == 'areas' or request.public_page == 'areas' %}{% include "landscape.html" %}{% endif %}
   </div>
+  {% if picture %}{% include "content/picture.html" %}{% endif %}
   {% if landing %}{% include "public/landing.html" %}{% endif %}
+  {% if extra_questions %}<section class="page-section">{% include "questions.html" with questions=extra_questions %}</section>{% endif %}
   {% include "public/business.html" %}
   {% if request.public_page == "blog" %}
     <section class="page-section">
@@ -73,6 +75,6 @@
     <div class="chips">{% for item in services %}<a href="{% url 'service' item.slug %}">{{ item.title }}</a>{% endfor %}</div>
   </section>
   {% endif %}
-  <section class="page-section"><div class="banner"><h2>{% translate "Where’s next?" %}</h2><a class="btn" href="{% url 'quote' %}">{% translate "Get My Free Quote" %} ↗</a></div></section>
+  <section class="page-section"><div class="banner"><h2>{% translate "Where’s next?" %}</h2><a class="btn" href="{% url 'quote' %}">{% translate "Get My Free Quote" as cta %}{{ page.cta|default:cta }} ↗</a></div></section>
 </div>
 {% endblock %}

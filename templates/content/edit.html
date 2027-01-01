@@ -1,0 +1,40 @@
+{% extends "content/panel.html" %}
+{% block workspace %}
+<h1>{{ entry.kind|title }} · {{ entry.slug }}</h1>
+<nav class="staff-links" aria-label="Translations">{% for code,label in languages %}<a href="{% url 'editor' entry.pk code %}" {% if code == locale %}aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}</nav>
+{% if entry.archived %}<p>Archived</p>{% else %}
+<div class="editor-grid">
+{% if source %}<section class="panel"><h2>English source #{{ source.pk }}</h2>
+{% for key,value in source.payload.items %}<h3>{{ key|title }}</h3><p>{{ value|linebreaksbr }}</p>{% endfor %}</section>{% endif %}
+<section class="panel">
+<h2>{{ locale|upper }} · {{ current.state|default:"New draft" }}</h2>
+{% if current.source_id %}<p>Based on English revision #{{ current.source_id }}. Check the translation against the source before approval.</p>{% endif %}
+{% if current.source_id and current.source_id != source.pk %}<p>Source changed. Review against the current English version.</p>{% endif %}
+{% if locale != 'en' and not source %}<p>Publish the English source before editing its translation.</p>{% else %}
+<form method="post" class="editor-form" dir="{% if locale == 'fa' %}rtl{% else %}ltr{% endif %}">{% csrf_token %}
+<input type="hidden" name="previous" value="{{ current.pk|default:'' }}"><input type="hidden" name="source" value="{{ source.pk|default:'' }}">
+{{ form.as_p }}<button class="btn">Save draft</button></form>
+{% endif %}
+</section></div>
+{% if current %}
+<form action="{% url 'revision_change' current.pk %}" method="post" class="staff-links">{% csrf_token %}
+{% if current.state == "draft" %}<button class="btn" name="action" value="review">Request review</button>
+{% elif current.state == "review" or current.state == "approved" %}
+<label><input required type="checkbox" name="confirm" value="yes"> I reviewed this revision and verified its claims and any required consent.</label>
+{% if current.state == "review" %}<button class="btn" name="action" value="approve">Approve</button>{% else %}<button class="btn" name="action" value="publish">Publish</button>{% endif %}{% endif %}
+{% if entry.kind == 'article' %}<button name="action" value="archive">Archive article</button>{% endif %}
+</form>
+{% endif %}
+{% if public %}<form method="post" action="{% url 'revision_change' public.pk %}">{% csrf_token %}<button name="action" value="unpublish">Unpublish #{{ public.pk }}</button></form>{% endif %}
+{% endif %}
+{% if public and locale == 'en' and not entry.archived %}
+<form class="panel" method="post" action="{% url 'editorial_translate' public.pk %}">{% csrf_token %}
+<h2>Mock translations</h2>
+<p>Drafts may contain untranslated text. Review every field before approval.</p>
+<input type="hidden" name="identity" value="{{ identity }}">
+{% for code,label in languages %}{% if code != 'en' %}<label><input type="checkbox" name="target" value="{{ code }}"> {{ label }}</label>{% endif %}{% endfor %}
+<button class="btn">Generate drafts</button></form>{% endif %}
+<h2>Revision history</h2>
+{% for item in history %}<p><a href="{% url 'revision_preview' item.pk %}">Preview #{{ item.pk }}</a> · {{ item.state }} · {{ item.created_at }} {% if item.reviewer %} · Reviewed by {{ item.reviewer }} on {{ item.approved_at }}{% endif %} {% if item.published_at %} · Published {{ item.published_at }}{% endif %}</p>{% endfor %}
+{% include "content/pagination.html" with pages=history %}
+{% endblock %}

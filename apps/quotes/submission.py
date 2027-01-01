@@ -47,7 +47,7 @@ def digest(purpose, data):
     ).hexdigest()
 
 
-def submit(data, uploads, language, key):
+def submit(data, uploads, language, key, *, origin="website"):
     if uploads and not settings.QUOTE_PHOTOS_ENABLED:
         raise ValueError("Photo uploads disabled")
     check_sizes(uploads)
@@ -56,10 +56,10 @@ def submit(data, uploads, language, key):
         fingerprint = digest(
             "payload", [data, language, [photo.digest for photo in photos]]
         )
-        return persist(data, photos, language, key, fingerprint)
+        return persist(data, photos, language, key, fingerprint, origin)
 
 
-def persist(data, photos, language, key, fingerprint):
+def persist(data, photos, language, key, fingerprint, origin):
     written = []
     committing = False
     try:
@@ -83,6 +83,7 @@ def persist(data, photos, language, key, fingerprint):
                 return previous.quote
             quote = QuoteRequest.objects.create(
                 **data,
+                origin=origin,
                 submission_language=language,
                 acknowledged_at=now,
                 notice_version="demo-v2",

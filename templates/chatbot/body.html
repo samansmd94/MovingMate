@@ -1,0 +1,60 @@
+{% load i18n %}
+<div class="chat-body">
+{% if not chat %}
+<p>{% translate "Use fictional details only. We keep conversation topics for 90 days. Enter personal details only in the estimate form." %}</p>
+<form action="{% url 'chat' %}" method="post">{% csrf_token %}
+<input type="hidden" name="consent" value="yes">
+<button class="btn" name="action" value="start">{% translate "I agree · Start chat" %}</button></form>
+{% elif reference %}
+<h3>{% translate "We received your estimate request." %}</h3>
+<p>{% translate "Quote reference" %} <bdi>{{ reference }}</bdi></p>
+<p>{% translate "Your request does not reserve a date or confirm a price." %}</p>
+<a href="{% url 'confirmation' %}">{% translate "View confirmation" %}</a>
+{% elif form %}
+<form action="{% url 'chat' %}" method="post" class="editor-form">{% csrf_token %}
+{% if review %}
+<h3>{% translate "Review your details" %}</h3>
+{% for field in form %}<p>{{ field.label }} · <bdi>{{ field.value|default_if_none:"" }}</bdi></p>{{ field.as_hidden }}{% endfor %}
+<input type="hidden" name="review" value="{{ review }}">
+<button name="action" value="confirm" class="btn">{% translate "Submit quote request" %}</button>
+<button name="action" value="edit">{% translate "Edit details" %}</button>
+{% else %}
+<p id="privacy">{% translate "Use fictional details only." %} <a href="{% url 'privacy' %}">{% translate "Demo privacy notice" %}</a></p>
+{{ form.as_p }}
+<p id="date-help">{% translate "Choose today or a future date in Vancouver." %}</p>
+<button name="action" value="review" class="btn">{% translate "Review your details" %}</button>
+{% endif %}
+</form>
+{% else %}
+<div class="chat-transcript" role="log" aria-label="{% translate 'Conversation' %}" tabindex="0">
+{% if answer %}
+  <div class="chat-turn">
+    <div class="chat-bubble chat-question"><bdi>{{ question }}</bdi><time datetime="{{ sent_at|date:'c' }}">{{ sent_at|time:"H:i" }}</time></div>
+    <div class="chat-bubble chat-reply">
+      <bdi>{{ answer }}</bdi>
+      {% for link in links %}<a class="chat-link" href="{{ link.url }}">{{ link.label }} <span aria-hidden="true">↗</span></a>{% endfor %}
+      <time datetime="{{ sent_at|date:'c' }}">{{ sent_at|time:"H:i" }}</time>
+    </div>
+  </div>
+{% endif %}
+</div>
+<form action="{% url 'chat' %}" method="post">{% csrf_token %}
+<input type="hidden" name="action" value="ask">
+<div class="chat-topics">{% for key,label in topics.items %}<button name="topic" value="{{ key }}">{{ label }}</button>{% endfor %}</div>
+</form>
+<form action="{% url 'chat' %}" method="post">{% csrf_token %}<button name="action" value="estimate" class="btn">{% translate "Get a free quote" %}</button></form>
+{% endif %}
+<div class="chat-tools">
+{% if chat %}<form action="{% url 'chat' %}" method="post">{% csrf_token %}<button name="action" value="restart">{% translate "Start over" %}</button></form>{% endif %}
+<a href="{% url 'privacy' %}">{% translate "Demo privacy notice" %}</a>
+<a href="{% url 'quote' %}">{% translate "Use the standard quote form to add photos" %}</a>
+</div>
+{% if chat and not form and not reference %}
+<form class="chat-composer" action="{% url 'chat' %}" method="post">{% csrf_token %}
+<input type="hidden" name="action" value="ask">
+<label for="question">{% translate "Ask about your move" %}</label>
+<textarea id="question" name="message" rows="2" maxlength="400" required autocomplete="off"></textarea>
+<button class="btn" aria-label="{% translate 'Send' %}"><svg aria-hidden="true" viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11 21 3l-7 18-3-8-8-2Zm8 2 10-10"/></svg></button>
+</form>
+{% endif %}
+</div>

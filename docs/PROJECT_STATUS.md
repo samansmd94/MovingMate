@@ -1,6 +1,6 @@
 # Project status
 
-Phase 0 and its handover were accepted. See [Sprint 1.14 final verification](#sprint-114-final-verification) for the current checkpoint and the [production roadmap review](#production-roadmap-review) for the longer plan. The earlier sections record historical verification results.
+Phase 0 and its handover were accepted. See [Sprint 2 recovery](#sprint-2-recovery) for the current checkpoint and the [production roadmap review](#production-roadmap-review) for the longer plan. The earlier sections record historical verification results.
 
 ## Foundation
 
@@ -284,7 +284,7 @@ December 31, 2026. Started on clean main at `a28fdce2e44f52db5b8b73beff762e6c576
 - S1.3–S1.7 implemented durable state, localized acknowledgements, company messages, asynchronous polling, retries and recovery. PostgreSQL locking and in-memory message tests passed.
 - S1.8–S1.10 implemented the paginated dashboard, MFA, recovery, shared rate limiting, protected downloads, CSV and audit. Tests used isolated cache and email backends.
 - S1.11 passed native regression. The Docker socket denied access. Redis, Mailpit and SMTP were unavailable locally. Live worker, scheduler, shared Redis limits, SMTP delivery and container readiness require owner-local checks.
-- S1.12 documents [startup](../README.md#sprint-1-startup), [testing](TESTING_STRATEGY.md#sprint-1-regression) and [owner acceptance](ACCEPTANCE_CRITERIA.md#sprint-1-owner-walkthrough). Sprint 2 awaits authorization.
+- S1.12 documents [startup](../README.md#start-locally), [testing](TESTING_STRATEGY.md#sprint-1-regression) and [owner acceptance](ACCEPTANCE_CRITERIA.md#sprint-1-owner-walkthrough). Sprint 2 awaits authorization.
 
 Three migrations applied on native PostgreSQL. The comparison retained one user, ten quotes, one attachment and four historical intents field for field across existing columns. All four remained disabled with zero attempts. No new historical intents were created.
 
@@ -309,3 +309,178 @@ December 31, 2026. **Sprint 1 is technically verified and owner accepted, ready 
 The corrected Docker PostgreSQL regression passed **156/156 in 27.32 seconds**, with zero failures and zero skips. Three previously documented warnings concerned the missing `/app/staticfiles/` directory in external-demo tests. Production static collection and WhiteNoise delivery still require deployment verification.
 
 The final record includes 156/156 native PostgreSQL tests, 3/3 motion tests and 26/26 owner checks with no outstanding observations. Additional expenditure was CAD $0. All Sprint 1 technical gates passed. Original Phases 6 and 7 are technically and functionally complete for local development. Git closure remains pending. Sprint 2 requires separate authorization. Production restrictions and outstanding release requirements remain in effect.
+
+## Sprint 2 recovery
+
+December 31, 2026. Sprint 1 closed at `7589461fef80859db1f1932fc8b6ac38a06afcb5` with 26/26 owner checks, 156 native and Docker tests and three motion tests. Sprint 2 covers original Phases 8–10. Owner acceptance remains pending. Additional expenditure was CAD $0.
+
+The first workspace interruption occurred during inspection. A later interruption occurred during browser verification after the Persian homepage and assistant link appeared. The previous checkpoint passed eleven focused content tests and six chatbot tests. A live Celery worker processed a mock job over Redis on an isolated queue. Django checks, gettext compilation and the frontend build passed at that checkpoint.
+
+The migration comparison preserved twelve quotes, one private attachment, one staff account, its encrypted factor, eight recovery codes, eight notification intents and six delivery attempts. The recovery inspection confirmed all four migrations applied, including the video migration, with 45 entries, 180 revisions and 20 article drafts. No additional migration was needed. A further workspace transport interruption occurred during localization edits. These interruptions concerned execution access.
+
+### Sprint 2.13 verification
+
+The first integrated run returned 160 passes and 15 failures. Unnamed routes triggered a locale middleware exception, and local draft articles lost the noindex header. The app inventory and capture fixture also needed the new applications and CMS flag. All 15 affected checks passed after correction. The final native PostgreSQL run with live Redis returned **175 passed in 25.91 seconds**, zero failures and zero skips. Motion passed 3/3 in 175.49 ms. Django system and migration checks, Ruff, dependency lock, gettext, frontend build, Compose configuration and Git whitespace checks passed.
+
+Recovery isolated custom entry keys, normalized imported and edited display orders, moved the assistant above the journey controls, added localized loading and photo guidance and verified publication and translation approval. Docker socket access was denied at `unix:///Users/saman/.docker/run/docker.sock`. The corrected Docker regression requires the owner-local command. Owner acceptance remains pending.
+
+## Sprint 2.15 corrective verification
+
+January 1, 2027. Sprint 2 remains open for owner reacceptance. The owner’s 30-step Docker build finished in 6.3 seconds. All six services were healthy. Django and migration checks passed. The owner’s Docker PostgreSQL run passed 176 tests in 48.66 seconds with no failures or skips and three known external-demo staticfiles warnings. The original acceptance was 27/30 with zero pending. Checks 21–23 failed on article generation, translation and failure recovery. The English article “professional moving” failed at 2:08 a.m. with broker_unavailable.
+
+Sprint 2.14 reproduced a refused AMQP connection from the staff request. The active Redis worker registered content.generate on celery. Binding that task to config.celery.app restored Redis dispatch. The initial focused run reported four passes, two failures and a teardown error. Sprint 2.15 fixed the malformed-response retry policy, tested registered task behavior instead of proxy identity and isolated broker overrides with reversible test fixtures. The seven focused AI tests passed in 7.98 seconds. An authenticated request, a simulated transient failure, manual retry and two translations ran through Redis and a real Celery worker on an isolated queue. The article opened in the staff editor. Both translations remained drafts. Duplicate requests produced one article. Direct publication was rejected.
+
+The messenger uses a localized navy and mint launcher, timestamped messages, a scrolling history, keyboard submission and localized public links. The browser exposed a missing Persian packing keyword. The retest confirmed Persian packing and pricing links, Enter, Escape, focus restoration, scrolling and quote form access. English service, city and photo links worked. Desktop, tablet and phone checks covered 1440 × 900, 768 × 1024, 390 × 844 and 320 × 740. No browser console errors appeared. Automated checks covered all four locales and the complete quote flow.
+
+The final native PostgreSQL run with live Redis passed **183 tests in 30.38 seconds** with no failures or skips. Three motion tests passed. Django checks, migration consistency, Ruff, dependency lock, frontend build, gettext, Compose configuration and whitespace checks passed. No migration was required. Docker denied access to the local socket, so running image consistency and the corrected Docker regression remain owner-local checks. A stale image contribution remains unverified. Additional expenditure was CAD $0.
+
+Mock translations can retain English phrases. Human approval, production provider controls, verified media consent and the existing launch gates remain required. Follow the [six corrective checks](ACCEPTANCE_CRITERIA.md#sprint-215-owner-reacceptance). Sprint 3 remains outside this work.
+
+## Sprint 2.16 autonomous verification
+
+January 1, 2027. The historical owner result remains 27/30. Checks 21–23 failed before the broker correction. The 176-test Docker and 183-test native results above describe earlier runs. The current native PostgreSQL suite with live Redis passed **183 tests in 28.84 seconds**, zero failures and zero skips. The three previous motion tests remain the baseline. The frontend rebuild, Ruff, Compose configuration and Git whitespace checks passed.
+
+The repository and Docker CLI were accessible. The desktop-linux context resolved to the existing local socket. The command `docker version --format "{{.Server.Version}}"` returned `permission denied while trying to connect to the docker API at unix:///Users/saman/.docker/run/docker.sock`. This session has no supported shell escalation or socket approval. The underlying permission source remains unconfirmed. No image builds, container recreation, running image comparison or corrected Docker regression were possible. The scheduler publishes only notifications.dispatch and its schedule did not change. The local PostgreSQL connection, Redis-backed Celery worker and Mailpit readiness endpoint responded. SMTP port 1025 is internal to Compose.
+
+The isolated browser run used real password and TOTP forms, PostgreSQL, Redis and an actual Celery worker on a unique queue. The mock article opened as a draft. Persian and Punjabi drafts referenced the selected English revision. Provider failure and retry produced one draft. Malformed output required a new request. Drafts offered review only. The integrated regression confirmed direct publication rejection with HTTP 409. The database checks found five jobs, four drafts, two fictional quotes and four submitted notifications. The test mailbox captured both customer and company messages for each quote. No development records were changed.
+
+The browser exposed an automatic semicolon insertion error in Try again. An explicit focus target and a new asset version corrected it. The fresh run verified the loading indicator, error recovery, message timestamps, scrolling, multiline entry, Escape, focus restoration and Persian RTL. A four-locale sweep reached the rate limit and recovered after expiry. All 24 links opened the expected localized destinations. The 1440 × 900, 768 × 1024, 390 × 844 and 320 × 740 layouts showed no horizontal overflow or control overlap. Chrome reduced-motion emulation preserved launcher and dialog operation. The final browser console had no errors. Screenshots were inspected in session.
+
+The initial fixture needed a loopback host allowlist. A later invocation selected the messenger-only case before the full case and reused its completion signal. Selecting one explicit test per run resolved that setup error. The last full browser fixture passed in 150.81 seconds. The separate messenger fixture passed in 134.47 seconds. The [browser workflow](TESTING_STRATEGY.md#sprint-216-isolated-browser-verification) and permanent policy in AGENTS.md assign routine technical verification to Codex. Only [subjective review](ACCEPTANCE_CRITERIA.md#sprint-216-subjective-review) remains for the owner. Docker verification is a separate access blocker. Production activation, human review, consent, security and deployment gates remain open. Additional expenditure was CAD $0.
+
+### Sprint 2.16 Git handover
+
+The earlier handover contained 88 unstaged files, including 42 modified and 46 untracked files. The updated inventory below supersedes its staging command.
+
+## Sprint 2.17 startup verification
+
+January 1, 2027. The owner reported an older chatbot after foreground Compose startup, a native PostgreSQL refusal after Ctrl+C and missing motion on another computer. The owner’s logs showed successful requests and task registration. The old Compose configuration copied application source into separate images without a source bind mount. Plain startup could reuse those images. The actual running image IDs are unavailable. The native connection failed after the database stopped. The latest chatbot is still uncommitted. The local main and origin/main references were both at 7589461, which already includes the cinematic implementation. The other computer’s revision and browser conditions remain unknown.
+
+The [official local startup](../README.md#start-locally) generates credentials once, builds one application image and starts the stack. Initialization waits for an authenticated database check, migrates and imports missing entries before starting web, worker and scheduler. The setup script preserved existing files. Compose configuration passed with both the existing environment and a fresh 0600 file. The resolved service graph used the same application image for all four application services. The existing database and private media volumes retain their names. The build fingerprints CSS and all module imports, including Three.js and the dynamic scene.
+
+Two temporary source snapshots used fresh locked Python and npm installations, independently compiled assets and catalogs, separate PostgreSQL test databases and temporary media. The committed baseline and the current working tree both rendered WebGL in a real browser. The baseline showed the cinematic journey and carousel without a chatbot. The working tree showed the new messenger, a working packing link, automatic playback, all six chapters, reverse scrolling, the carousel and the standard quote form in all four languages. The current build fingerprint was b96154ba55122096. All 18 relative module references resolved across 13 modules. No browser console errors appeared. These were native test servers, with no access to the owner's records.
+
+The current snapshot imported 45 entries initially and zero on repeat. Startup tests confirmed that edits and drafts survived. The initial focused run exposed a test settings override issue. After correction 29 focused checks passed. The full native PostgreSQL run with live Redis passed 187 tests in 28.89 seconds. A subsequent nonpublic asset context adjustment passed 18 focused checks. Motion passed 3/3 on both snapshots. Django checks, migration consistency, Ruff, dependency lock and Compose configuration passed. Earlier live worker and browser evidence remains in the Sprint 2.16 record.
+
+Docker access still failed on the socket at /Users/saman/.docker/run/docker.sock. Shell escalation is unavailable. Actual clean Docker startup, running image consistency, service health and the corrected container regression remain unverified. The [subjective review](ACCEPTANCE_CRITERIA.md#sprint-216-subjective-review) is pending. Production review, consent, activation and release gates remain in place. Additional expenditure was CAD $0.
+
+## Sprint 2.18 conversation and closure
+
+January 1, 2027. Sprint 2 is technically verified for local development and ready for Git closure. The original 27/30 owner result stands. Checks 21–23 failed before the broker correction. Subsequent automated staff-to-worker checks verified article generation, translations and failure recovery with human approval required. The owner approved all three subjective checks covering the launcher, messenger and Persian presentation.
+
+Before the conversation correction, the owner ran `docker compose up --build -d --wait`. The shared application image built in 36/36 steps in 4.2 seconds. PostgreSQL, Redis, Mailpit, web, worker and scheduler were healthy and initialization exited. The owner’s Docker PostgreSQL regression with live Redis passed 187 tests in 52.36 seconds with zero failures or skips and three known external-demo staticfiles warnings. Running image IDs were not compared.
+
+The reported “Hi” reached the unsupported-question fallback because the knowledge classifier had no greeting intent. The local assistant now handles common conversational phrases in all four languages. It uses only the previous topic within the current conversation for short answers, optional checklist offers and service follow-ups. Unsafe input is checked first. The existing public link and estimate confirmation policies apply. The visual design is unchanged.
+
+The workspace disconnected during test editing. Recovery confirmed the conversation source and catalogs were saved and the tests needed adding. An initial focused run passed 18 checks and failed one because “piano” is an existing specialty service keyword. The unsupported-question test now uses a general insurance question. All three catalogs compiled and the corrected focused run passed 19 checks in 2.20 seconds.
+
+Two isolated browser runs passed in 91.23 and 54.18 seconds. English and Persian greetings, moving questions, checklist links, packing follow-up, Persian RTL and keyboard submission worked. The loading indicator had changed the transcript height before the scroll check. Measuring before loading and scrolling after it ends restored automatic following while preserving the position of readers looking back. The rebuilt messenger showed no console errors and created no quotes.
+
+The final native PostgreSQL suite with live Redis passed 192 tests in 30.33 seconds with zero failures or skips. The frontend build and Ruff checks passed. The prior motion result remains 3/3. The mock assistant has bounded phrase coverage, and new translations remain drafts. Production review, consent, security, provider activation and release gates remain open. Additional expenditure was CAD $0. Sprint 3 awaits authorization.
+
+### Sprint 2.18 Git handover
+
+Main at 7589461fef80859db1f1932fc8b6ac38a06afcb5 contains 45 modified and 50 untracked files, 95 total. The index is empty. The exact inventory doubles as the proposed staging command after authorization. It excludes generated assets, credentials, private media and evidence.
+
+```bash
+git add -- \
+  .env.example \
+  AGENTS.md \
+  README.md \
+  apps/chatbot/__init__.py \
+  apps/chatbot/conversation.py \
+  apps/chatbot/knowledge.py \
+  apps/chatbot/management/__init__.py \
+  apps/chatbot/management/commands/__init__.py \
+  apps/chatbot/management/commands/chat_retention.py \
+  apps/chatbot/migrations/0001_initial.py \
+  apps/chatbot/migrations/__init__.py \
+  apps/chatbot/models.py \
+  apps/chatbot/views.py \
+  apps/content/__init__.py \
+  apps/content/ai.py \
+  apps/content/forms.py \
+  apps/content/importer.py \
+  apps/content/management/__init__.py \
+  apps/content/management/commands/__init__.py \
+  apps/content/management/commands/bootstrap_local.py \
+  apps/content/management/commands/import_content.py \
+  apps/content/migrations/0001_initial.py \
+  apps/content/migrations/0002_editorial_video.py \
+  apps/content/migrations/__init__.py \
+  apps/content/models.py \
+  apps/content/publication.py \
+  apps/content/tasks.py \
+  apps/content/urls.py \
+  apps/content/views.py \
+  apps/content/workflow.py \
+  apps/core/company.py \
+  apps/core/content.py \
+  apps/core/editorial.py \
+  apps/core/localization.py \
+  apps/core/public.py \
+  apps/dashboard/views.py \
+  apps/integrations/__init__.py \
+  apps/integrations/editorial.py \
+  apps/notifications/mail.py \
+  apps/quotes/migrations/0005_quoterequest_origin.py \
+  apps/quotes/models.py \
+  apps/quotes/submission.py \
+  compose.yaml \
+  config/demo_urls.py \
+  config/settings/base.py \
+  config/settings/development.py \
+  docs/ACCEPTANCE_CRITERIA.md \
+  docs/ARCHITECTURE.md \
+  docs/DATABASE_DESIGN.md \
+  docs/DECISION_LOG.md \
+  docs/DEPLOYMENT.md \
+  docs/IMPLEMENTATION_PLAN.md \
+  docs/INTEGRATION_STRATEGY.md \
+  docs/PROJECT_STATUS.md \
+  docs/SECURITY_PRIVACY.md \
+  docs/TESTING_STRATEGY.md \
+  frontend/build.mjs \
+  frontend/motion/chat.js \
+  frontend/public.css \
+  locale/fa/LC_MESSAGES/django.po \
+  locale/pa/LC_MESSAGES/django.po \
+  locale/zh_Hans/LC_MESSAGES/django.po \
+  scripts/setup_local.py \
+  templates/base.html \
+  templates/chatbot/body.html \
+  templates/chatbot/history.html \
+  templates/chatbot/page.html \
+  templates/chatbot/widget.html \
+  templates/content/blocks.html \
+  templates/content/edit.html \
+  templates/content/jobs.html \
+  templates/content/library.html \
+  templates/content/media.html \
+  templates/content/pagination.html \
+  templates/content/panel.html \
+  templates/content/picture.html \
+  templates/content/preview.html \
+  templates/home.html \
+  templates/public/article.html \
+  templates/public/articles.html \
+  templates/public/business.html \
+  templates/public/footer.html \
+  templates/public/landing.html \
+  templates/public/overview.html \
+  templates/public/page.html \
+  templates/public/reviews.html \
+  templates/public/videos.html \
+  templates/staff.html \
+  tests/browser_qa.mjs \
+  tests/browser_qa.py \
+  tests/test_chatbot.py \
+  tests/test_content.py \
+  tests/test_foundation.py \
+  tests/test_notifications.py \
+  tests/test_startup.py
+```
+
+Proposed commit message
+
+`feat: implement multilingual CMS, AI editorial workflows and customer chatbot`

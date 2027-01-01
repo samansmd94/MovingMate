@@ -1,40 +1,52 @@
 services:
   web:
+    image: &application_image ${COMPOSE_PROJECT_NAME:-movingmate}-app:local
     build: .
     environment: &app_environment
       DJANGO_SETTINGS_MODULE: config.settings.development
-      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-django-insecure-movemate-local-development-only}
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Run python3 scripts/setup_local.py first}
       DJANGO_DEBUG: ${DJANGO_DEBUG:-1}
       MOVEMATE_COMPOSE_PREVIEWS: "1"
-      MOVEMATE_MFA_KEY: ${MOVEMATE_MFA_KEY:-}
+      MOVEMATE_MFA_KEY: ${MOVEMATE_MFA_KEY:?Set the existing MFA key or initialize a new checkout}
       MOVEMATE_REDIS_URL: redis://redis:6379/0
       MOVEMATE_MAIL_HOST: mailpit
       MOVEMATE_STAFF_RECIPIENT: ${MOVEMATE_STAFF_RECIPIENT:-sales@example.test}
       MOVEMATE_STAFF_ORIGIN: ${MOVEMATE_STAFF_ORIGIN:-http://127.0.0.1:8000}
-      MOVEMATE_CAPTURE: ${MOVEMATE_CAPTURE:-0}
+      MOVEMATE_CAPTURE: ${MOVEMATE_CAPTURE:-1}
       MOVEMATE_MAX_ATTEMPTS: ${MOVEMATE_MAX_ATTEMPTS:-5}
       POSTGRES_DB: ${POSTGRES_DB:-movemate}
       POSTGRES_USER: ${POSTGRES_USER:-movemate}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-movemate-local-only}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run python3 scripts/setup_local.py first}
       POSTGRES_HOST: db
       POSTGRES_PORT: "5432"
       TEST_POSTGRES_HOST: db
       TEST_POSTGRES_PORT: "5432"
-      TEST_POSTGRES_PASSWORD: ${TEST_POSTGRES_PASSWORD:-movemate-test-local-only}
+      TEST_POSTGRES_PASSWORD: ${TEST_POSTGRES_PASSWORD:?Run python3 scripts/setup_local.py first}
     volumes:
       - private_photos:/app/private-media
     ports:
       - "127.0.0.1:${WEB_PORT:-8000}:8000"
     depends_on:
+      init:
+        condition: service_completed_successfully
       redis:
         condition: service_healthy
-      db:
+      mailpit:
         condition: service_healthy
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/', timeout=3).close()"]
       interval: 10s
       timeout: 5s
       retries: 5
+
+  init:
+    image: *application_image
+    pull_policy: never
+    environment: *app_environment
+    command: ["python", "manage.py", "bootstrap_local"]
+    depends_on:
+      db:
+        condition: service_healthy
 
   redis:
     image: redis:7-alpine
@@ -58,12 +70,13 @@ services:
       retries: 10
 
   worker:
-    build: .
+    image: *application_image
+    pull_policy: never
     environment: *app_environment
     command: ["celery", "-A", "config.celery", "worker", "--loglevel=INFO", "--concurrency=2", "--hostname=worker@%h"]
     depends_on:
-      db:
-        condition: service_healthy
+      init:
+        condition: service_completed_successfully
       redis:
         condition: service_healthy
       mailpit:
@@ -75,10 +88,13 @@ services:
       retries: 5
 
   scheduler:
-    build: .
+    image: *application_image
+    pull_policy: never
     environment: *app_environment
     command: ["celery", "-A", "config.celery", "beat", "--loglevel=INFO", "--schedule=/tmp/movemate-beat", "--max-interval=15"]
     depends_on:
+      init:
+        condition: service_completed_successfully
       redis:
         condition: service_healthy
     healthcheck:
@@ -94,11 +110,12 @@ services:
     environment:
       POSTGRES_USER: postgres
       POSTGRES_DB: postgres
-      POSTGRES_PASSWORD: ${POSTGRES_BOOTSTRAP_PASSWORD:-movemate-bootstrap-local-only}
+      # Existing volumes do not need the bootstrap password again.
+      POSTGRES_PASSWORD: ${POSTGRES_BOOTSTRAP_PASSWORD:-}
       APP_DB_NAME: ${POSTGRES_DB:-movemate}
       APP_DB_USER: ${POSTGRES_USER:-movemate}
-      APP_DB_PASSWORD: ${POSTGRES_PASSWORD:-movemate-local-only}
-      TEST_DB_PASSWORD: ${TEST_POSTGRES_PASSWORD:-movemate-test-local-only}
+      APP_DB_PASSWORD: ${POSTGRES_PASSWORD:?Run python3 scripts/setup_local.py first}
+      TEST_DB_PASSWORD: ${TEST_POSTGRES_PASSWORD:?Run python3 scripts/setup_local.py first}
     ports:
       - "127.0.0.1:${POSTGRES_PORT:-55432}:5432"
     volumes:

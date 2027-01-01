@@ -1,17 +1,17 @@
 {% load i18n %}
-<section class="wrap split about">
+{% if about %}<section class="wrap split about">
   <div><p class="eyebrow">{{ about.title }}</p><h2>{{ about.summary }}</h2>
-    <p>{% translate "From home and office moves to packing, storage and removal, start with the help you need. Tell us about special items or a long-distance move." %}</p>
+    <p>{% translate "From home and office moves to packing, storage and removal, start with the help you need. Tell us about special items or a long-distance move." as original %}{{ cms.introduction|default:original }}</p>
     <div class="actions"><a href="{% url 'services' %}">{% translate "Our services" %} ↗</a><a href="{% url 'about' %}">{{ about.title }} ↗</a></div>
   </div>
-  <div><p class="eyebrow">{% translate "Why choose MoveMate?" %}</p>
-    <h3>{% translate "Plan around your day" %}</h3>
+  <div><p class="eyebrow">{% translate "Why choose MoveMate?" as original %}{{ cms.trust|default:original }}</p>
+    <h3>{% translate "Plan around your day" as original %}{{ cms.trust_heading|default:original }}</h3>
     <p>{{ about.body.0 }}</p><p>{{ about.body.1 }}</p>
-    <p>{% translate "Available every day from 7 AM to 7 PM Pacific." %}</p>
+    <p>{% translate "Available every day from 7 AM to 7 PM Pacific." as original %}{{ business.hours|default:original }}</p>
   </div>
-</section>
+</section>{% endif %}
 <section class="wrap page-section">
-  <h2>{% translate "How your move takes shape" %}</h2>
+  <h2>{% translate "How your move takes shape" as original %}{{ cms.process|default:original }}</h2>
   <ol class="move-plan">
     <li><h3>{% translate "Share your plans" %}</h3><p>{% translate "Start with a date and contact details. You can add addresses later." %}</p></li>
     <li><h3>{% translate "Review the details" %}</h3><p>{% translate "Discuss the inventory, access and packing needs before agreeing on the work." %}</p></li>

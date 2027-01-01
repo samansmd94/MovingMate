@@ -22,7 +22,7 @@ class Draft:
     service: str
     city: str
 
-    def reading(self, code):
+    def source(self, code):
         if self not in DRAFTS or code not in {"en", "fa", "pa", "zh-hans"}:
             raise ValueError("Unknown draft or language")
         root = Path(settings.BASE_DIR) / "docs" / "editorial"
@@ -32,7 +32,11 @@ class Draft:
             path = root / f"{self.slug}.md"
         blocks = path.read_text(encoding="utf-8").strip().split("\n\n")
         # English sources include a title and an internal review note.
-        return code, render_blocks(blocks[2:] if code == "en" else blocks)
+        return code, "\n\n".join(blocks[2:] if code == "en" else blocks)
+
+    def reading(self, code):
+        code, body = self.source(code)
+        return code, render_blocks(body.split("\n\n"))
 
 
 ARTICLE_ROUTES = {

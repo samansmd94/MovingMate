@@ -1,7 +1,7 @@
 {% load static i18n %}
 {% if videos or local_preview %}
 <section class="wrap page-section videos">
-  <h2>{% translate "Moving Days with MoveMate" %}</h2>
+  <h2>{% translate "Moving Days with MoveMate" as original %}{{ cms.videos|default:original }}</h2>
   <p>{% translate "See the people, preparation and care behind a moving day." %}</p>
   {% if local_preview and not videos %}<p>{% translate "No customer footage is available. These are illustrated placeholders." %}</p>{% endif %}
   <div class="trust-grid">

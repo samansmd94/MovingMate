@@ -1,10 +1,12 @@
 {% extends "base.html" %}{% load static i18n %}
 {% block preload %}
 {% if request.META.MOVEMATE_EXTERNAL_DEMO %}
-<link rel="modulepreload" href="{% static 'motion/three.core.min.js' %}" media="(prefers-reduced-motion: no-preference)">
-<link rel="modulepreload" href="{% static 'motion/three.module.min.js' %}" media="(prefers-reduced-motion: no-preference)">
+<link rel="modulepreload" href="{% static 'motion/three.core.min.js' %}?v={{ asset_version }}" media="(prefers-reduced-motion: no-preference)">
+<link rel="modulepreload" href="{% static 'motion/three.module.min.js' %}?v={{ asset_version }}" media="(prefers-reduced-motion: no-preference)">
 {% endif %}
 {% endblock %}
+{% block title %}{% translate "MoveMate | Moving in Metro Vancouver & beyond" as original %}{{ cms.seo_title|default:original }}{% endblock %}
+{% block description %}{% translate "Plan a home, office or long-distance move with MoveMate. Serving Metro Vancouver, BC, Alberta and interprovincial routes." as original %}{{ cms.seo_description|default:original }}{% endblock %}
 {% block page_class %}homepage{% endblock %}
 {% block body %}
 <section class="journey" aria-label="{% translate 'The Moving Journey' %}">
@@ -12,11 +14,11 @@
   <div class="stage">
     <div class="story" aria-live="polite">
       <div class="hero-copy">
-        <p class="eyebrow">{% translate "Metro Vancouver & beyond" %}</p>
-        <h1><span>{% translate "Big moves." %}</span><span><em>{% translate "Small worries." %}</em></span></h1>
-        <p class="intro">{% translate "From your first box to your new beginning." %}</p>
+        <p class="eyebrow">{% translate "Metro Vancouver & beyond" as original %}{{ cms.eyebrow|default:original }}</p>
+        <h1><span>{% translate "Big moves." as original %}{{ cms.title|default:original }}</span><span><em>{% translate "Small worries." as original %}{{ cms.headline|default:original }}</em></span></h1>
+        <p class="intro">{% translate "From your first box to your new beginning." as original %}{{ cms.summary|default:original }}</p>
         <div class="actions">
-          <a class="btn" href="{% url 'quote' %}">{% translate "Get My Free Quote" %}<span aria-hidden="true">↗</span></a>
+          <a class="btn" href="{% url 'quote' %}">{% translate "Get My Free Quote" as original %}{{ cms.cta|default:original }}<span aria-hidden="true">↗</span></a>
           <a href="#services">{% translate "Explore Our Services" %}<span aria-hidden="true">↓</span></a>
         </div>
       </div>
@@ -62,13 +64,13 @@
     {% include "landscape.html" %}
   </div>
 </section>
-<section class="wrap split about">
+{% if pricing %}<section class="wrap split about">
   <div><p class="eyebrow">{% translate "Pricing" %}</p><h2>{{ pricing.summary }}</h2></div>
   <div><p>{{ pricing.body.0 }}</p>
     <p>{% translate "When you compare estimates, look at the work included in each one. Does the plan cover packing supplies, a second pickup and the walk from the vehicle to the elevator? Ask how a change in the inventory or building access would affect the amount. If something is unclear, ask for a revised estimate before confirming your arrangements." %}</p>
-    <div class="actions"><a href="{% url 'pricing' %}">{% translate "Pricing" %} ↗</a><a href="{% url 'quote' %}" class="btn">{% translate "Get My Free Quote" %} ↗</a></div>
+    <div class="actions"><a href="{% url 'pricing' %}">{% translate "Pricing" %} ↗</a><a href="{% url 'quote' %}" class="btn">{% translate "Get My Free Quote" as original %}{{ cms.cta|default:original }} ↗</a></div>
   </div>
-</section>
+</section>{% endif %}
 <section class="wrap page-section">
   <h2>{% if articles %}{% translate "Latest moving articles" %}{% else %}{% translate "Moving tips" %}{% endif %}</h2>
   <div>{% include "public/articles.html" %}</div>
@@ -76,6 +78,6 @@
 </section>
 <section id="faq" class="wrap split"><div><p class="eyebrow">{% translate "Before moving day" %}</p><h2>{% translate "Frequently asked questions" %}</h2></div>
 <div>{% include "questions.html" %}<a class="btn" href="{% url 'faq' %}">{% translate "Frequently asked questions" %} ↗</a></div></section>
-<section class="wrap closing"><div class="banner"><h2>{% translate "Where’s next?" %}</h2><a class="btn" href="{% url 'quote' %}">{% translate "Get My Free Quote" %} ↗</a></div></section>
+<section class="wrap closing"><div class="banner"><h2>{% translate "Where’s next?" as original %}{{ cms.closing|default:original }}</h2><a class="btn" href="{% url 'quote' %}">{% translate "Get My Free Quote" as original %}{{ cms.cta|default:original }} ↗</a></div></section>
 {% endblock %}
-{% block scripts %}<script type="module" src="{% static 'motion/start.js' %}?v=phase3"></script>{% endblock %}
+{% block scripts %}<script type="module" src="{% static 'motion/start.js' %}?v={{ asset_version }}"></script>{% endblock %}

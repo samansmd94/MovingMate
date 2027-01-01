@@ -21,6 +21,12 @@ class QuoteRequest(models.Model):
     customer_reference = models.CharField(
         max_length=11, editable=False, default=generate_customer_reference
     )
+    origin = models.CharField(
+        max_length=8,
+        choices=[("website", "Website"), ("chatbot", "Chatbot")],
+        default="website",
+        editable=False,
+    )
     submission_language = models.CharField(max_length=7, default="en", editable=False)
     full_name = models.CharField(max_length=150)
     phone = models.CharField(max_length=32)

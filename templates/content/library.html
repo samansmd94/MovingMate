@@ -1,0 +1,16 @@
+{% extends "content/panel.html" %}
+{% block workspace %}
+<h1>Content</h1>
+<nav class="staff-links" aria-label="Content sections">
+{% for code,name in kinds %}<a href="?kind={{ code }}"{% if code == kind %} aria-current="page"{% endif %}>{{ name }}</a>{% endfor %}
+</nav>
+<details class="panel" {% if form.errors %}open{% endif %}><summary>New entry</summary>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn">Create draft</button></form></details>
+{% for entry in entries %}
+<article class="panel staff-links">
+<a href="{% url 'editor' entry.pk 'en' %}">{{ entry.kind|title }} · {{ entry.slug }}</a>
+{% if entry.archived %}Archived{% else %}{% for revision in entry.source_revisions %}<span>{{ revision.payload.title }} · {{ revision.state }}</span>{% endfor %}{% endif %}
+</article>
+{% empty %}<p>No entries in this section.</p>{% endfor %}
+{% include "content/pagination.html" with pages=entries %}
+{% endblock %}

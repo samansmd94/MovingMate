@@ -1,7 +1,10 @@
 from django.conf import settings
+from django.conf.urls.i18n import i18n_patterns
 from django.urls import path
 
 from apps.accounts.views import challenge, sign_in, sign_out
+from apps.chatbot import views as chatbot
+from apps.content.urls import urlpatterns as content_patterns
 from apps.core.preview import preview
 from apps.dashboard.views import (
     attachment,
@@ -17,6 +20,9 @@ from config.urls import urlpatterns as foundation
 
 urlpatterns = [
     *foundation,
+    *i18n_patterns(path("chat/", chatbot.chat, name="chat")),
+    path("staff/conversations/", chatbot.conversations, name="conversations"),
+    *content_patterns,
     path("staff/login/", sign_in, name="staff_login"),
     path("staff/verify/", challenge, name="staff_mfa"),
     path("staff/logout/", sign_out, name="staff_logout"),

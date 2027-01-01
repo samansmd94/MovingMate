@@ -13,11 +13,12 @@ CONTACT = {"phone": "", "email": "", "instagram": "", "facebook": "", "whatsapp"
 ESTIMATES_CAD = ()
 
 
-def contact_links():
-    phone = CONTACT["phone"]
+def contact_links(details=None):
+    details = details or CONTACT
+    phone = details["phone"]
     if re.fullmatch(r"\+1[2-9][0-9]{9}", phone):
         yield phone, f"tel:{phone}"
-    email = CONTACT["email"]
+    email = details["email"]
     if email:
         try:
             validate_email(email)
@@ -30,7 +31,7 @@ def contact_links():
         ("Facebook", "facebook.com"),
         ("WhatsApp", "wa.me"),
     ):
-        url = CONTACT[label.lower()]
+        url = details[label.lower()]
         try:
             parts = urlsplit(url)
         except ValueError:

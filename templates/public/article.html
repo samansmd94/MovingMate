@@ -1,6 +1,6 @@
 {% extends "base.html" %}{% load i18n %}
-{% block title %}{{ article.title }} | MoveMate{% endblock %}
-{% block description %}{{ article.summary }}{% endblock %}
+{% block title %}{{ article.seo_title|default:article.title }} | MoveMate{% endblock %}
+{% block description %}{{ article.seo_description|default:article.summary }}{% endblock %}
 {% block page_class %}public-page{% endblock %}
 {% block body %}
 <div class="wrap">
@@ -10,18 +10,14 @@
     <span aria-current="page">{{ article.title }}</span>
   </nav>
   <div class="page-intro split">
-    <div><p class="eyebrow">{% translate "Editorial draft · Local preview only" %}</p>
+    <div>{% if draft %}<p class="eyebrow">{% translate "Editorial draft · Local preview only" %}</p>{% endif %}
       <h1>{{ article.title }}</h1><p class="intro">{{ article.summary }}</p>
       {% if body_language != LANGUAGE_CODE %}<p>{% translate "This article is available in English only." %}</p>{% endif %}
     </div>
-    {% include "public/illustration.html" with item=article %}
+    {% if picture %}{% include "content/picture.html" %}{% else %}{% include "public/illustration.html" with item=article %}{% endif %}
   </div>
   <article class="reading" lang="{{ body_language }}" dir="{% if body_language == 'fa' %}rtl{% else %}ltr{% endif %}">
-    {% for kind, text in paragraphs %}
-    {% if kind == "heading" %}<h2>{{ text }}</h2>
-    {% elif kind == "list" %}<ul>{% for point in text %}<li>{{ point }}</li>{% endfor %}</ul>
-    {% else %}<p>{% for label, link in text %}{% if link %}<a href="{{ link }}">{{ label }}</a>{% else %}{{ label }}{% endif %}{% endfor %}</p>{% endif %}
-    {% endfor %}
+    {% include "content/blocks.html" %}
   </article>
   <section class="page-section">
     <div class="actions">

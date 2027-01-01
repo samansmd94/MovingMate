@@ -36,6 +36,26 @@ def dashboard_link():
     return ""
 
 
+def approved_contact():
+    if settings.CMS_ENABLED:
+        from apps.content.models import Revision
+        from apps.core.company import contact_links
+
+        company = Revision.objects.filter(
+            entry__kind="company",
+            state="published",
+            language="en",
+            reviewer__isnull=False,
+        ).first()
+        if company:
+            return " · ".join(
+                label
+                for label, url in contact_links(company.payload)
+                if url.startswith(("tel:", "mailto:"))
+            )
+    return settings.COMPANY_CONTACT
+
+
 def message(intent):
     quote = intent.quote
     customer = intent.kind == NotificationIntent.Kind.CUSTOMER
@@ -48,7 +68,7 @@ def message(intent):
             "moving_date": quote.moving_date,
             "language": language,
             "rtl": language == "fa",
-            "contact": settings.COMPANY_CONTACT,
+            "contact": approved_contact() if customer else "",
         }
         if customer:
             subject = _("MoveMate received your estimate request")

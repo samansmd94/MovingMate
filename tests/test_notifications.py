@@ -175,6 +175,7 @@ def test_capture_is_explicit_and_local(client, settings, monkeypatch):
             (),
             {
                 "SETTINGS_MODULE": "config.settings.development",
+                "CMS_ENABLED": False,
                 "STAFF_RECIPIENT": "sales@example.test",
                 "EMAIL_HOST": "mailpit",
                 "EMAIL_PORT": 1025,

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Editorial workspace | MoveMate{% endblock %}
+{% block body %}
+<section class="wrap workspace">
+<nav aria-label="Staff operations" class="staff-links">
+<a href="{% url 'dashboard' %}">Quotes</a>
+<a href="{% url 'content_library' %}">Content</a>
+<a href="{% url 'editorial_jobs' %}">AI workspace</a>
+<a href="{% url 'editorial_media' %}">Media</a>
+<a href="{% url 'conversations' %}">Conversations</a>
+<a href="{% url 'staff_audit' %}">Audit history</a>
+</nav>
+{% block workspace %}{% endblock %}
+</section>
+{% endblock %}

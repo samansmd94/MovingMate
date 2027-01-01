@@ -1,0 +1,4 @@
+{% if pages.has_other_pages %}<nav class="staff-links" aria-label="Pages">
+{% if pages.has_previous %}<a href="?kind={{ kind }}&amp;page={{ pages.previous_page_number }}">Previous</a>{% endif %}
+<span>{{ pages.number }} / {{ pages.paginator.num_pages }}</span>
+{% if pages.has_next %}<a href="?kind={{ kind }}&amp;page={{ pages.next_page_number }}">Next</a>{% endif %}</nav>{% endif %}

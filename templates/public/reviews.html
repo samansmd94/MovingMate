@@ -1,7 +1,7 @@
 {% load i18n %}
 {% if reviews.entries or local_preview %}
 <section class="wrap page-section reviews">
-  <h2>{% translate "What our customers say" %}</h2>
+  <h2>{% translate "What our customers say" as original %}{{ cms.reviews|default:original }}</h2>
   {% if local_preview and not reviews.entries %}
   <p class="draft-label">{% translate "Development placeholders" %} · {% translate "Google reviews" %}</p>
   <p>{% translate "No reviews or ratings are connected. These cards show where verified feedback will appear." %}</p>

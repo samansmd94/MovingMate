@@ -1,0 +1,11 @@
+{% extends "content/panel.html" %}
+{% block workspace %}
+<h1>Conversations</h1>
+<p>Only question topics and source references are retained.</p>
+{% for item in pages %}<article class="panel">
+<h2>{{ item.created_at }} · {{ item.language }}</h2>
+{% if item.quote %}<a href="{% url 'lead_detail' item.quote.reference %}">{{ item.quote.customer_reference }}</a>{% endif %}
+{% for turn in item.turns.all %}<p>{{ turn.topic }} {% if turn.source %} · <a href="{% url 'revision_preview' turn.source.pk %}">{{ turn.source.entry.slug }} #{{ turn.source.pk }}</a>{% endif %}</p>{% endfor %}
+</article>{% empty %}<p>No conversations.</p>{% endfor %}
+{% include "content/pagination.html" %}
+{% endblock %}

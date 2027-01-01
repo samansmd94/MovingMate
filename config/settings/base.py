@@ -15,6 +15,8 @@ INSTALLED_APPS = [
     "apps.quotes.apps.QuotesConfig",
     "apps.notifications",
     "apps.dashboard",
+    "apps.content",
+    "apps.chatbot",
     "apps.accounts.apps.AccountsConfig",
 ]
 MIDDLEWARE = [
@@ -76,6 +78,8 @@ USE_TZ = True
 STATIC_URL = "/static/"
 STATICFILES_DIRS = [BASE_DIR / "static"]
 STATIC_ROOT = BASE_DIR / "staticfiles"
+_asset_manifest = BASE_DIR / "static/motion/version.txt"
+ASSET_VERSION = _asset_manifest.read_text().strip() if _asset_manifest.is_file() else ""
 MEDIA_ROOT = BASE_DIR / "private-media"
 QUOTE_PHOTOS_ENABLED = False
 QUOTE_RETENTION_MONTHS = 12
@@ -110,3 +114,10 @@ CELERY_BEAT_SYNC_EVERY = 1
 CELERY_BEAT_SCHEDULE = {
     "dispatch-notifications": {"task": "notifications.dispatch", "schedule": 15.0}
 }
+
+CMS_ENABLED = False
+EDITORIAL_IMAGE_MAX_BYTES = 5_000_000
+EDITORIAL_MOCK_ENABLED = False
+EDITORIAL_TIMEOUT = 15
+EDITORIAL_QUEUE = "celery"
+EDITORIAL_VIDEOS = ()

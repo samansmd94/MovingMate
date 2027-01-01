@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% block title %}{% translate "MoveMate | Moving in Metro Vancouver & beyond" %}{% endblock %}</title>
 <meta name="description" content="{% block description %}{% translate 'Plan a home, office or long-distance move with MoveMate. Serving Metro Vancouver, BC, Alberta and interprovincial routes.' %}{% endblock %}">
-<link rel="stylesheet" href="{% static 'css/foundation.css' %}?v=sprint1">
+<link rel="stylesheet" href="{% static 'css/foundation.css' %}?v={{ asset_version }}">
 <link rel="icon" type="image/svg+xml" href="{% static 'favicon.svg' %}?v=movemate-1">
 {% if canonical %}
 <link rel="canonical" href="{{ canonical }}">
@@ -24,7 +24,7 @@
 {% endif %}
 <a class="skip" href="#main">{% translate "Skip to content" %}</a>
 <header><div class="wrap bar">
-<a class="brand" dir="ltr" href="{% url 'home' %}"><svg viewBox="0 0 42 40" width="42" aria-hidden="true"><path fill="#52D6AD" d="M1 34 9 6h8l5 13L32 6h9l-8 28h-8l4-15-10 12-5-12-5 15z"/></svg>Move<span>Mate</span></a>
+<a class="brand" dir="ltr" href="{% url 'home' %}"><svg viewBox="0 0 42 40" width="42" aria-hidden="true"><path fill="#52D6AD" d="M1 34 9 6h8l5 13L32 6h9l-8 28h-8l4-15-10 12-5-12-5 15z"/></svg>{% if business.title and business.title != "MoveMate" %}{{ business.title }}{% else %}Move<span>Mate</span>{% endif %}</a>
 <nav aria-label="{% translate 'Main' %}">{% include "public/nav.html" %}</nav>
 {% include "language.html" %}
 <a class="btn" href="{% url 'quote' %}">{% translate "Get My Free Quote" %}<span aria-hidden="true">↗</span></a>
@@ -52,6 +52,7 @@
 {% endif %}
 <main id="main">{% block body %}{% endblock %}</main>
 {% include "public/footer.html" %}
-<script type="module" src="{% static 'motion/navigation.js' %}?v=phase410"></script>
+{% if assistant_enabled %}{% include "chatbot/widget.html" %}{% endif %}
+<script type="module" src="{% static 'motion/navigation.js' %}?v={{ asset_version }}"></script>
 {% block scripts %}{% endblock %}
 </body></html>

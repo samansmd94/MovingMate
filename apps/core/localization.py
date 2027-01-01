@@ -9,8 +9,9 @@ from django.utils.translation import gettext, gettext_noop
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_POST, require_safe
 
+from apps.content.publication import catalog
+
 from .editorial import DRAFT_PAGES, local_preview
-from .pages import CITY_LIST, SERVICES_LIST
 from .pages import PAGES as EDITORIAL_PAGES
 from .publication import available, published
 
@@ -19,8 +20,8 @@ INDEXABLE = {"home", *EDITORIAL_PAGES} - {"privacy", "terms", "blog", "reviews"}
 
 
 def page_url(page):
-    if page in DRAFT_PAGES:
-        return reverse("article", args=[DRAFT_PAGES[page].slug])
+    if page.startswith("article_"):
+        return reverse("article", args=[page[8:]])
     if page in EDITORIAL_PAGES and EDITORIAL_PAGES[page].slug:
         return reverse(page.split("_", 1)[0], args=[EDITORIAL_PAGES[page].slug])
     return reverse(page)
@@ -65,20 +66,33 @@ class PublicLocaleMiddleware(LocaleMiddleware):
 
     def process_view(self, request, view, args, kwargs):
         page = request.resolver_match.url_name
+        if page is None:
+            return None
         if page in {"city", "service", "article"}:
             page = f"{page}_{kwargs['slug']}"
-            if page in DRAFT_PAGES and local_preview(request):
+            site = catalog(request)
+            if page in site.known and page not in site.english:
+                raise Http404
+            if page.startswith("article_") and page in site.english:
+                request.public_page = page
+                request.choose_language = False
+                if page in site.items:
+                    return None
+            elif page in DRAFT_PAGES and local_preview(request):
                 request.public_page = page
                 request.choose_language = False
                 return None
-            if page not in EDITORIAL_PAGES:
+            elif page not in EDITORIAL_PAGES:
                 raise Http404
         if page == "legacy_quote" and request.method == "POST":
             page = "quote"
-        if page not in PAGES:
+        if page not in PAGES and not page.startswith("article_"):
             return None
+        site = catalog(request)
+        if page in site.known and page not in site.english:
+            raise Http404
         code = request.LANGUAGE_CODE
-        if not available(code, page):
+        if not site.visible(page) or not available(code, page):
             with translation.override("en"):
                 response = render(
                     request,
@@ -95,9 +109,25 @@ class PublicLocaleMiddleware(LocaleMiddleware):
     def process_response(self, request, response):
         if getattr(request, "public_page", None):
             if (
-                (request.public_page == "home" and local_preview(request))
-                or request.public_page not in INDEXABLE
-                or not published(request.LANGUAGE_CODE, request.public_page)
+                (
+                    request.public_page.startswith("article_")
+                    and request.LANGUAGE_CODE
+                    not in catalog(request).eligible[request.public_page]
+                )
+                or (request.public_page == "home" and local_preview(request))
+                or (
+                    request.public_page not in INDEXABLE
+                    and not request.public_page.startswith("article_")
+                )
+                or (
+                    request.public_page in catalog(request).known
+                    and request.LANGUAGE_CODE
+                    not in catalog(request).eligible[request.public_page]
+                )
+                or (
+                    not request.public_page.startswith("article_")
+                    and not published(request.LANGUAGE_CODE, request.public_page)
+                )
             ):
                 response["X-Robots-Tag"] = "noindex, nofollow"
             patch_vary_headers(response, ["Cookie"])
@@ -135,6 +165,8 @@ def select_language(request):
         code = request.POST.get("current", "en")
     page = request.POST.get("page")
     draft = page in DRAFT_PAGES and local_preview(request)
+    if settings.CMS_ENABLED and page and page.startswith("article_"):
+        draft = page in catalog(request).english
     if code not in LANGUAGES or not (draft or page in PAGES and available(code, page)):
         return HttpResponseBadRequest()
     with translation.override(code):
@@ -145,31 +177,42 @@ def select_language(request):
 def public_context(request):
     page = getattr(request, "public_page", None)
     if not page:
-        return {}
+        return {"asset_version": settings.ASSET_VERSION}
     options = []
     alternates = []
     preview = local_preview(request)
-    indexable = page in INDEXABLE and not (page == "home" and preview)
+    site = catalog(request)
+    indexable = (page in INDEXABLE or page.startswith("article_")) and not (
+        page == "home" and preview
+    )
+    if (
+        page in site.known or page.startswith("article_")
+    ) and request.LANGUAGE_CODE not in site.eligible[page]:
+        indexable = False
     for code, name in LANGUAGES.items():
         with translation.override(code):
             option = {"code": code, "label": gettext(name), "url": page_url(page)}
-            if page in DRAFT_PAGES or available(code, page):
+            if page.startswith("article_") or available(code, page):
                 options.append(option)
             if (
                 indexable
-                and published(code, page)
+                and (page not in site.known or code in site.eligible[page])
+                and (page.startswith("article_") or published(code, page))
                 and not request.META.get("MOVEMATE_EXTERNAL_DEMO")
             ):
                 alternates.append(option)
     return {
         "local_preview": preview,
-        "footer_services": SERVICES_LIST,
-        "footer_cities": CITY_LIST,
+        "asset_version": settings.ASSET_VERSION,
+        "assistant_enabled": settings.CMS_ENABLED
+        and not request.META.get("MOVEMATE_EXTERNAL_DEMO")
+        and page not in {"quote", "confirmation"},
+        **site.shared(),
         "languages": options,
         "alternates": alternates,
         "canonical": request.build_absolute_uri(page_url(page))
         if indexable
-        and published(request.LANGUAGE_CODE, page)
+        and (page.startswith("article_") or published(request.LANGUAGE_CODE, page))
         and not request.META.get("MOVEMATE_EXTERNAL_DEMO")
         else "",
     }

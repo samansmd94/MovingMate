@@ -4,7 +4,7 @@
     <h2>{% translate "Planning your move" %}</h2>
     <p>{{ landing.1 }}</p><p>{{ landing.2 }}</p>
     {% for example in examples %}<p>{{ example }}</p>{% endfor %}
-    <a class="btn" href="{% url 'quote' %}">{% translate "Get My Free Quote" %} ↗</a>
+    <a class="btn" href="{% url 'quote' %}">{% translate "Get My Free Quote" as cta %}{{ page.cta|default:cta }} ↗</a>
   </div>
   <aside>
     <h3>{% translate "Before moving day" %}</h3>

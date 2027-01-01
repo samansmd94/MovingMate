@@ -3,6 +3,7 @@
 {% block body %}
 <section class="wrap">
 <div class="bar"><a href="{% url 'dashboard' %}">MoveMate · Staff</a>
+<a href="{% url 'content_library' %}">Content</a>
 <a href="{% url 'staff_audit' %}">Audit history</a>
 <form method="post" action="{% url 'staff_logout' %}">{% csrf_token %}<button>Sign out ↗</button></form></div>
 {% if lead %}
@@ -18,7 +19,7 @@
 <p>{{ lead.moving_details|default:"No additional details"|linebreaksbr }}</p>
 </div>
 <div class="panel"><h3>Request status</h3><p class="break-all">{{ lead.customer_reference }}</p>
-<p>Language · {{ lead.submission_language }}</p>
+<p>Language · {{ lead.submission_language }} · {{ lead.get_origin_display }}</p>
 <h3>Available photos</h3>
 {% for photo in photos %}<p><a href="{% url 'lead_photo' lead.reference photo.pk %}">Download photo {{ forloop.counter }} · {{ photo.size|filesizeformat }}</a></p>{% empty %}<p>No available photos</p>{% endfor %}
 <p>Received {{ lead.created_at|date:"M j, Y, g:i A" }} Pacific</p>
@@ -60,7 +61,7 @@
 <a class="panel" href="?status=NEW">New<h2>{{ counts.new }}</h2></a>
 <a class="panel" href="?status=CONTACTED">Contacted<h2>{{ counts.contacted }}</h2></a>
 </div>
-<p>Submitted today {{ counts.today }} · Last seven days {{ counts.week }} · <a href="?attention=on">Notifications needing attention {{ counts.failures }}</a></p>
+<p>Chatbot {{ counts.chatbot }} · Submitted today {{ counts.today }} · Last seven days {{ counts.week }} · <a href="?attention=on">Notifications needing attention {{ counts.failures }}</a></p>
 <form class="panel staff-filters" method="post" action="{% url 'dashboard' %}">{% csrf_token %}
 {{ filters.as_p }}
 <div class="actions"><button class="btn">Apply filters</button><a href="{% url 'dashboard' %}">Clear</a>
@@ -75,7 +76,7 @@
 <a class="panel grid gap-2 md:grid-cols-3 break-words" href="{% url 'lead_detail' item.reference %}">
 <div><strong>{{ item.full_name }}</strong><br>{{ item.email }}<br>{{ item.phone }}</div>
 <div>Moving {{ item.moving_date|date:"M j, Y" }}<br>Received {{ item.created_at|date:"M j, Y H:i T" }}</div>
-<div><b>{{ item.get_status_display }} ↗ · {{ item.photo_count }} photos{% if item.needs_attention %} · Notification issue{% endif %}</b><br><small class="break-all">{{ item.customer_reference }}</small></div>
+<div><b>{{ item.get_status_display }} · {{ item.get_origin_display }} ↗ · {{ item.photo_count }} photos{% if item.needs_attention %} · Notification issue{% endif %}</b><br><small class="break-all">{{ item.customer_reference }}</small></div>
 </a>
 {% empty %}<p>No matching requests yet.</p>{% endfor %}
 </div>
